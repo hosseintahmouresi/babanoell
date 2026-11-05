@@ -1,0 +1,37 @@
+# Generated releases, QA output and local runtime tools.
+/build/
+
+# Production database exports. Service schema/migrations remain versioned.
+/database/
+
+# Installed runtime and private customer files.
+**/storage/
+**/backups/
+**/backup/
+**/vendor/
+**/node_modules/
+
+# Actual installation credentials and private overrides.
+**/config/local.env.php
+**/config/local.env.php.*
+**/config/local.env.*.php
+!**/config/local.env.example.php
+**/config/service-auth.local.php
+**/config/service-auth.local.php.*
+**/.service-auth-repair*
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.sample
+
+# Private keys and local operational leftovers.
+*.key
+*.pem
+*.p12
+*.pfx
+*.log
+*.bak
+*.backup
+*.tmp
+.DS_Store
+Thumbs.db

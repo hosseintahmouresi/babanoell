@@ -1,0 +1,3842 @@
+{
+  "source": "WordPress database dump babanoe5_bndb_1795726420.sql (2026-11-27)",
+  "table": "bnd_installment_plans",
+  "extracted_at": "2026-11-30T21:38:23+00:00",
+  "allowed_plan_ids": [
+    1,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    21,
+    17,
+    18,
+    30,
+    19,
+    20,
+    22,
+    23,
+    24,
+    25,
+    33,
+    26,
+    27,
+    29,
+    32,
+    35,
+    36,
+    37
+  ],
+  "disabled_plan_ids": [
+    34
+  ],
+  "plans": [
+    {
+      "wp_id": 1,
+      "name": "تامین کار ( شاغل حقوق بگیر رفاه )",
+      "type": "leasing",
+      "is_active": false,
+      "listed_for_applicants": false,
+      "explicitly_disabled": false,
+      "display_order": 330,
+      "description": null,
+      "created_at": "2025-11-27 19:19:33",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 1000000000,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 1,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 0,
+        "min_amount": 100000000,
+        "max_amount": 3000000000,
+        "active_installments": "12,18,24,36",
+        "supplier_costs_percent": 3,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 0,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 1,
+        "interest_rate": 23,
+        "effective_interest_rate": 62.3,
+        "credit_share_percent": 100,
+        "other_deductions_amount": 0,
+        "plan_letterhead_url": "",
+        "plan_footer_url": "",
+        "plan_contract_text": "",
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "loanAmount",
+        "totalPayment",
+        "installmentAmount",
+        "walletCharge",
+        "numberOfInstallments",
+        "operationCostWithVat"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "birth_certificate",
+        "payslip"
+      ],
+      "display_fields_context": {
+        "mlr_loan_calculator": [
+          "loanAmount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "numberOfInstallments",
+          "operationCostWithVat"
+        ],
+        "mlr_loan_request_form": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "numberOfInstallments",
+          "operationCostWithVat"
+        ]
+      }
+    },
+    {
+      "wp_id": 4,
+      "name": "حامی بازنشستگان (تامین اجتماعی رفاه)",
+      "type": "leasing",
+      "is_active": true,
+      "listed_for_applicants": true,
+      "explicitly_disabled": false,
+      "display_order": 20,
+      "description": null,
+      "created_at": "2025-12-14 11:19:57",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 0,
+        "visibility_contexts": [
+          "mlr_loan_request_form",
+          "mlr_applicant_loan_request_form",
+          "mlr_loan_calculator"
+        ],
+        "applicant_visible": 1,
+        "min_amount": 1000000000,
+        "max_amount": 3000000000,
+        "active_installments": "6,12,18,24",
+        "supplier_costs_percent": 6.5,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 130,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 1,
+        "interest_rate": 26,
+        "effective_interest_rate": 55.4,
+        "credit_share_percent": 100,
+        "other_deductions_amount": 1000000,
+        "plan_letterhead_url": "https://babanoell.com/wp-content/uploads/image.png-5.jpeg",
+        "plan_footer_url": "https://babanoell.com/wp-content/uploads/Untitled-2-4.png",
+        "plan_contract_text": "<div class=\"mlr-contract-document mlr-hami-retirees-contract\" dir=\"rtl\">این قرارداد پیرو مذاکرات صورت گرفته میان طرفین به موجب ماده 10 قانون مدنی منعقد شده و طرفین خود را با امضای آن ملتزم به مفاد قرارداد دانسته اندrn<h2>ماده 1- طرفین قرارداد:</h2>rn<strong>الف- تسهیلات دهنده:</strong> شرکت اقتصاد فناور شرقی (سهامی‌خاص) ثبت شده به شماره 652904 و شناسه ملی 14014515738 در اداره ثبت شرکت‌های تهران با نمایندگی آقایان محمد علی کاشانی مقدم وشنوه به شماره ملی 0069147264 به سمت نایب رئیس هیئت مدیره و علی اکبر تیموری به شماره ملی 0073071749 به سمت رئیس هیئت مدیره به نشانی استان تهران، شهرستان تهران، بخش مرکزی، شهر تهران، شهرک راه آهن، خیابان کامیاب، کوچه کاوش، پلاک 0 ساختمان پزشکان تریتا، طبقه 8، واحد 8a کدپستی 1498711288 تلفن 40441915-021 که از این پس در این قرارداد به به اختصار «تسهیلات دهنده» نامیده میشود. <strong>ب- فروشنده:</strong> : شرکت آرمان فراز هیوا (سهامی خاص ) با برند بابانوئل به شماره ثبت 70935 به شناسه ملی 14011126653 با نمایندگی آقای مهدی مشتاقی با شماره ملی 1100049101 به سمت نائب رئیس هیئت مدیره و مدیر عامل به نشانی اصفهان شهرستان اصفهان – بخش مرکزی شهر اصفهان محله وحید خیابان علامه جعفری 87 بلوار کشاورز پلاک 201 ساختمان ملل طبقه یک واحد 104 کد پستی 8176995595 تلفن 03191001055 که از این پس در این تفاهم نامه به اختصار \"فروشنده\" ناميده ميشوند از طرف ديگر، منعقد می گردد. <strong>ج- خریدار:</strong> آقای/خانم <span class=\"mlr-contract-value\">[full_name]</span> فرزند <span class=\"mlr-contract-value\">[father_name]</span> به شماره شناسنامه <span class=\"mlr-contract-value\">[certificate_number]</span> صادره از <span class=\"mlr-contract-value\">[certificate_city]</span> متولد <span class=\"mlr-contract-value\">[birth_date]</span> وکدملی <span class=\"mlr-contract-value\">[national_code]</span> به نشانی: <span class=\"mlr-contract-value\">[residential_address]</span> کدپستی: <span class=\"mlr-contract-value\">[postal_code]</span> تلفن ثابت: <span class=\"mlr-contract-value\">[phone_number]</span> تلفن همراه : <span class=\"mlr-contract-value\">[mobile_number]</span> و نشانی محل کار: <span class=\"mlr-contract-value\">[work_address]</span> که از این پس در این قرارداد به اختصار\"خریدار\" نامیده می شود. <strong>تبصره1:</strong> نشاني، پست الکترونيک و تلفن‏هاي «تسهیلات دهنده »، « فروشنده » ، «خریدار» و ضامن/ضامنين همان موارد مندرج در اين ماده است. چنانچه يكي از اشخاص مزبور نشاني، پست الکترونيک و تلفن‏هاي خود را تغيير دهد بايد موضوع را به صورت کتبي به طرف‏هاي ديگر ابلاغ كند. تا وقتي كه تغيير موارد فوق، كتباً به طرف ديگر ابلاغ نشده باشد، كليه مكاتبات و مراسلات و ابلاغيه‏ ها و اخطاريه‏ هاي اجرايي و غيره، حسب مورد از طريق شماره تلفن (پيامک)، پست الکترونيک و نشاني كه در اين ماده قيد شده است، ارسال مي‏شود و ابلاغ شده تلقي مي‏گردد.rn<h2>ماده2- موضوع قرارداد:</h2>rnموضوع قرارداد عبارت است از فروش اقساطی کالا ( <span class=\"mlr-contract-value\">[product_name]</span>) به «خریدار» با مشخصات مندرج در ‏فاکتور شماره <span class=\"mlr-contract-value\">[invoice_number]</span> مورخ <span class=\"mlr-contract-value\">[invoice_date]</span> پیوست این قرارداد (از جانب فروشنده به خریدار و اعطای تسهیلات از جانب تسهیلات دهنده به خریدار برای تامین مالی قرارداد و پرداخت آن به فروشنده) که جزء لاینفک این قرارداد می‏باشد ،که تماماً وعیناً به رویت خریدار رسیده واز کمیت وکیفیت وسلامت آن کلاً وکاملاً مطلع می باشد صیغه عقد بیع جاری و مورد معامله پس از قبض واقباض از سوی فروشنده بصورت کامل و صحیح وسالم وبا کیفیتی که مورد تقاضای خریداربوده است تحویل خریدار گردید خریدار با پذیرش وتاییداین موضوع ، مسئولیت انتخاب کالای موردمعامله را بعهده گرفت....( امضا و تایید فاکتور کالا بمنزله دریافت کالا میباشد ) . <strong>تبصره 2:</strong> خریدار با توجه به رویت مورد معامله وامضاء صورتجلسه تحویل،کلیه خیارات متصوره قانونی را خصوصاً خیار عیب وغبن ولو آنکه فاحش باشد را از خود سلب وساقط نمود.rn<h2>ماده 3- مدت قرارداد:</h2>rnمدت قرارداد <span class=\"mlr-contract-value\">[contract_duration_months]</span> ماه شمسی می‌باشد که ابتدای آن تاریخ <span class=\"mlr-contract-value\">[contract_start_date]</span> و خاتمۀ آن <span class=\"mlr-contract-value\">[contract_duration_months]</span> ماه پس از تاریخ خرید است.rn<h2>ماده 4-نرخ سود تسهیلات:</h2>rnنرخ سود تسهیلات اعطایی <span class=\"mlr-contract-value\">[annual_interest_rate]</span> درصد در سال می باشد.rn<h2>ماده 5-مبلغ قرارداد:</h2>rnقیمت فروش نقدی مورد معامله به مبلغ <span class=\"mlr-contract-value\">[cash_price]</span> ریال می باشد و قیمت فروش اقساطی مورد معامله با احتساب نرخ سود <span class=\"mlr-contract-value\">[annual_interest_rate]</span> درصد سالانه به مبلغ <span class=\"mlr-contract-value\">[installment_sale_price]</span> ریال تعیین گردید که خریدار خرید اقساطی را انتخاب نمود ، از این رو خریدار متعهد گردید ، کل مبلغ ثمن معامله به مبلغ <span class=\"mlr-contract-value\">[installment_sale_price]</span> ریال را در <span class=\"mlr-contract-value\">[payment_count]</span> ماه به مبلغ هر قسط <span class=\"mlr-contract-value\">[installment_amount]</span> ریال به صورت متوالی ماهانه به تسهیلات دهنده بپردازد . . ضمنا در صورتی که تاریخ عقد قرارداد از 1 ام تا 15 ام هر ماه باشد در پایان همان ماه و در صورتی که از 16 ام تا پایان هر ماه باشد در پایان ماه بعد، سررسید اولین قسط آن می باشد.rn<h2>ماده 6-شرایط اعطای تسهیلات:</h2>rn<strong>6-1:</strong> تسویه حساب با مشتری در صورت انصراف قبل از تحویل کالا: از آنجایی که شرکت اقتصاد فناور شرقی هیچگونه مبلغی از مشتری بابت پیش پرداخت اخذ نکرده است، در صورت انصراف قبل از عقد قرارداد، این شرکت هیچگونه وجهی بابت تشکیل پرونده اخذ نخواهد نمود. <strong>6-2:</strong> نحوه محاسبه اقساط: از آنجایی که بابت تهیه کالای مورد نظر شرکت اقتصاد فناور شرقی نسبت به تسویه حساب نقدی با فروشنده اقدام نموده و ثمن معامله به صورت اقساطی از سوی شما پرداخت می شود، براساس دوره و نحوه بازپرداخت مورد توافق نسبت به محاسبه سود با نرخ اعلامی به شرح پیوست به رویت شما رسیده است و جزء لاینفک این فرم می باشد. مبلغ قسط برابر است با:rn<div class=\"mlr-contract-formula mlr-retirees-formula\" dir=\"rtl\">rn<div class=\"mlr-formula-label\">مبلغ قسط =</div>rn<div class=\"mlr-formula-fraction\" dir=\"ltr\">rn<div class=\"mlr-formula-num\">(اصل تسهیلات × نرخ سود × فاصله اقساط به ماه ÷ 12) × (1 + (نرخ سود × فاصله اقساط به ماه ÷ 12))<sup>(تعداد کل اقساط ÷ فاصله اقساط به ماه)</sup></div>rn<div class=\"mlr-formula-den\">(1 + (نرخ سود × فاصله اقساط به ماه ÷ 12))<sup>(تعداد کل اقساط ÷ فاصله اقساط به ماه)</sup> − 1</div>rn</div>rn</div>rn<strong>6-3:</strong> نحوه محاسبه خسارت ناشی از عدم ایفای تعهد طرفین: در صورت عدم ایفای تعهدات از سوی جنابعالی در طی قرارداد علاوه بر محاسبه روزشمار مطابق فرمول ،rn<div class=\"mlr-contract-formula mlr-retirees-formula\" dir=\"ltr\">rn<div class=\"mlr-formula-fraction\">rn<div class=\"mlr-formula-num\">مبلغ قسط × (نرخ سود + 6) × تعداد روز تأخیر</div>rn<div class=\"mlr-formula-den\">36000</div>rn</div>rn</div>rnاین شرکت بر اساس قرارداد فی‌مابین نسبت به وصول مطالبات اقدام خواهد نمود. بدیهی است با توجه به اینکه این شرکت هیچ پیش دریافتی از شما اخذ نکرده است هیچگونه تعهدی نیز در خصوص ایفای تعهدات ندارد. <strong>6-4:</strong> تاریخ تحویل کالا به مشتری: از آنجایی که انتخاب کالا به عهده شما مشتری گرامی و مسئولیت تحویل آن به عهده فروشنده می باشد و زمانبندی تحویل کالا قبلا براساس توافق اولیه شما با فروشنده تعیین شده است، این شرکت امکان تغییر در زمانبندی تحویل کالا را ندارد و بدیهی است در جهت حمایت از حقوق مشتری و در زمان تحویل کالا به شما و براساس صورتجلسه تحویل فی مابین شما و فروشنده نسبت به پرداخت مانده ثمن معامله فروشنده اقدام خواهد نمود و تاریخ شروع تسهیلات برای شما تاریخ پرداخت تسهیلات خواهد بود. <strong>6-5:</strong> زمان و نحوه انتقال مالکیت اموال به مشتری: با توجه به اینکه قرارداد فی مابین این شرکت و شما مشتری گرامی در قالب قرارداد فروش اقساطی می‌باشد، حسب توافقات انجام شده، کالای موضوع قرارداد پس از امضای قرارداد فروش اقساطی توسط جنابعالی و ایفای تعهدات طبق قرارداد مزبور، در مالکیت شما میباشد. <strong>6-6:</strong> تسویه زودتر از موعد: چنانچه مشتری زودتر از موعد بخواهد نسبت به تسویه حساب اقدام نماید، کلیه سود اقساط آتی قرارداد و مالیات ارزش افزوده آن بخشوده خواهد شد و تنها مطابق با قوانین اعلامی از سوی بانک مرکزی کارمزد تسویه زودتر از موعد دریافت خواهد شد. <strong>6-7:</strong> برای بازپرداخت تسهیلات اعطایی تسهیلات دهنده ، طرفین قرارداد پذیرفتند که خریدار با تنظیم قرارداد فروش اقساطی کالا با فروشنده، اقساط تسهیلات اعطایی را به فروشنده پرداخت نماید و پس از آن فروشنده ، اقساط تسهیلات اعطایی را به تسهیلات دهنده پرداخت نماید. <strong>6-8:</strong> در صورت تشخیص تسهیلات دهنده کالای موضوع قرارداد توسط کارشناس رسمی دادگستری منتخب تسهیلات دهنده کارشناسی می‏شود و هزینه آن برعهده مشتری است. <strong>6-9:</strong> خریدار و فروشنده حق طرح هرگونه ادعا و دعوی را علیه تسهیلات دهنده از خود سلب و ساقط نمودند. <strong>6-10:</strong> در صورت انفساخ این قرارداد، خریدار نیز موظف است کالای مورد معامله را به فروشنده مسترد نماید در غیر این صورت موظف است علاوه بر استرداد کالای مورد معامله، از تاریخ انفساخ، بابت هر روز تأخیر در استرداد، معادل نیم درصد ثمن معامله به عنوان وجه التزام در وجه فروشنده بپردازد. <strong>تبصره3:</strong> بندهای 10-6 این قرارداد به صورت شرط مستقل از این قرارداد است و در صورت انفساخ این قرارداد، این بندها به قوت و اعتبار خود باقی است.rn<h2>ماده 7- مبلغ بازاریابی و توسعه فروش:</h2>rnبا توجه به اثر تسهیلات اعطایی از سوی تسهیلات دهنده در فروش کالای فروشنده و به منظور جبران خدمات ارائه شده از سوی تسهیلات دهنده، فروشنده متعهد گردید بابت تسهیلات اعطایی در چارچوب این قرارداد ،مبلغی مشخص مطابق تفاهم نامه فی مابین به شماره 012/1404/ق به تاریخ 1404/11/08 بابت بازاریابی و توسعه فروش و مالیات و عوارض بر ارزش افزوده آن به تسهیلات دهنده بپردازد. این مبالغ از تسهیلات کسر و باقی‌مانده آن در وجه فروشنده نزد بانک صادرات پرداخت می‌شود.rn<h2>ماده 8-دفاتر قانونی:</h2>rnدفاتر و صورتحساب‌های مالی تسهیلات دهنده در هر مورد معتبر وقابل قبول خریدار بوده و ملاک عمل می باشد.rn<h2>ماده9- خدمات پس از فروش:</h2>rnدر صورتیکه کالای مورد معامله نیازمند خدمات پس از فروش باشد از زمان تحویل مورد معامله به خریدار تابع شرایط شرکت سازنده یا وارد کننده مورد معامله بوده و تسهیلات دهنده در این خصوص مسئولیتی برعهده ندارد و در صورتیکه مورد معامله تحویلی به خریدار دارای ایراد ونقص فنی باشد واز این بابت خسارتی به خریدار وارد گردد شرکت سازنده یا وارد کننده مورد معامله مسئول پرداخت کلیه خسارات وارده به خریدار می باشد .لازم بذکر است در صورتیکه مورد معامله سرقت ویا تلف گردد خریدارنمی تواند بصرف از بین رفتن یا نقص فنی مورد معامله از پرداخت اقساط بدهی خود به تسهیلات دهنده خودداری نماید.rn<h2>ماده10- زمان تحویل :</h2>rnخریدار با امضاء این قرارداد اقرار نمود که مورد معامله به صورت صحیح و سالم و مطابق با مشخصات موضوع قرارداد به وی تحویل شده است.rn<h2>ماده 11- اسقاط خیارات:</h2>rnخریدار و فروشنده کلیه خیارات به خصوص خیار عیب و خیار غبن ولو فاحش را از خود سلب و ساقط نمودند.rn<h2>ماده 12 - تعهدنامه پولشویی:</h2>rnبا توجه به مفاد 2 و 9 قانون مبارزه با پولشویی مصوب 1386/11/02 مجلس شورای اسلامی و آیین نامه و دستورالعمل های اجرایی آن، طرفین قرارداد متعهد و ملتزم می شوند ضمن رعایت قانون یاد شده و مقررات مربوطه از هرگونه اقدامی که منجر به پولشویی گردد خودداری نموده و همچنین به اشخاص ثالث اجازه استفاده از حساب ها و خدمات بانکی و ابزارهای بانکداری الکترونیکی خود را ندهد و همچنین اعلام می نماید اطلاعات ارائه شده بر اساس آخرین تغییرات می باشد و به علاوه متعهد و ملتزم می شوند هرگونه تغییر در کد و نشانی پستی، ثبتی و سایر تغییرات را در کوتاه ترین زمان ممکن به مراجع قانونی ذیربط (از جمله ادارات ثبت احوال و اسناد و املاک) اطلاع داده و مستندات تغییرات را به طرف مقابل ارائه نماید. هر یک از طرفین با امضای ذیل این قرارداد اقرار می نمایند که متن فوق الاشاره را مطالعه نموده و مندرجات آن دقیقا به ایشان تفهیم شده است.rn<h2>ماده 13- اقامتگاه قانونی طرفین:</h2>rnاقامتگاه قانونی طرفین قرارداد همان است که در ماده یک این قرارداد ذکر گردیده و هرگونه ابلاغ و اخطاری به همان محل به عمل خواهد آمد. خریدار متعهد می‏گردد که 15 روز قبل از تغییر اقامتگاه، نشانی جدید خود را کتباً به تسهیلات دهنده اعلام نماید، در غیر اینصورت ابلاغ به نشانی مذکور در این قرارداد ملاک عمل و معتبر خواهد بود.rn<h2>ماده 14-حل اختلاف</h2>rnتمامی اختلافات ناشی از این قرارداد (از هر نوع که باشد) یا اختلاف در تفسیر و اجرای مفاد این قرارداد، از طریق مراجع ذی‏صلاح قضایی و قانونی شهر تهران پیگیری خواهد شد.rn<h2>ماده 15 – نسخ قرارداد:</h2>rnاین قرارداد در تاریخ <span class=\"mlr-contract-value\">[contract_date]</span> در 15 ماده و 3 تبصره و در 3 نسخه تهیه و تنظیم گردید و به امضای خریدار ، فروشنده و تسهیلات دهنده رسید و هر سه نسخه حکم واحد را دارد.و برای طرفین لازم الاجرا می باشد.</div>",
+        "plan_declaration_enabled": 0,
+        "plan_declaration_text": "",
+        "plan_declaration_signature_url": "",
+        "plan_contract_template_key": "hami-retirees-final-1405-v2",
+        "contract_first_due_rule": "jalali_month_end_half",
+        "contract_signing_mode": "physical",
+        "completed_check_files_enabled": 0,
+        "plan_conditions": "✔ ثبت کسر اقساط در سامانه بتا به آدرس: rnhttps://beta.bkr724.ir/rn✔ سن متقاضی 18 تا 70 سالrn✔ سن 70 تا 75 : ارائه یک فقره چک (شخص ثالث)",
+        "required_document_descriptions": {
+          "national_card_front": "لطفا واضح و خوانا باشد.",
+          "national_card_back": "لطفا واضح و خوانا باشد.",
+          "payslip": "آخرین فیش حقوقی (دریافت از سامانه تامین اجتماعی)"
+        },
+        "occupation_documents_enabled": 0,
+        "required_documents_by_occupation": {
+          "official_employee": [],
+          "contract_employee": [],
+          "worker": [],
+          "freelancer": [],
+          "retired": [],
+          "pensioner": [],
+          "employer": [],
+          "other": []
+        },
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "loanAmount",
+        "installmentCount",
+        "totalPayment",
+        "installmentAmount",
+        "walletCharge",
+        "operationCostWithVat"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "payslip"
+      ],
+      "display_fields_context": {
+        "mlr_loan_request_form": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "operationCostWithVat"
+        ],
+        "mlr_loan_calculator": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "operationCostWithVat"
+        ]
+      }
+    },
+    {
+      "wp_id": 5,
+      "name": "سپه مهر (نیروهای مسلح)،غیرفعال",
+      "type": "leasing",
+      "is_active": false,
+      "listed_for_applicants": false,
+      "explicitly_disabled": false,
+      "display_order": 300,
+      "description": null,
+      "created_at": "2025-12-14 11:24:54",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 0,
+        "visibility_contexts": [],
+        "applicant_visible": 0,
+        "min_amount": 100000000,
+        "max_amount": 3000000000,
+        "active_installments": "12,18,24,36",
+        "supplier_costs_percent": 4,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 0,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 1,
+        "interest_rate": 23,
+        "effective_interest_rate": 60.58,
+        "credit_share_percent": 100,
+        "other_deductions_amount": 1500000,
+        "plan_letterhead_url": "",
+        "plan_footer_url": "",
+        "plan_contract_text": "",
+        "plan_declaration_enabled": 0,
+        "plan_declaration_text": "",
+        "plan_declaration_signature_url": "",
+        "plan_contract_template_key": "",
+        "contract_first_due_rule": "interval",
+        "contract_signing_mode": "physical",
+        "completed_check_files_enabled": 1,
+        "plan_conditions": "",
+        "required_document_descriptions": [],
+        "occupation_documents_enabled": 0,
+        "required_documents_by_occupation": {
+          "official_employee": [],
+          "contract_employee": [],
+          "worker": [],
+          "freelancer": [],
+          "retired": [],
+          "pensioner": [],
+          "employer": [],
+          "other": []
+        },
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "loanAmount",
+        "totalPayment",
+        "installmentAmount",
+        "walletCharge",
+        "operationCostWithVat"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "birth_certificate",
+        "payslip",
+        "additional_documents"
+      ],
+      "display_fields_context": {
+        "mlr_loan_request_form": [
+          "loanAmount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "numberOfInstallments",
+          "operationCostWithVat"
+        ],
+        "mlr_loan_calculator": [
+          "loanAmount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "numberOfInstallments",
+          "operationCostWithVat"
+        ]
+      }
+    },
+    {
+      "wp_id": 6,
+      "name": "همیار (بازنشستگان کشوری صادرات)",
+      "type": "leasing",
+      "is_active": false,
+      "listed_for_applicants": false,
+      "explicitly_disabled": false,
+      "display_order": 250,
+      "description": null,
+      "created_at": "2025-12-14 11:29:38",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 0,
+        "visibility_contexts": [],
+        "applicant_visible": 0,
+        "min_amount": 100000000,
+        "max_amount": 2000000000,
+        "active_installments": "12",
+        "supplier_costs_percent": 6.5,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 130,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 1,
+        "interest_rate": 23,
+        "effective_interest_rate": 53.9,
+        "credit_share_percent": 100,
+        "other_deductions_amount": 3000000,
+        "plan_letterhead_url": "https://babanoell.com/wp-content/uploads/h-6.jpg",
+        "plan_footer_url": "https://babanoell.com/wp-content/uploads/h-5.jpg",
+        "plan_contract_text": "",
+        "plan_contract_template_key": "",
+        "contract_first_due_rule": "interval",
+        "contract_signing_mode": "physical",
+        "completed_check_files_enabled": 0,
+        "plan_conditions": "",
+        "required_document_descriptions": [],
+        "occupation_documents_enabled": 0,
+        "required_documents_by_occupation": {
+          "official_employee": [],
+          "contract_employee": [],
+          "worker": [],
+          "freelancer": [],
+          "retired": [],
+          "pensioner": [],
+          "employer": [],
+          "other": []
+        },
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "loanAmount",
+        "totalPayment",
+        "installmentAmount",
+        "walletCharge",
+        "operationCostWithVat"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "birth_certificate",
+        "payslip"
+      ],
+      "display_fields_context": {
+        "mlr_loan_request_form": [
+          "loanAmount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "numberOfInstallments",
+          "operationCostWithVat"
+        ],
+        "mlr_loan_calculator": [
+          "loanAmount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "numberOfInstallments",
+          "operationCostWithVat"
+        ]
+      }
+    },
+    {
+      "wp_id": 7,
+      "name": "سفیر (خودرو سواری،نو)",
+      "type": "leasing",
+      "is_active": true,
+      "listed_for_applicants": true,
+      "explicitly_disabled": false,
+      "display_order": 120,
+      "description": null,
+      "created_at": "2026-01-08 10:48:11",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 1,
+        "visibility_contexts": [
+          "mlr_loan_request_form",
+          "mlr_applicant_loan_request_form",
+          "mlr_loan_calculator"
+        ],
+        "applicant_visible": 1,
+        "min_amount": 2000000000,
+        "max_amount": 58000000000,
+        "active_installments": "6,9,12,18",
+        "supplier_costs_percent": 12,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 150,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 3,
+        "interest_rate": 26,
+        "effective_interest_rate": 45,
+        "credit_share_percent": 70,
+        "other_deductions_amount": 3000000,
+        "plan_letterhead_url": "",
+        "plan_footer_url": "",
+        "plan_contract_text": "",
+        "plan_contract_template_key": "",
+        "contract_first_due_rule": "interval",
+        "contract_signing_mode": "physical",
+        "completed_check_files_enabled": 1,
+        "plan_conditions": "✔ داشتن رتبه اعتباری A/B/C rn✔ نداشتن معوقه بانکی چک بر گشتیrn✔ داشتن چک صیادی بنفشrn✔ سن متقاضی 18 تا 70 سال ؛ با احتساب مدت قرارداد",
+        "required_document_descriptions": {
+          "national_card_front": "کپی برابر اصل پشت و رو کارت ملی جدید یا رسید ثبت نام کارت ملی",
+          "national_card_back": "کپی برابر اصل پشت و رو کارت ملی جدید یا رسید ثبت نام کارت ملی",
+          "birth_certificate": "کپی برابر اصل کلیه صفحات شناسنامه",
+          "payslip": "آخرین فیش حقوقی مهر شده + لیست سوابق بیمه",
+          "employment_certificate": "کپی حکم کارگزینی یا اصل گواهی اشتغال",
+          "business_license": "کپی برابر اصل جواز کسب یا پروانه فعالیت",
+          "workplace_document": "کپی برابر اصل سند مالکیت یا اجاره نامه از محل فعالیت با اعتبار حداقل 4 ماه",
+          "account_statement": "پرینت حساب سه ماه اخیر با تایید و مهر بانک"
+        },
+        "occupation_documents_enabled": 1,
+        "required_documents_by_occupation": {
+          "official_employee": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "payslip",
+            "sana_certificate",
+            "residence_document",
+            "account_statement"
+          ],
+          "contract_employee": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "employment_certificate",
+            "sana_certificate",
+            "residence_document",
+            "account_statement"
+          ],
+          "worker": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "employment_certificate",
+            "sana_certificate",
+            "residence_document",
+            "account_statement"
+          ],
+          "freelancer": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "business_license",
+            "sana_certificate",
+            "residence_document",
+            "workplace_document",
+            "account_statement"
+          ],
+          "retired": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "payslip",
+            "sana_certificate",
+            "residence_document",
+            "account_statement"
+          ],
+          "pensioner": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "payslip",
+            "sana_certificate",
+            "residence_document",
+            "account_statement"
+          ],
+          "employer": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "business_license",
+            "sana_certificate",
+            "residence_document",
+            "workplace_document",
+            "account_statement"
+          ],
+          "other": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "sana_certificate",
+            "residence_document",
+            "account_statement",
+            "activity_license"
+          ]
+        },
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "prepayment",
+        "totalPayment",
+        "installmentAmount",
+        "walletCharge",
+        "guaranteeCheckTotal",
+        "numberOfInstallments"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "birth_certificate",
+        "sana_certificate",
+        "residence_document",
+        "account_statement",
+        "activity_license"
+      ],
+      "display_fields_context": {
+        "mlr_loan_request_form": [
+          "prepayment",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "guaranteeCheckTotal",
+          "numberOfInstallments"
+        ],
+        "mlr_applicant_loan_request_form": [
+          "prepayment",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "guaranteeCheckTotal",
+          "numberOfInstallments"
+        ],
+        "mlr_loan_calculator": [
+          "prepayment",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "guaranteeCheckTotal",
+          "numberOfInstallments"
+        ]
+      }
+    },
+    {
+      "wp_id": 8,
+      "name": "چک یار(غیرفعال)",
+      "type": "leasing",
+      "is_active": false,
+      "listed_for_applicants": false,
+      "explicitly_disabled": false,
+      "display_order": 320,
+      "description": null,
+      "created_at": "2026-01-10 11:20:38",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 1,
+        "applicant_visible": 0,
+        "min_amount": 100000000,
+        "max_amount": 5000000000,
+        "active_installments": "6,12,24,36",
+        "supplier_costs_percent": 3,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 150,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 3,
+        "interest_rate": 26,
+        "effective_interest_rate": 50,
+        "credit_share_percent": 100,
+        "other_deductions_amount": 3000000,
+        "plan_letterhead_url": "https://babanoell.com/wp-content/uploads/سربرگ.png",
+        "plan_footer_url": "https://babanoell.com/wp-content/uploads/22-1.png",
+        "plan_contract_text": "مديريت محترم شركت واسپاري صنعت نفت آیندگانrnبا سلامrnاينجانب [full_name] فرزند [father_name] تاریخ تولد [birth_date] به شماره شناسنامه [certificate_number] شماره ملی [national_code] و تلفن همراه [mobile_number] ، تقاضاي دريافت تسهيلات از آن شركت به مبلغ [loan_amount] ريال با مدت دوره بازپرداخت اقساط [installment_count] ماهه با تناوب پرداخت [installment_interval] ماهه جهت خريد یک دستگاه -[product_name] را دارم.rnrnاطلاعات محل سکونت متقاضي:rnنوع: استیجاری ⬜ ملکی ⬜rnآدرس: [residential_address]rnکدپستی: [postal_code] تلفن با کد شهر: [phone_number]rnrnاطلاعات شغلی متقاضي:rnنوع شغل: کارمند ⬜ شغل آزاد ⬜rnآدرس: [work_address]rnکدپستی: [postal_code] تلفن با کد شهر: [phone_number]rnrnبند 1: شركت در رد يا قبول تقاضاي متقاضیان مختار بوده و پيش از امضا قرارداد هيچگونه تعهدي در قبال پرداخت تسهيلات ندارد.rnبند 2: متقاضی با امضای ذیل این فرم، صحت موارد مندرج در فرم را تاييد نموده و در صورت درج اطلاعات خلاف واقع، شركت مجاز خواهد بود در هر مرحله نسبت به توقف ارائه خدمات به متقاضي اقدام نمايد.rnبند 3: با امضای ذیل این فرم، متقاضی اقرار می‌نماید کلیه توضیحات مربوط به شرایط تشکیل و تکمیل پرونده، نحوه محاسبه اقساط، شرایط عقد قرارداد و مبالغ بیمه‌ها به ایشان تفهیم گردیده است و متقاضی با آگاهی کامل و اختیار تام، نسبت به دریافت تسهیلات جهت خرید کالای فوق‌الذکر اقدام نموده است و چنانچه قبل از دریافت تسهیلات به هر دلیل و عنوانی از پیگیری تقاضای خود و دریافت تسهیلات منصرف شود شرکت واسپاری صنعت نفت آیندگان مجاز خواهد بود کلیه هزینه های انجام شده را به تشخیص خود از مبالغ پرداختی ایشان کسر نماید و متقاضی ضمن عقد خارج لازم حق اعتراض نسبت به تصمیم شرکت واسپاری صنعت نفت آیندگان را در خصوص کسر هزینه‌ها و خسارات متعلقه از خود سلب و ساقط نموده است.rnrn[full_name]rnrnامضا و اثر انگشت_تاریخrnrn&nbsp;rnrn&nbsp;rn<p style=\"text-align: center\"><strong>rnماده 36 دستورالعمل اجرایی تأسیس، فعالیت و نظارت بر شرکت‌های لیزینگ (واسپاری) بانک مرکزی جمهوری اسلامی ایران</strong></p>rnنام و نام خانوادگی: [full_name]rn1. مبلغ تسهیلات: [loan_amount] ریالrn2. نرخ سود تسهیلات اعطایی: 26% سالیانه (این نرخ با توجه به ماده 34 دستورالعمل فوق‌الذکر تعیین شده است)rnنحوه محاسبه اقساط در قراردادهای اجاره‌به‌شرط‌تملیک و فروش اقساطی (در رهن) طبق فرمول PMT می‌باشد.rn3. قیمت نقدی فروش کالا: [loan_amount] ریالrn4.میزان پیش‌ دریافت: [prepayment] ریال (این مبلغ می‌بایست در وجه لیزینگ و یا فروشنده/تأمین‌کننده کالا به صورت نقدی پرداخت گردد)rn5. چنانچه متقاضی قبل از عقد قرارداد به هر دلیل و عنوانی از دریافت تسهیلات منصرف شود لیزینگ مجاز خواهد بود مبلغ ده میلیون ریال بابت هزینه‌های انجام شده از مبالغ پرداختی متقاضی کسر نماید و الباقی مبلغ پرداختی را به متقاضی عودت نماید. ضمناً انصراف از دریافت تسهیلات پس از عقد قرارداد با لیزینگ مجاز نمی‌باشد و تنها در صورت تسویه زودتر از موعد امکان فسخ قرارداد میسر است.rn6. در قراردادهای فروش اقساطی (در رهن)، قیمت فروش قسطی از مجموع بهای فروش نقدی کالا و سود متعلقه به تسهیلات محاسبه می گردد و حسب شرایط مندرج در قرارداد منعقده با متقاضی، بخشی از قیمت فروش قسطی تحت عنوان پیش‌پرداخت از سوی متقاضی به صورت نقدی به لیزینگ و یا فروشنده/تأمین‌کننده کالا پرداخت و الباقی قیمت فروش قسطی در سررسیدهای مشخص شده در قرارداد از سوی متقاضی به لیزینگ پرداخت می‌شود.rn7. در قراردادهای اجاره‌به‌شرط‌تملیک، مال‌الاجاره از مجموع پیش‌پرداخت متقاضی، تسهیلات و سود متعلقه محاسبه می‌گردد و حسب شرایط مندرج در قرارداد منعقده با متقاضی، بخش پیش‌پرداخت به صورت نقدی به لیزینگ و یا فروشنده/تأمین‌کننده کالا پرداخت و الباقی مال‌الاجاره در سررسیدهای مشخص شده در قرارداد از سوی متقاضی به لیزینگ پرداخت می‌شود.rn8. تاريخ تحويل کالا به متقاضی بر اساس شرایط و امكانات فروشنده/تأمین‌کننده کالا خواهد بود و لیزینگ در قبال افزايش زمان انتظار و تأخير در تحويل، هيچگونه مسئولیتی نداشته و خسارتي به متقاضي پرداخت نخواهد كرد. همچنین در صورت عدم تحویل به موقع کالا از سوی فروشنده/تأمین‌کننده کالا به متقاضی و در صورت واریز وجه تسهیلات از سوی لیزینگ در وجه فروشنده/تأمین‌کننده کالا، متقاضی مکلف به بازپرداخت اقساط خود در مواعد مقرر بنا به شرایط تعیین شده برای دوره تنفس می‌باشد. ضمناً در صورت واریز هرگونه مبلغی در وجه فروشنده/تأمین‌کننده کالا اعم از پیش پرداخت یا هر مبلغ دیگری، هیچگونه سودی از سوی لیزینگ به مبالغ پرداختی در وجه فروشنده/تأمین‌کننده کالا تعلق نمی گیرد و هرگونه سود یا جریمه تأخیر که به مبلغ پیش‌پرداخت متقاضی در وجه فروشنده/تأمین‌کننده کالا تعلق بگیرد منوط به ضوابط فروشنده/تأمین‌کننده کالا می‌باشد.rn9. در قراردادهای فروش اقساطی، انتقال مالکیت کالا به نام متقاضی در ابتدا و در زمان عقد قرارداد با لیزینگ صورت می‌پذیرد و در قراردادهای فروش اقساطی در رهن و اجاره‌به‌شرط‌تملیک، انتقال مالکیت کالا به نام متقاضی در پایان مدت قرارداد منعقده با لیزینگ و تسویه کامل بدهی و یا انجام تسویه زودتر از موعد بر اساس ضوابط لیزینگ، صورت می‌پذیرد. بدیهی است در صورت ایجاد حق فسخ برای لیزینگ و استفاده از آن، انتقال مالکیت در قراردادهای فروش اقساطی در رهن و اجاره‌به‌شرط‌تملیک خودبخود منتفی خواهد شد.rn10. متقاضی در قبال تسهیلات دریافتی لازم است وثایق و تضامین لازم و مکفی موردنظر لیزینگ را اعم از معرفی ضامن، تعهد کسر از حقوق، چک، سفته، وثیقه ملکی و .... به لیزینگ ارائه نماید. ضمناً در صورت قبول و پذیرش درخواست متقاضی دریافت تسهیلات، متقاضی و ضامن/ضامنین وی الزاماً می‌بایست جهت امضاء نسخ قرارداد و تحویل اسناد تضمین به محل لیزینگ مراجعه نمایند. کلیه تضامین مأخوذه از تسهیلات‌گیرنده و ضامنین وی، طبق ضوابط تا تسویه کامل قرارداد و پرداخت کل بدهی تسهیلات‌گیرنده نزد لیزینگ باقی می‌ماند و پس از تسویه حساب، لیزینگ نسبت به آزادسازی و عودت تضامین اقدام می‌نماید.rn11. در صورت عدم ایفای تعهدات از سوی تسهیلات‌گیرنده در سررسیدهای مقرر، تسهیلات‌گیرنده می‌بایست علاوه بر وجوه تأدیه نشده خود، وجه التزام تأخیر تأدیه دین را نیز معادل 6 درصد بعلاوه نرخ سود تسهیلات دریافتی مندرج در قرارداد منعقده با لیزینگ به لیزینگ پرداخت نماید. در خصوص ایفای تعهدات از سوی لیزینگ، از آنجاکه پس از عقد قرارداد با متقاضی و دریافت تضامین لازم از ایشان، لیزینگ می‌بایست وجه تسهیلات را به فروشنده/تأمین‌کننده کالا پرداخت نماید، لذا پس از اعلام کتبی تأمین‌کننده کالا مبنی بر آماده بودن کالا جهت تحویل به متقاضی، لیزینگ ملزم به پرداخت وجه تسهیلات تأیید شده متقاضی به فروشنده/تأمین‌کننده کالا می‌باشد.rn12. متقاضی می تواند هرگونه شکایت و اعتراض خود نسبت به خدمات ارائه شده از سوی لیزینگ را بدواً به واحد خدمات امور مشتریان لیزینگ ارائه نماید و در صورت عدم حصول نتیجه موضوع را به مدیرعامل لیزینگ منعکس نماید و در نهایت در صورت عدم رسیدگی نسبت به پیگیری از طریق مراجع قانونی اقدام نماید. سایر شرایط اعطای تسهیلات در شرکت واسپاری صنعت نفت آیندگانrn13. لیزینگ در رد یا قبول تقاضای متقاضیان دریافت تسهیلات مختار می باشد و کف و سقف تسهیلات بنا به تشخیص لیزینگ تعیین می‌گردد.rn14. متقاضی و ضامن/ضامنین وی نباید دارای چک برگشتی و یا تعهدات معوق (بدهی غیرجاری) نزد بانک‌ها، مؤسسات اعتباری و سایر لیزینگ‌ها باشند. چنانچه در هر مرحله ای از روند اعطای تسهیلات گزارش مربوطه توسط لیزینگ اخذ گردد و متقاضی یا ضامن/ضامنین ایشان دارای چک برگشتی و یا تعهدات معوق (بدهی غیرجاری) باشند، لیزینگ مجاز به ابطال پرونده اعتباری و عدم اعطای تسهیلات به متقاضی می‌باشد.rn15. مدارک ارائه شده از سوی متقاضی و ضامن/ضامنین در این مرحله صرفاً جهت بررسي‌هاي اوليه مي‌باشد و پس از كنترل مدارک توسط کارشناسان لیزینگ و در صورت نياز ممکن است مدارک دیگری نیز از متقاضي و یا ضامن/ضامنین اخذ گردد.rn16. در صورت نیاز به صدور بیمه نامه، هزينه صدور و تمدید بیمه‌های شخص ثالث و بدنه برای کل مدت قرارداد بر عهده متقاضی است و بر اساس ضوابط لیزینگ و یا فروشنده/تأمین‌کننده کالا اقدام خواهد شد.rn17. ملاک عمل بابت تعیین نرخ سود تسهیلات، تاریخ انقعاد قرارداد لیزینگ با متقاضی و بابت تعیین قیمت کالا، تأییدیه فروشنده/تأمین‌کننده کالا می‌باشد و تاریخ درخواست متقاضی به هیچ عنوان ملاک عمل محاسبات قرار نمی‌گیرد.rn18. چنانچه در حین اجرای روند عقد قرارداد با لیزینگ و تحویل کالا به متقاضی، کالای انتخابی متقاضی مشمول افزایش قیمت از سوی فروشنده/تأمین‌کننده کالا شود، مابه‌التفاوت قیمت از سوی متقاضی نقداً در وجه لیزینگ یا فروشنده/تأمین‌کننده کالا پرداخت خواهد شد.rn19. در صورتی که خریدار درخواست تسویه تمام بدهی خود پیش از پایان قرارداد منعقده با لیزینگ را به صورت یکجا داشته باشد می‌بایست درخواست خود را به صورت کتبی به لیزینگ ارائه نماید و در صورت موافقت و حسب شرایط و ضوابط مورد عمل لیزینگ در زمان پذیرش تقاضا، لیزینگ مطابق با بخشنامه شماره 00/256068مورخ 1400/09/04 بانک مرکزی، 90 درصد سود مستتر در اقساط زودپرداخت را متناسب با مدت باقیمانده تا سررسید قسط یا اقساط پرداخت شده، به عنوان پاداش به خریدار مسترد می‌نماید. در صورتی‌که تأمین‌کننده کالا شرایط خاصی در این خصوص داشته باشد، رعایت شرایط فروشنده/تأمین‌کننده کالا نیز برای خریدار الزامی خواهد بود.rn20. اطلاعات ارائه شده متقاضی و ضامن/ضامنین ممکن است در جهت تعیین اهلیت، اعتبارسنجی، استعلام وضعیت چک های برگشتی، تسهیلات و تعهدات افراد حقیقی و حقوقی استفاده شود به همین منظور به شرکت واسپاری صنعت نفت آیندگان اجازه می دهند تا: اطلاعات ایشان را که قبلا توسط سامانه های اعتبارسنجی مجاز گردآوری شده به صورت مستمر از سامانه های مذکور درخواست و دریافت نموده و از آن جهت اعتبارسنجی ایشان استفاده نماید، اطلاعات ایشان را به صورت مستمر به سامانه های اعتبارسنجی مجازارسال نماید تا از این طریق زمینه لازم جهت اعطای تسهیلات را فراهم نموده، از کامل بودن اطلاعات اطمینان حاصل نماید و جامعیت سیستم را نیز حفظ کند. همچنین خریدار و ضامن/ضامنین حق هرگونه دادخواهی، اعلام دعوی و مطالبه خسارت و صدمه ناشی از استفاده و پردازش اطلاعات خود در سامانه‌های اعتبارسنجی مجاز از سوی بانک مرکزی جمهوری اسلامی ایران را از خود سلب می‌نمایند.rn21. با توجه به قانون مبارزه با پولشویی مصوب 1386/11/02 مجلس شورای اسلامی و قانون اصلاح قانون مبارزه با پولشویی مصوب 1397/07/03 مجلس شورای اسلامی، متقاضی و ضامن/ضامنین متعهد می‌شوند ضمن رعایت مواد قانون یاد شده از هرگونه اقدامی که منجر به پولشویی گردد خودداری نموده و همچنین به اشخاص ثالث اجازه استفاده از حساب ها و ابزارهای بانکداری الکترونیکی خود را ندهند و همچنین اعلام می‌نمایند اطلاعات ارائه شده بر اساس آخرین تغییرات می‌باشد و متعهد می‌گردند هرگونه تغییر در کد و نشانی پستی و سایر تغییرات را در کوتاه ترین زمان ممکن به مراجع قانونی ذی‌ربط (ثبت احوال و یا اسناد و املاک و ...) اطلاع داده و مستندات تغییرات را به شرکت واسپاری صنعت نفت آیندگان نیز ارائه نمایند.rnدر همین راستا کلیه مبالغ اعم از پیش‌پرداخت، قسط و .... می‌بایست توسط خود فرد متقاضی به حساب لیزینگ واریز شود.rnاینجانبان متقاضی و ضامن/ضامنین با امضاء ذیل این فرم اقرار و اعلام می‌داریم: در خصوص کلیه موارد بالا توضیحات کافی به اینجانبان ارائه شده است و حق هرگونه دادخواهی، اعلام دعوی و مطالبه خسارت و صدمه ناشی از عدم اطلاع از موارد فوق را از خود سلب می‌نماییم.rnهمچنین کلیه مدارک و اطلاعات ارائه شده اینجانبان به لیزینگ واقعی، کامل و صحیح می‌باشد و در صورت ارائه اطلاعات خلاف واقع، لیزینگ در هر مرحله مجاز خواهد بود نسبت به توقف ارائه خدمات به متقاضي اقدام نماید.rnrn[full_name]                                                                                          نام و نام خانوادگی ضامن/ضامنینrnامضا و اثر انگشت                                                                                              امضا و اثر انگشتrnrn&nbsp;rnrn&nbsp;rnrn&nbsp;rnrn&nbsp;rnrn&nbsp;rnrn&nbsp;rnrn&nbsp;rnrn&nbsp;",
+        "plan_conditions": "",
+        "required_document_descriptions": [],
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "loanAmount",
+        "installmentCount",
+        "totalPayment",
+        "installmentAmount",
+        "walletCharge",
+        "guaranteeCheckTotal",
+        "numberOfInstallments",
+        "operationCostWithVat"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "birth_certificate",
+        "payslip",
+        "business_license",
+        "sana_certificate",
+        "account_statement",
+        "additional_documents"
+      ],
+      "display_fields_context": {
+        "mlr_loan_calculator": [
+          "loanAmount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "guaranteeCheckTotal",
+          "numberOfInstallments",
+          "operationCostWithVat"
+        ],
+        "mlr_loan_request_form": [
+          "loanAmount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "guaranteeCheckTotal",
+          "numberOfInstallments",
+          "operationCostWithVat"
+        ]
+      }
+    },
+    {
+      "wp_id": 9,
+      "name": "نوین (تجهیزات)",
+      "type": "leasing",
+      "is_active": false,
+      "listed_for_applicants": true,
+      "explicitly_disabled": false,
+      "display_order": 310,
+      "description": null,
+      "created_at": "2026-01-10 12:59:42",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 1,
+        "applicant_visible": 0,
+        "min_amount": 7000000000,
+        "max_amount": 15000000000,
+        "active_installments": "12,18,24",
+        "supplier_costs_percent": 3.5,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 130,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 1,
+        "interest_rate": 26,
+        "effective_interest_rate": 60,
+        "credit_share_percent": 70,
+        "other_deductions_amount": 3000000,
+        "plan_letterhead_url": "https://babanoell.com/wp-content/uploads/Untitled-33.png",
+        "plan_footer_url": "https://babanoell.com/wp-content/uploads/22-1.png",
+        "plan_contract_text": "مديريت محترم شركت واسپاري صنعت نفت آیندگانrnبا سلامrnاينجانب [full_name] فرزند [father_name] تاریخ تولد [birth_date] به شماره شناسنامه [certificate_number] شماره ملی [national_code] و تلفن همراه [mobile_number] ، تقاضاي دريافت تسهيلات از آن شركت به مبلغ 10,000,000,000 ريال با مدت دوره بازپرداخت اقساط [installment_count] ماهه با تناوب پرداخت [installment_interval] ماهه جهت خريد یک دستگاه -[product_name] را دارم.rnrnاطلاعات محل سکونت متقاضي:rnنوع: استیجاری ⬜ ملکی ⬜rnآدرس: [residential_address]rnکدپستی: [postal_code] تلفن با کد شهر: [phone_number]rnrnاطلاعات شغلی متقاضي:rnنوع شغل: کارمند ⬜ شغل آزاد ⬜rnآدرس: [work_address]rnکدپستی: [postal_code] تلفن با کد شهر: [phone_number]rnrnبند 1: شركت در رد يا قبول تقاضاي متقاضیان مختار بوده و پيش از امضا قرارداد هيچگونه تعهدي در قبال پرداخت تسهيلات ندارد.rnبند 2: متقاضی با امضای ذیل این فرم، صحت موارد مندرج در فرم را تاييد نموده و در صورت درج اطلاعات خلاف واقع، شركت مجاز خواهد بود در هر مرحله نسبت به توقف ارائه خدمات به متقاضي اقدام نمايد.rnبند 3: با امضای ذیل این فرم، متقاضی اقرار می‌نماید کلیه توضیحات مربوط به شرایط تشکیل و تکمیل پرونده، نحوه محاسبه اقساط، شرایط عقد قرارداد و مبالغ بیمه‌ها به ایشان تفهیم گردیده است و متقاضی با آگاهی کامل و اختیار تام، نسبت به دریافت تسهیلات جهت خرید کالای فوق‌الذکر اقدام نموده است و چنانچه قبل از دریافت تسهیلات به هر دلیل و عنوانی از پیگیری تقاضای خود و دریافت تسهیلات منصرف شود شرکت واسپاری صنعت نفت آیندگان مجاز خواهد بود کلیه هزینه های انجام شده را به تشخیص خود از مبالغ پرداختی ایشان کسر نماید و متقاضی ضمن عقد خارج لازم حق اعتراض نسبت به تصمیم شرکت واسپاری صنعت نفت آیندگان را در خصوص کسر هزینه‌ها و خسارات متعلقه از خود سلب و ساقط نموده است.rnrn[full_name]rnrnامضا و اثر انگشت_تاریخrnrn&nbsp;rnrn&nbsp;rnrn&nbsp;rnrnماده 36 دستورالعمل اجرایی تأسیس، فعالیت و نظارت بر شرکت‌های لیزینگ (واسپاری) بانک مرکزی جمهوری اسلامی ایرانrnrnنام و نام خانوادگی: [full_name]rn1. مبلغ تسهیلات: 10,000,000,000ریالrn2. نرخ سود تسهیلات اعطایی: 26% سالیانه (این نرخ با توجه به ماده 34 دستورالعمل فوق‌الذکر تعیین شده است)rnنحوه محاسبه اقساط در قراردادهای اجاره‌به‌شرط‌تملیک و فروش اقساطی (در رهن) طبق فرمول PMT می‌باشد.rn3. قیمت نقدی فروش کالا: [loan_amount] ریالrn4.میزان پیش‌ دریافت: [prepayment] ریال (این مبلغ می‌بایست در وجه لیزینگ و یا فروشنده/تأمین‌کننده کالا به صورت نقدی پرداخت گردد)rn5. چنانچه متقاضی قبل از عقد قرارداد به هر دلیل و عنوانی از دریافت تسهیلات منصرف شود لیزینگ مجاز خواهد بود مبلغ ده میلیون ریال بابت هزینه‌های انجام شده از مبالغ پرداختی متقاضی کسر نماید و الباقی مبلغ پرداختی را به متقاضی عودت نماید. ضمناً انصراف از دریافت تسهیلات پس از عقد قرارداد با لیزینگ مجاز نمی‌باشد و تنها در صورت تسویه زودتر از موعد امکان فسخ قرارداد میسر است.rn6. در قراردادهای فروش اقساطی (در رهن)، قیمت فروش قسطی از مجموع بهای فروش نقدی کالا و سود متعلقه به تسهیلات محاسبه می گردد و حسب شرایط مندرج در قرارداد منعقده با متقاضی، بخشی از قیمت فروش قسطی تحت عنوان پیش‌پرداخت از سوی متقاضی به صورت نقدی به لیزینگ و یا فروشنده/تأمین‌کننده کالا پرداخت و الباقی قیمت فروش قسطی در سررسیدهای مشخص شده در قرارداد از سوی متقاضی به لیزینگ پرداخت می‌شود.rn7. در قراردادهای اجاره‌به‌شرط‌تملیک، مال‌الاجاره از مجموع پیش‌پرداخت متقاضی، تسهیلات و سود متعلقه محاسبه می‌گردد و حسب شرایط مندرج در قرارداد منعقده با متقاضی، بخش پیش‌پرداخت به صورت نقدی به لیزینگ و یا فروشنده/تأمین‌کننده کالا پرداخت و الباقی مال‌الاجاره در سررسیدهای مشخص شده در قرارداد از سوی متقاضی به لیزینگ پرداخت می‌شود.rn8. تاريخ تحويل کالا به متقاضی بر اساس شرایط و امكانات فروشنده/تأمین‌کننده کالا خواهد بود و لیزینگ در قبال افزايش زمان انتظار و تأخير در تحويل، هيچگونه مسئولیتی نداشته و خسارتي به متقاضي پرداخت نخواهد كرد. همچنین در صورت عدم تحویل به موقع کالا از سوی فروشنده/تأمین‌کننده کالا به متقاضی و در صورت واریز وجه تسهیلات از سوی لیزینگ در وجه فروشنده/تأمین‌کننده کالا، متقاضی مکلف به بازپرداخت اقساط خود در مواعد مقرر بنا به شرایط تعیین شده برای دوره تنفس می‌باشد. ضمناً در صورت واریز هرگونه مبلغی در وجه فروشنده/تأمین‌کننده کالا اعم از پیش پرداخت یا هر مبلغ دیگری، هیچگونه سودی از سوی لیزینگ به مبالغ پرداختی در وجه فروشنده/تأمین‌کننده کالا تعلق نمی گیرد و هرگونه سود یا جریمه تأخیر که به مبلغ پیش‌پرداخت متقاضی در وجه فروشنده/تأمین‌کننده کالا تعلق بگیرد منوط به ضوابط فروشنده/تأمین‌کننده کالا می‌باشد.rn9. در قراردادهای فروش اقساطی، انتقال مالکیت کالا به نام متقاضی در ابتدا و در زمان عقد قرارداد با لیزینگ صورت می‌پذیرد و در قراردادهای فروش اقساطی در رهن و اجاره‌به‌شرط‌تملیک، انتقال مالکیت کالا به نام متقاضی در پایان مدت قرارداد منعقده با لیزینگ و تسویه کامل بدهی و یا انجام تسویه زودتر از موعد بر اساس ضوابط لیزینگ، صورت می‌پذیرد. بدیهی است در صورت ایجاد حق فسخ برای لیزینگ و استفاده از آن، انتقال مالکیت در قراردادهای فروش اقساطی در رهن و اجاره‌به‌شرط‌تملیک خودبخود منتفی خواهد شد.rn10. متقاضی در قبال تسهیلات دریافتی لازم است وثایق و تضامین لازم و مکفی موردنظر لیزینگ را اعم از معرفی ضامن، تعهد کسر از حقوق، چک، سفته، وثیقه ملکی و .... به لیزینگ ارائه نماید. ضمناً در صورت قبول و پذیرش درخواست متقاضی دریافت تسهیلات، متقاضی و ضامن/ضامنین وی الزاماً می‌بایست جهت امضاء نسخ قرارداد و تحویل اسناد تضمین به محل لیزینگ مراجعه نمایند. کلیه تضامین مأخوذه از تسهیلات‌گیرنده و ضامنین وی، طبق ضوابط تا تسویه کامل قرارداد و پرداخت کل بدهی تسهیلات‌گیرنده نزد لیزینگ باقی می‌ماند و پس از تسویه حساب، لیزینگ نسبت به آزادسازی و عودت تضامین اقدام می‌نماید.rn11. در صورت عدم ایفای تعهدات از سوی تسهیلات‌گیرنده در سررسیدهای مقرر، تسهیلات‌گیرنده می‌بایست علاوه بر وجوه تأدیه نشده خود، وجه التزام تأخیر تأدیه دین را نیز معادل 6 درصد بعلاوه نرخ سود تسهیلات دریافتی مندرج در قرارداد منعقده با لیزینگ به لیزینگ پرداخت نماید. در خصوص ایفای تعهدات از سوی لیزینگ، از آنجاکه پس از عقد قرارداد با متقاضی و دریافت تضامین لازم از ایشان، لیزینگ می‌بایست وجه تسهیلات را به فروشنده/تأمین‌کننده کالا پرداخت نماید، لذا پس از اعلام کتبی تأمین‌کننده کالا مبنی بر آماده بودن کالا جهت تحویل به متقاضی، لیزینگ ملزم به پرداخت وجه تسهیلات تأیید شده متقاضی به فروشنده/تأمین‌کننده کالا می‌باشد.rn12. متقاضی می تواند هرگونه شکایت و اعتراض خود نسبت به خدمات ارائه شده از سوی لیزینگ را بدواً به واحد خدمات امور مشتریان لیزینگ ارائه نماید و در صورت عدم حصول نتیجه موضوع را به مدیرعامل لیزینگ منعکس نماید و در نهایت در صورت عدم رسیدگی نسبت به پیگیری از طریق مراجع قانونی اقدام نماید. سایر شرایط اعطای تسهیلات در شرکت واسپاری صنعت نفت آیندگانrn13. لیزینگ در رد یا قبول تقاضای متقاضیان دریافت تسهیلات مختار می باشد و کف و سقف تسهیلات بنا به تشخیص لیزینگ تعیین می‌گردد.rn14. متقاضی و ضامن/ضامنین وی نباید دارای چک برگشتی و یا تعهدات معوق (بدهی غیرجاری) نزد بانک‌ها، مؤسسات اعتباری و سایر لیزینگ‌ها باشند. چنانچه در هر مرحله ای از روند اعطای تسهیلات گزارش مربوطه توسط لیزینگ اخذ گردد و متقاضی یا ضامن/ضامنین ایشان دارای چک برگشتی و یا تعهدات معوق (بدهی غیرجاری) باشند، لیزینگ مجاز به ابطال پرونده اعتباری و عدم اعطای تسهیلات به متقاضی می‌باشد.rn15. مدارک ارائه شده از سوی متقاضی و ضامن/ضامنین در این مرحله صرفاً جهت بررسي‌هاي اوليه مي‌باشد و پس از كنترل مدارک توسط کارشناسان لیزینگ و در صورت نياز ممکن است مدارک دیگری نیز از متقاضي و یا ضامن/ضامنین اخذ گردد.rn16. در صورت نیاز به صدور بیمه نامه، هزينه صدور و تمدید بیمه‌های شخص ثالث و بدنه برای کل مدت قرارداد بر عهده متقاضی است و بر اساس ضوابط لیزینگ و یا فروشنده/تأمین‌کننده کالا اقدام خواهد شد.rn17. ملاک عمل بابت تعیین نرخ سود تسهیلات، تاریخ انقعاد قرارداد لیزینگ با متقاضی و بابت تعیین قیمت کالا، تأییدیه فروشنده/تأمین‌کننده کالا می‌باشد و تاریخ درخواست متقاضی به هیچ عنوان ملاک عمل محاسبات قرار نمی‌گیرد.rn18. چنانچه در حین اجرای روند عقد قرارداد با لیزینگ و تحویل کالا به متقاضی، کالای انتخابی متقاضی مشمول افزایش قیمت از سوی فروشنده/تأمین‌کننده کالا شود، مابه‌التفاوت قیمت از سوی متقاضی نقداً در وجه لیزینگ یا فروشنده/تأمین‌کننده کالا پرداخت خواهد شد.rn19. در صورتی که خریدار درخواست تسویه تمام بدهی خود پیش از پایان قرارداد منعقده با لیزینگ را به صورت یکجا داشته باشد می‌بایست درخواست خود را به صورت کتبی به لیزینگ ارائه نماید و در صورت موافقت و حسب شرایط و ضوابط مورد عمل لیزینگ در زمان پذیرش تقاضا، لیزینگ مطابق با بخشنامه شماره 00/256068مورخ 1400/09/04 بانک مرکزی، 90 درصد سود مستتر در اقساط زودپرداخت را متناسب با مدت باقیمانده تا سررسید قسط یا اقساط پرداخت شده، به عنوان پاداش به خریدار مسترد می‌نماید. در صورتی‌که تأمین‌کننده کالا شرایط خاصی در این خصوص داشته باشد، رعایت شرایط فروشنده/تأمین‌کننده کالا نیز برای خریدار الزامی خواهد بود.rn20. اطلاعات ارائه شده متقاضی و ضامن/ضامنین ممکن است در جهت تعیین اهلیت، اعتبارسنجی، استعلام وضعیت چک های برگشتی، تسهیلات و تعهدات افراد حقیقی و حقوقی استفاده شود به همین منظور به شرکت واسپاری صنعت نفت آیندگان اجازه می دهند تا: اطلاعات ایشان را که قبلا توسط سامانه های اعتبارسنجی مجاز گردآوری شده به صورت مستمر از سامانه های مذکور درخواست و دریافت نموده و از آن جهت اعتبارسنجی ایشان استفاده نماید، اطلاعات ایشان را به صورت مستمر به سامانه های اعتبارسنجی مجازارسال نماید تا از این طریق زمینه لازم جهت اعطای تسهیلات را فراهم نموده، از کامل بودن اطلاعات اطمینان حاصل نماید و جامعیت سیستم را نیز حفظ کند. همچنین خریدار و ضامن/ضامنین حق هرگونه دادخواهی، اعلام دعوی و مطالبه خسارت و صدمه ناشی از استفاده و پردازش اطلاعات خود در سامانه‌های اعتبارسنجی مجاز از سوی بانک مرکزی جمهوری اسلامی ایران را از خود سلب می‌نمایند.rn21. با توجه به قانون مبارزه با پولشویی مصوب 1386/11/02 مجلس شورای اسلامی و قانون اصلاح قانون مبارزه با پولشویی مصوب 1397/07/03 مجلس شورای اسلامی، متقاضی و ضامن/ضامنین متعهد می‌شوند ضمن رعایت مواد قانون یاد شده از هرگونه اقدامی که منجر به پولشویی گردد خودداری نموده و همچنین به اشخاص ثالث اجازه استفاده از حساب ها و ابزارهای بانکداری الکترونیکی خود را ندهند و همچنین اعلام می‌نمایند اطلاعات ارائه شده بر اساس آخرین تغییرات می‌باشد و متعهد می‌گردند هرگونه تغییر در کد و نشانی پستی و سایر تغییرات را در کوتاه ترین زمان ممکن به مراجع قانونی ذی‌ربط (ثبت احوال و یا اسناد و املاک و ...) اطلاع داده و مستندات تغییرات را به شرکت واسپاری صنعت نفت آیندگان نیز ارائه نمایند.rnدر همین راستا کلیه مبالغ اعم از پیش‌پرداخت، قسط و .... می‌بایست توسط خود فرد متقاضی به حساب لیزینگ واریز شود.rnاینجانبان متقاضی و ضامن/ضامنین با امضاء ذیل این فرم اقرار و اعلام می‌داریم: در خصوص کلیه موارد بالا توضیحات کافی به اینجانبان ارائه شده است و حق هرگونه دادخواهی، اعلام دعوی و مطالبه خسارت و صدمه ناشی از عدم اطلاع از موارد فوق را از خود سلب می‌نماییم.rnهمچنین کلیه مدارک و اطلاعات ارائه شده اینجانبان به لیزینگ واقعی، کامل و صحیح می‌باشد و در صورت ارائه اطلاعات خلاف واقع، لیزینگ در هر مرحله مجاز خواهد بود نسبت به توقف ارائه خدمات به متقاضي اقدام نماید.rnrn[full_name]                                                                                          نام و نام خانوادگی ضامن/ضامنینrnامضا و اثر انگشت                                                                                              امضا و اثر انگشتrnrn&nbsp;rnrn&nbsp;rnrn&nbsp;rnrn&nbsp;rnrn&nbsp;rnrn&nbsp;rnrn&nbsp;rnrn&nbsp;rnrn&nbsp;rnrn&nbsp;rnrn&nbsp;rnrn&nbsp;",
+        "plan_conditions": "✔ داشتن رتبه اعتباری A/B/C rn✔ نداشتن معوقه بانکیrn✔ نداشتن چک برگشتیrn✔ داشتن چک صیادی بنفشrn✔ سن متقاضی 18 تا 60 سال",
+        "required_document_descriptions": {
+          "national_card_front": "لطفا واضح و خوانا باشد.",
+          "national_card_back": "لطفا واضح و خوانا باشد.",
+          "birth_certificate": "3 صفحه اول شناسنامه به صورت واضح و خوانا بارگذاری شود.",
+          "payslip": "آخرین فیش حقوقی دریافتی (همراه با سربرگ و مهر سازمان)",
+          "business_license": "لطفا واضح و خوانا باشد و دارای اعتبار باشد.(در صورت نداشتن اعتبار، تائیدیه تمدید از اداره اصناف مورد تائید است)",
+          "sana_certificate": "لطفا واضح و خوانا باشد.",
+          "account_statement": "گردش حساب باید حتما 3 ماهه باشد و در فایل ارسالی مجموع مانده میانگین سه ماهه مشخص باشد.",
+          "activity_license": "در صورت داشتن مجوزات دیگر ، لطفا ارائه دهید.",
+          "additional_documents": "در صورت داشتن مدارک تکمیلی دیگر از این قسمت میتوانید بارگذاری نمایید.",
+          "signed_invoice_files": "با توجه به فاکتور رسمی ارسال شده ، 70 % مبلغ فاکتور تسهیلات اعطا میگردد."
+        },
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "loanAmount",
+        "installmentCount",
+        "prepayment",
+        "totalPayment",
+        "installmentAmount",
+        "walletCharge",
+        "numberOfInstallments",
+        "operationCostWithVat"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "birth_certificate",
+        "payslip",
+        "business_license",
+        "sana_certificate",
+        "account_statement",
+        "activity_license",
+        "additional_documents",
+        "signed_invoice_files"
+      ],
+      "display_fields_context": {
+        "mlr_loan_calculator": [
+          "loanAmount",
+          "prepayment",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "numberOfInstallments",
+          "operationCostWithVat"
+        ],
+        "mlr_loan_request_form": [
+          "loanAmount",
+          "installmentCount",
+          "prepayment",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "guaranteeCheckTotal",
+          "numberOfInstallments",
+          "operationCostWithVat"
+        ]
+      }
+    },
+    {
+      "wp_id": 10,
+      "name": "یاور بازنشستگان تامین اجتماعی (ملت) (100 تا 200 میلیون)",
+      "type": "leasing",
+      "is_active": false,
+      "listed_for_applicants": false,
+      "explicitly_disabled": false,
+      "display_order": 230,
+      "description": null,
+      "created_at": "2026-04-05 20:23:44",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 0,
+        "visibility_contexts": [],
+        "applicant_visible": 0,
+        "min_amount": 1000000000,
+        "max_amount": 2000000000,
+        "active_installments": "18,24",
+        "supplier_costs_percent": 8.5,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 130,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 1,
+        "interest_rate": 22.6,
+        "effective_interest_rate": 53.5,
+        "credit_share_percent": 100,
+        "other_deductions_amount": 1000000,
+        "plan_letterhead_url": "",
+        "plan_footer_url": "",
+        "plan_contract_text": "",
+        "plan_contract_template_key": "",
+        "contract_first_due_rule": "interval",
+        "contract_signing_mode": "physical",
+        "completed_check_files_enabled": 1,
+        "plan_conditions": "",
+        "required_document_descriptions": [],
+        "occupation_documents_enabled": 0,
+        "required_documents_by_occupation": {
+          "official_employee": [],
+          "contract_employee": [],
+          "worker": [],
+          "freelancer": [],
+          "retired": [],
+          "pensioner": [],
+          "employer": [],
+          "other": []
+        },
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "loanAmount",
+        "installmentCount",
+        "totalPayment",
+        "installmentAmount",
+        "walletCharge",
+        "operationCostWithVat"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "payslip"
+      ],
+      "display_fields_context": {
+        "mlr_loan_request_form": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "operationCostWithVat"
+        ],
+        "mlr_loan_calculator": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "operationCostWithVat"
+        ]
+      }
+    },
+    {
+      "wp_id": 11,
+      "name": "یاور بازنشستگان تامین اجتماعی (بلوبانک) (200 تا 300 میلیون)",
+      "type": "leasing",
+      "is_active": false,
+      "listed_for_applicants": true,
+      "explicitly_disabled": false,
+      "display_order": 180,
+      "description": null,
+      "created_at": "2026-04-22 11:48:19",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 0,
+        "visibility_contexts": [],
+        "applicant_visible": 0,
+        "min_amount": 2000000000,
+        "max_amount": 3000000000,
+        "active_installments": "18,24,36",
+        "supplier_costs_percent": 8.5,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 130,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 1,
+        "interest_rate": 23,
+        "effective_interest_rate": 53.9,
+        "credit_share_percent": 100,
+        "other_deductions_amount": 1000000,
+        "plan_letterhead_url": "",
+        "plan_footer_url": "",
+        "plan_contract_text": "",
+        "plan_contract_template_key": "",
+        "contract_first_due_rule": "interval",
+        "contract_signing_mode": "physical",
+        "completed_check_files_enabled": 1,
+        "plan_conditions": "✔ داشتن حساب فعال در بانک سامانrn✔ سن متقاضی 18 تا 75 سالrn✔ نیازمند احراز هویت انلاین می باشد.",
+        "required_document_descriptions": {
+          "national_card_front": "لطفا واضح و خوانا باشد.",
+          "national_card_back": "لطفا واضح و خوانا باشد.",
+          "payslip": "آخرین فیش حقوقی دریافتی (همراه با سربرگ و مهر سازمان)"
+        },
+        "occupation_documents_enabled": 0,
+        "required_documents_by_occupation": {
+          "official_employee": [],
+          "contract_employee": [],
+          "worker": [],
+          "freelancer": [],
+          "retired": [],
+          "pensioner": [],
+          "employer": [],
+          "other": []
+        },
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "loanAmount",
+        "installmentCount",
+        "totalPayment",
+        "installmentAmount",
+        "walletCharge",
+        "operationCostWithVat"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "payslip"
+      ],
+      "display_fields_context": {
+        "mlr_loan_request_form": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "operationCostWithVat"
+        ],
+        "mlr_loan_calculator": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "operationCostWithVat"
+        ]
+      }
+    },
+    {
+      "wp_id": 12,
+      "name": "یاور بازنشستگان تامین اجتماعی (ملت) (تا 100 میلیون)",
+      "type": "leasing",
+      "is_active": false,
+      "listed_for_applicants": false,
+      "explicitly_disabled": false,
+      "display_order": 220,
+      "description": null,
+      "created_at": "2026-04-22 12:54:14",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 0,
+        "visibility_contexts": [],
+        "applicant_visible": 0,
+        "min_amount": 100000000,
+        "max_amount": 1000000000,
+        "active_installments": "12",
+        "supplier_costs_percent": 8.5,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 130,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 1,
+        "interest_rate": 22.6,
+        "effective_interest_rate": 53.5,
+        "credit_share_percent": 100,
+        "other_deductions_amount": 1000000,
+        "plan_letterhead_url": "",
+        "plan_footer_url": "",
+        "plan_contract_text": "",
+        "plan_contract_template_key": "",
+        "contract_first_due_rule": "interval",
+        "contract_signing_mode": "physical",
+        "completed_check_files_enabled": 1,
+        "plan_conditions": "",
+        "required_document_descriptions": [],
+        "occupation_documents_enabled": 0,
+        "required_documents_by_occupation": {
+          "official_employee": [],
+          "contract_employee": [],
+          "worker": [],
+          "freelancer": [],
+          "retired": [],
+          "pensioner": [],
+          "employer": [],
+          "other": []
+        },
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "loanAmount",
+        "installmentCount",
+        "totalPayment",
+        "installmentAmount",
+        "walletCharge",
+        "operationCostWithVat"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "payslip"
+      ],
+      "display_fields_context": {
+        "mlr_loan_request_form": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "operationCostWithVat"
+        ],
+        "mlr_loan_calculator": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "operationCostWithVat"
+        ]
+      }
+    },
+    {
+      "wp_id": 13,
+      "name": "همیار (بازنشستگان کشوری صادرات) (ملت) (تا 100 میلیون)",
+      "type": "leasing",
+      "is_active": false,
+      "listed_for_applicants": false,
+      "explicitly_disabled": false,
+      "display_order": 280,
+      "description": null,
+      "created_at": "2026-05-11 12:44:06",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 0,
+        "visibility_contexts": [
+          "mlr_loan_request_form",
+          "mlr_loan_calculator"
+        ],
+        "applicant_visible": 0,
+        "min_amount": 100000000,
+        "max_amount": 1000000000,
+        "active_installments": "12",
+        "supplier_costs_percent": 6.5,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 130,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 1,
+        "interest_rate": 22.6,
+        "effective_interest_rate": 53.5,
+        "credit_share_percent": 100,
+        "other_deductions_amount": 1000000,
+        "plan_letterhead_url": "",
+        "plan_footer_url": "",
+        "plan_contract_text": "",
+        "plan_contract_template_key": "",
+        "contract_first_due_rule": "interval",
+        "contract_signing_mode": "physical",
+        "completed_check_files_enabled": 1,
+        "plan_conditions": "",
+        "required_document_descriptions": [],
+        "occupation_documents_enabled": 0,
+        "required_documents_by_occupation": {
+          "official_employee": [],
+          "contract_employee": [],
+          "worker": [],
+          "freelancer": [],
+          "retired": [],
+          "pensioner": [],
+          "employer": [],
+          "other": []
+        },
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "loanAmount",
+        "installmentCount",
+        "totalPayment",
+        "walletCharge",
+        "operationCostWithVat"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "payslip"
+      ],
+      "display_fields_context": {
+        "mlr_loan_request_form": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "operationCostWithVat"
+        ],
+        "mlr_loan_calculator": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "operationCostWithVat"
+        ]
+      }
+    },
+    {
+      "wp_id": 14,
+      "name": "همیار (بازنشستگان کشوری صادرات) (ملت) (100 تا 200 میلیون)",
+      "type": "leasing",
+      "is_active": false,
+      "listed_for_applicants": false,
+      "explicitly_disabled": false,
+      "display_order": 290,
+      "description": null,
+      "created_at": "2026-05-11 12:52:13",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 0,
+        "visibility_contexts": [
+          "mlr_loan_request_form",
+          "mlr_loan_calculator"
+        ],
+        "applicant_visible": 0,
+        "min_amount": 1000000000,
+        "max_amount": 2000000000,
+        "active_installments": "18,24",
+        "supplier_costs_percent": 6.5,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 130,
+        "acceptor_commission_percent": 2.49,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 1,
+        "interest_rate": 22.6,
+        "effective_interest_rate": 53.5,
+        "credit_share_percent": 100,
+        "other_deductions_amount": 1000000,
+        "plan_letterhead_url": "",
+        "plan_footer_url": "",
+        "plan_contract_text": "",
+        "plan_contract_template_key": "",
+        "contract_first_due_rule": "interval",
+        "contract_signing_mode": "physical",
+        "completed_check_files_enabled": 1,
+        "plan_conditions": "",
+        "required_document_descriptions": [],
+        "occupation_documents_enabled": 0,
+        "required_documents_by_occupation": {
+          "official_employee": [],
+          "contract_employee": [],
+          "worker": [],
+          "freelancer": [],
+          "retired": [],
+          "pensioner": [],
+          "employer": [],
+          "other": []
+        },
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "loanAmount",
+        "installmentCount",
+        "totalPayment",
+        "installmentAmount",
+        "walletCharge",
+        "operationCostWithVat"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "payslip"
+      ],
+      "display_fields_context": {
+        "mlr_loan_request_form": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "operationCostWithVat"
+        ],
+        "mlr_loan_calculator": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "operationCostWithVat"
+        ]
+      }
+    },
+    {
+      "wp_id": 15,
+      "name": "همیار (بازنشستگان کشوری صادرات) (بلوبانک) (200 تا 300 میلیون)",
+      "type": "leasing",
+      "is_active": true,
+      "listed_for_applicants": true,
+      "explicitly_disabled": false,
+      "display_order": 110,
+      "description": null,
+      "created_at": "2026-05-11 12:59:07",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 0,
+        "visibility_contexts": [
+          "mlr_loan_request_form",
+          "mlr_applicant_loan_request_form",
+          "mlr_loan_calculator"
+        ],
+        "applicant_visible": 1,
+        "min_amount": 2000000000,
+        "max_amount": 3000000000,
+        "active_installments": "24,36",
+        "supplier_costs_percent": 3.5,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 130,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 1,
+        "interest_rate": 23,
+        "effective_interest_rate": 53.9,
+        "credit_share_percent": 100,
+        "other_deductions_amount": 1000000,
+        "plan_letterhead_url": "",
+        "plan_footer_url": "",
+        "plan_contract_text": "",
+        "plan_contract_template_key": "",
+        "contract_first_due_rule": "interval",
+        "contract_signing_mode": "physical",
+        "completed_check_files_enabled": 0,
+        "plan_conditions": "✔ داشتن حساب فعال در بانک سامانrn✔ سن متقاضی 18 تا 75 سالrn✔ نیازمند احراز هویت انلاین می باشد.rn✔ این طرح فقط شامل بازنشستگان کشوری می باشدrn(مستمری بگیران شامل نمی شود)",
+        "required_document_descriptions": {
+          "national_card_front": "لطفا واضح و خوانا باشد.",
+          "national_card_back": "لطفا واضح و خوانا باشد.",
+          "payslip": "آخرین فیش حقوقی دریافتی (همراه با سربرگ و مهر سازمان)"
+        },
+        "occupation_documents_enabled": 0,
+        "required_documents_by_occupation": {
+          "official_employee": [],
+          "contract_employee": [],
+          "worker": [],
+          "freelancer": [],
+          "retired": [],
+          "pensioner": [],
+          "employer": [],
+          "other": []
+        },
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "installmentCount",
+        "totalPayment",
+        "installmentAmount",
+        "walletCharge"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "payslip"
+      ],
+      "display_fields_context": {
+        "mlr_loan_request_form": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge"
+        ],
+        "mlr_applicant_loan_request_form": [
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge"
+        ],
+        "mlr_loan_calculator": [
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge"
+        ]
+      }
+    },
+    {
+      "wp_id": 16,
+      "name": "همیار (بازنشستگان کشوری صادرات) (ملی) (200 تا 300 میلیون)",
+      "type": "leasing",
+      "is_active": false,
+      "listed_for_applicants": true,
+      "explicitly_disabled": false,
+      "display_order": 270,
+      "description": null,
+      "created_at": "2026-05-19 13:29:02",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 0,
+        "visibility_contexts": [],
+        "applicant_visible": 0,
+        "min_amount": 2000000000,
+        "max_amount": 3000000000,
+        "active_installments": "18,24,36",
+        "supplier_costs_percent": 3.5,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 130,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 1,
+        "interest_rate": 23,
+        "effective_interest_rate": 53.9,
+        "credit_share_percent": 100,
+        "other_deductions_amount": 1000000,
+        "plan_letterhead_url": "",
+        "plan_footer_url": "",
+        "plan_contract_text": "",
+        "plan_contract_template_key": "",
+        "contract_first_due_rule": "interval",
+        "contract_signing_mode": "physical",
+        "completed_check_files_enabled": 1,
+        "plan_conditions": "✔ داشتن حساب فعال در بانک ملیrn✔ سن متقاضی 18 تا 75 سالrn✔ نیازمند احراز هویت انلاین می باشد.rn✔ این طرح فقط شامل بازنشستگان کشوری می باشدrn(مستمری بگیران شامل نمی شود)",
+        "required_document_descriptions": {
+          "national_card_front": "لطفا واضح و خوانا باشد.",
+          "national_card_back": "لطفا واضح و خوانا باشد.",
+          "payslip": "آخرین فیش حقوقی دریافتی (همراه با سربرگ و مهر سازمان)"
+        },
+        "occupation_documents_enabled": 0,
+        "required_documents_by_occupation": {
+          "official_employee": [],
+          "contract_employee": [],
+          "worker": [],
+          "freelancer": [],
+          "retired": [],
+          "pensioner": [],
+          "employer": [],
+          "other": []
+        },
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "loanAmount",
+        "installmentCount",
+        "totalPayment",
+        "installmentAmount",
+        "walletCharge",
+        "operationCostWithVat"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "payslip"
+      ],
+      "display_fields_context": {
+        "mlr_loan_request_form": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "operationCostWithVat"
+        ],
+        "mlr_loan_calculator": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "operationCostWithVat"
+        ]
+      }
+    },
+    {
+      "wp_id": 21,
+      "name": "همیار (بازنشستگان کشوری صادرات) (ملی) (100 تا 200 میلیون)",
+      "type": "leasing",
+      "is_active": false,
+      "listed_for_applicants": true,
+      "explicitly_disabled": false,
+      "display_order": 260,
+      "description": null,
+      "created_at": "2026-06-15 10:52:38",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 0,
+        "visibility_contexts": [],
+        "applicant_visible": 0,
+        "min_amount": 1000000000,
+        "max_amount": 2000000000,
+        "active_installments": "12,18,24",
+        "supplier_costs_percent": 6.5,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 130,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 1,
+        "interest_rate": 23,
+        "effective_interest_rate": 53.9,
+        "credit_share_percent": 100,
+        "other_deductions_amount": 1000000,
+        "plan_letterhead_url": "",
+        "plan_footer_url": "",
+        "plan_contract_text": "",
+        "plan_declaration_enabled": 0,
+        "plan_declaration_text": "",
+        "plan_declaration_signature_url": "",
+        "plan_contract_template_key": "",
+        "contract_first_due_rule": "interval",
+        "contract_signing_mode": "physical",
+        "completed_check_files_enabled": 1,
+        "plan_conditions": "✔ داشتن حساب فعال در بانک ملیrn✔ سن متقاضی 18 تا 75 سالrn✔ نیازمند احراز هویت انلاین می باشد.rn✔ این طرح فقط شامل بازنشستگان کشوری می باشدrn(مستمری بگیران شامل نمی شود)",
+        "required_document_descriptions": {
+          "national_card_front": "لطفا واضح و خوانا باشد.",
+          "national_card_back": "لطفا واضح و خوانا باشد.",
+          "payslip": "آخرین فیش حقوقی دریافتی (همراه با سربرگ و مهر سازمان)"
+        },
+        "occupation_documents_enabled": 0,
+        "required_documents_by_occupation": {
+          "official_employee": [],
+          "contract_employee": [],
+          "worker": [],
+          "freelancer": [],
+          "retired": [],
+          "pensioner": [],
+          "employer": [],
+          "other": []
+        },
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "loanAmount",
+        "installmentCount",
+        "totalPayment",
+        "installmentAmount",
+        "walletCharge",
+        "operationCostWithVat"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "payslip"
+      ],
+      "display_fields_context": {
+        "mlr_loan_request_form": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "operationCostWithVat"
+        ],
+        "mlr_loan_calculator": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "operationCostWithVat"
+        ]
+      }
+    },
+    {
+      "wp_id": 17,
+      "name": "چک یار",
+      "type": "leasing",
+      "is_active": true,
+      "listed_for_applicants": false,
+      "explicitly_disabled": false,
+      "display_order": 40,
+      "description": null,
+      "created_at": "2026-05-30 19:55:00",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 1,
+        "visibility_contexts": [
+          "mlr_loan_request_form",
+          "mlr_applicant_loan_request_form",
+          "mlr_loan_calculator"
+        ],
+        "applicant_visible": 1,
+        "min_amount": 200000000,
+        "max_amount": 2000000000,
+        "active_installments": "3,6,9,12",
+        "supplier_costs_percent": 9,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 130,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 3,
+        "interest_rate": 26,
+        "effective_interest_rate": 39.3,
+        "credit_share_percent": 100,
+        "other_deductions_amount": 3000000,
+        "plan_letterhead_url": "",
+        "plan_footer_url": "",
+        "plan_contract_text": "",
+        "plan_conditions": "✔ داشتن رتبه اعتباری A/B rn✔  تائیدی سریعrn✔  ارائه ضامن برای مبالغ بالا 70 میلیونrn✔ نداشتن معوقه بانکی و چک برگشتیrn✔ داشتن چک صیادی بنفشrn✔ سن متقاضی 18 تا 65 سال",
+        "required_document_descriptions": {
+          "birth_certificate": "فقط صفحه اول شناسنامه",
+          "account_statement": "فایل PDF الكترونيكي ٣ تا ٦ ماه",
+          "activity_license": "شامل فیش حقوقی /جواز کسب و ..."
+        },
+        "occupation_documents_enabled": 1,
+        "required_documents_by_occupation": {
+          "official_employee": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "payslip",
+            "sana_certificate",
+            "blank_check_image",
+            "account_statement"
+          ],
+          "contract_employee": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "employment_certificate",
+            "sana_certificate",
+            "blank_check_image",
+            "account_statement"
+          ],
+          "worker": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "employment_certificate",
+            "sana_certificate",
+            "blank_check_image",
+            "account_statement"
+          ],
+          "freelancer": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "business_license",
+            "sana_certificate",
+            "blank_check_image",
+            "account_statement"
+          ],
+          "retired": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "payslip",
+            "sana_certificate",
+            "blank_check_image"
+          ],
+          "pensioner": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "payslip",
+            "sana_certificate",
+            "blank_check_image"
+          ],
+          "employer": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "sana_certificate",
+            "blank_check_image",
+            "account_statement",
+            "activity_license"
+          ],
+          "other": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "sana_certificate",
+            "blank_check_image",
+            "account_statement",
+            "activity_license"
+          ]
+        },
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "totalPayment",
+        "installmentAmount",
+        "walletCharge",
+        "numberOfInstallments"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "birth_certificate",
+        "sana_certificate",
+        "blank_check_image",
+        "account_statement",
+        "activity_license"
+      ],
+      "display_fields_context": {
+        "mlr_loan_request_form": [
+          "loanAmount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "numberOfInstallments"
+        ],
+        "mlr_applicant_loan_request_form": [
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "numberOfInstallments"
+        ],
+        "mlr_loan_calculator": [
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "numberOfInstallments"
+        ]
+      }
+    },
+    {
+      "wp_id": 18,
+      "name": "چک دی (تجهیزات)",
+      "type": "leasing",
+      "is_active": false,
+      "listed_for_applicants": true,
+      "explicitly_disabled": false,
+      "display_order": 80,
+      "description": null,
+      "created_at": "2026-06-08 17:39:58",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 1,
+        "visibility_contexts": [],
+        "applicant_visible": 0,
+        "min_amount": 6650000000,
+        "max_amount": 66000000000,
+        "active_installments": "12,24,36,48,60",
+        "supplier_costs_percent": 7,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 130,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 1,
+        "interest_rate": 23,
+        "effective_interest_rate": 45,
+        "credit_share_percent": 60,
+        "other_deductions_amount": 3000000,
+        "plan_letterhead_url": "",
+        "plan_footer_url": "",
+        "plan_contract_text": "",
+        "plan_declaration_enabled": 0,
+        "plan_declaration_text": "",
+        "plan_declaration_signature_url": "",
+        "plan_contract_template_key": "",
+        "contract_first_due_rule": "interval",
+        "contract_signing_mode": "physical",
+        "completed_check_files_enabled": 1,
+        "plan_conditions": "✔ داشتن رتبه اعتباری A/B/C rn✔ داشتن حساب فعال در بانک دی (دی جت)rn✔ نداشتن معوقه بانکیrn✔ نداشتن چک برگشتیrn✔ داشتن چک صیادی بنفشrn✔ سن متقاضی 18 تا 65 سالrn✔ حداکثر تسهیلات پرداختی به میزان 60 درصد ارزش کالا",
+        "required_document_descriptions": {
+          "national_card_front": "لطفا واضح و خوانا باشد.",
+          "national_card_back": "لطفا واضح و خوانا باشد.",
+          "birth_certificate": "3 صفحه اول شناسنامه به صورت واضح و خوانا بارگذاری شود.",
+          "payslip": "فیش حقوقی 2 ماه آخر که به تایید سازمان مربوطه رسیده باشد.",
+          "employment_certificate": "گواهی اشتغال به کار و یا کسر اقساط خطاببه واسپاری /آخرین حکم کارگزینی که به تاییدسازمان مربوطه رسیده باشد.(در مورد رانندگان: درصورت وجود)",
+          "business_license": "کپی برابر اصل جواز کسب معتبر",
+          "sana_certificate": "لطفا واضح و خوانا باشد.",
+          "residence_document": "تصویر برابر با اصل مدارک محل سکونت (اجاره نامه معتبر یا سند مالکیت+گواهی پستی)",
+          "workplace_document": "تصویر برابر با اصل مدارک محل فعالیت (اجاره نامه یا سند مالکیت+ گواهی پستی)( فقط کاسب)",
+          "account_statement": "صورتحساب بانکی 3 الی 6 ماهه محل دریافت حق الزحمه/ حقوق / درآمد.",
+          "activity_license": "شامل فیش حقوقی /جواز کسب و ...",
+          "additional_documents": "سابقه بیمه تأمین اجتماعی (اختیاری ، برای کارمندان الزامی است)"
+        },
+        "occupation_documents_enabled": 1,
+        "required_documents_by_occupation": {
+          "official_employee": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "payslip",
+            "sana_certificate",
+            "residence_document",
+            "account_statement"
+          ],
+          "contract_employee": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "employment_certificate",
+            "sana_certificate",
+            "residence_document",
+            "account_statement"
+          ],
+          "worker": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "employment_certificate",
+            "sana_certificate",
+            "residence_document",
+            "account_statement"
+          ],
+          "freelancer": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "business_license",
+            "sana_certificate",
+            "residence_document",
+            "workplace_document",
+            "account_statement"
+          ],
+          "retired": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "payslip",
+            "sana_certificate",
+            "residence_document",
+            "account_statement"
+          ],
+          "pensioner": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "payslip",
+            "sana_certificate",
+            "residence_document",
+            "account_statement"
+          ],
+          "employer": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "sana_certificate",
+            "residence_document",
+            "workplace_document",
+            "account_statement",
+            "activity_license"
+          ],
+          "other": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "sana_certificate",
+            "residence_document",
+            "account_statement",
+            "activity_license"
+          ]
+        },
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "installmentCount",
+        "totalPayment",
+        "installmentAmount",
+        "walletCharge"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "birth_certificate",
+        "sana_certificate",
+        "residence_document",
+        "account_statement",
+        "activity_license"
+      ],
+      "display_fields_context": {
+        "mlr_loan_request_form": [
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge"
+        ],
+        "mlr_applicant_loan_request_form": [
+          "installmentCount",
+          "installmentAmount",
+          "walletCharge"
+        ],
+        "mlr_loan_calculator": [
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge"
+        ]
+      }
+    },
+    {
+      "wp_id": 30,
+      "name": "چک آسا (مبلغ بالا کالا مصرفی بادوام و جهیزیه)",
+      "type": "leasing",
+      "is_active": false,
+      "listed_for_applicants": true,
+      "explicitly_disabled": false,
+      "display_order": 140,
+      "description": null,
+      "created_at": "2026-07-20 11:57:15",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 1,
+        "visibility_contexts": [],
+        "applicant_visible": 0,
+        "min_amount": 1000000000,
+        "max_amount": 25000000000,
+        "active_installments": "6,12,18",
+        "supplier_costs_percent": 5.5,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 130,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 3,
+        "interest_rate": 26,
+        "effective_interest_rate": 52,
+        "credit_share_percent": 80,
+        "other_deductions_amount": 3000000,
+        "plan_letterhead_url": "",
+        "plan_footer_url": "",
+        "plan_contract_text": "",
+        "plan_conditions": "✔ داشتن رتبه اعتباری A/B/C rn✔ نداشتن معوقه بانکیrn✔ نداشتن چک برگشتیrn✔ داشتن چک صیادی بنفشrn✔ سن متقاضی 18 تا 60 سالrn✔ ترهین خودرو متقاضی یا شخص ثالتrn",
+        "required_document_descriptions": {
+          "national_card_front": "کپی برابر اصل پشت و رو کارت ملی جدید یا رسید ثبت نام کارت ملی",
+          "national_card_back": "کپی برابر اصل پشت و رو کارت ملی جدید یا رسید ثبت نام کارت ملی",
+          "birth_certificate": "کپی برابر اصل کلیه صفحات شناسنامه",
+          "payslip": "آخرین فیش حقوقی دریافتی (همراه با سربرگ و مهر سازمان)",
+          "employment_certificate": "کپی حکم کارگزینی یا اصل گواهی اشتغال",
+          "business_license": "کپی برابر اصل جواز کسب یا پروانه فعالیت",
+          "sana_certificate": "لطفا واضح و خوانا باشد.",
+          "workplace_document": "کپی برابر اصل سند مالکیت یا اجاره نامه از محل فعالیت",
+          "additional_documents": "در صورت داشتن مدارک تکمیلی دیگر از این قسمت میتوانید بارگذاری نمایید.",
+          "other_completed_files": "مشخصات خودرو جهت ترهین"
+        },
+        "occupation_documents_enabled": 0,
+        "required_documents_by_occupation": {
+          "official_employee": [],
+          "contract_employee": [],
+          "worker": [],
+          "freelancer": [],
+          "retired": [],
+          "pensioner": [],
+          "employer": [],
+          "other": []
+        },
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "loanAmount",
+        "installmentCount",
+        "totalPayment",
+        "installmentAmount",
+        "walletCharge",
+        "numberOfInstallments",
+        "operationCostWithVat"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "birth_certificate",
+        "payslip",
+        "employment_certificate",
+        "business_license",
+        "sana_certificate",
+        "residence_document",
+        "workplace_document",
+        "account_statement",
+        "additional_documents",
+        "other_completed_files"
+      ],
+      "display_fields_context": {
+        "mlr_loan_request_form": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "guaranteeCheckTotal",
+          "numberOfInstallments",
+          "operationCostWithVat"
+        ],
+        "mlr_loan_calculator": [
+          "loanAmount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "guaranteeCheckTotal",
+          "numberOfInstallments",
+          "operationCostWithVat"
+        ]
+      }
+    },
+    {
+      "wp_id": 19,
+      "name": "همیار (بازنشستگان کشوری صادرات) (بلوبانک) (تا 100 میلیون)",
+      "type": "leasing",
+      "is_active": true,
+      "listed_for_applicants": true,
+      "explicitly_disabled": false,
+      "display_order": 90,
+      "description": null,
+      "created_at": "2026-06-14 13:58:21",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 0,
+        "visibility_contexts": [
+          "mlr_loan_request_form",
+          "mlr_applicant_loan_request_form",
+          "mlr_loan_calculator"
+        ],
+        "applicant_visible": 1,
+        "min_amount": 100000000,
+        "max_amount": 1000000000,
+        "active_installments": "6,12",
+        "supplier_costs_percent": 6.5,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 130,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 1,
+        "interest_rate": 23,
+        "effective_interest_rate": 53.9,
+        "credit_share_percent": 100,
+        "other_deductions_amount": 1000000,
+        "plan_letterhead_url": "",
+        "plan_footer_url": "",
+        "plan_contract_text": "",
+        "plan_contract_template_key": "",
+        "contract_first_due_rule": "interval",
+        "contract_signing_mode": "physical",
+        "completed_check_files_enabled": 0,
+        "plan_conditions": "✔ داشتن حساب فعال در بلوبانکrn✔ سن متقاضی 18 تا 75 سالrn✔ نیازمند احراز هویت انلاین می باشد.rn✔ این طرح فقط شامل بازنشستگان کشوری می باشدrn(مستمری بگیران شامل نمی شود)",
+        "required_document_descriptions": {
+          "national_card_front": "لطفا واضح و خوانا باشد.",
+          "national_card_back": "لطفا واضح و خوانا باشد.",
+          "payslip": "آخرین فیش حقوقی دریافتی (همراه با سربرگ و مهر سازمان)"
+        },
+        "occupation_documents_enabled": 0,
+        "required_documents_by_occupation": {
+          "official_employee": [],
+          "contract_employee": [],
+          "worker": [],
+          "freelancer": [],
+          "retired": [],
+          "pensioner": [],
+          "employer": [],
+          "other": []
+        },
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "installmentCount",
+        "totalPayment",
+        "installmentAmount",
+        "walletCharge"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "payslip"
+      ],
+      "display_fields_context": {
+        "mlr_loan_request_form": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge"
+        ],
+        "mlr_loan_calculator": [
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge"
+        ]
+      }
+    },
+    {
+      "wp_id": 20,
+      "name": "یاور بازنشستگان تامین اجتماعی (بلوبانک) (تا 100 میلیون)",
+      "type": "leasing",
+      "is_active": false,
+      "listed_for_applicants": true,
+      "explicitly_disabled": false,
+      "display_order": 160,
+      "description": null,
+      "created_at": "2026-06-14 14:03:27",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 0,
+        "visibility_contexts": [],
+        "applicant_visible": 0,
+        "min_amount": 100000000,
+        "max_amount": 1000000000,
+        "active_installments": "6,12",
+        "supplier_costs_percent": 8.5,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 130,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 1,
+        "interest_rate": 23,
+        "effective_interest_rate": 53.9,
+        "credit_share_percent": 100,
+        "other_deductions_amount": 1000000,
+        "plan_letterhead_url": "",
+        "plan_footer_url": "",
+        "plan_contract_text": "",
+        "plan_contract_template_key": "",
+        "contract_first_due_rule": "interval",
+        "contract_signing_mode": "physical",
+        "completed_check_files_enabled": 1,
+        "plan_conditions": "✔ داشتن حساب فعال در بلوبانکrn✔ سن متقاضی 18 تا 75 سالrn✔ نیازمند احراز هویت انلاین می باشد.",
+        "required_document_descriptions": {
+          "national_card_front": "لطفا واضح و خوانا باشد.",
+          "national_card_back": "لطفا واضح و خوانا باشد.",
+          "payslip": "آخرین فیش حقوقی دریافتی (همراه با سربرگ و مهر سازمان)"
+        },
+        "occupation_documents_enabled": 0,
+        "required_documents_by_occupation": {
+          "official_employee": [],
+          "contract_employee": [],
+          "worker": [],
+          "freelancer": [],
+          "retired": [],
+          "pensioner": [],
+          "employer": [],
+          "other": []
+        },
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "loanAmount",
+        "installmentCount",
+        "totalPayment",
+        "walletCharge",
+        "operationCostWithVat"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "payslip"
+      ],
+      "display_fields_context": {
+        "mlr_loan_request_form": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "operationCostWithVat"
+        ],
+        "mlr_loan_calculator": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "operationCostWithVat"
+        ]
+      }
+    },
+    {
+      "wp_id": 22,
+      "name": "همیار (بازنشستگان کشوری صادرات) (ملی) (50 تا 100 میلیون)",
+      "type": "leasing",
+      "is_active": false,
+      "listed_for_applicants": true,
+      "explicitly_disabled": false,
+      "display_order": 240,
+      "description": null,
+      "created_at": "2026-06-15 10:58:59",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 0,
+        "visibility_contexts": [],
+        "applicant_visible": 0,
+        "min_amount": 500000000,
+        "max_amount": 1000000000,
+        "active_installments": "12",
+        "supplier_costs_percent": 6.5,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 130,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 1,
+        "interest_rate": 23,
+        "effective_interest_rate": 53.9,
+        "credit_share_percent": 100,
+        "other_deductions_amount": 1000000,
+        "plan_letterhead_url": "",
+        "plan_footer_url": "",
+        "plan_contract_text": "",
+        "plan_contract_template_key": "",
+        "contract_first_due_rule": "interval",
+        "contract_signing_mode": "physical",
+        "completed_check_files_enabled": 1,
+        "plan_conditions": "✔ داشتن حساب فعال در بانک ملیrn✔ سن متقاضی 18 تا 75 سالrn✔ نیازمند احراز هویت انلاین می باشد.rn✔ این طرح فقط شامل بازنشستگان کشوری می باشدrn(مستمری بگیران شامل نمی شود)",
+        "required_document_descriptions": {
+          "national_card_front": "لطفا واضح و خوانا باشد.",
+          "national_card_back": "لطفا واضح و خوانا باشد.",
+          "payslip": "آخرین فیش حقوقی دریافتی (همراه با سربرگ و مهر سازمان)"
+        },
+        "occupation_documents_enabled": 0,
+        "required_documents_by_occupation": {
+          "official_employee": [],
+          "contract_employee": [],
+          "worker": [],
+          "freelancer": [],
+          "retired": [],
+          "pensioner": [],
+          "employer": [],
+          "other": []
+        },
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "loanAmount",
+        "installmentCount",
+        "totalPayment",
+        "installmentAmount",
+        "walletCharge",
+        "operationCostWithVat"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "payslip"
+      ],
+      "display_fields_context": {
+        "mlr_loan_request_form": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "operationCostWithVat"
+        ],
+        "mlr_loan_calculator": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "operationCostWithVat"
+        ]
+      }
+    },
+    {
+      "wp_id": 23,
+      "name": "یاور بازنشستگان تامین اجتماعی (ملی) ( 50 تا 100 میلیون)",
+      "type": "leasing",
+      "is_active": false,
+      "listed_for_applicants": true,
+      "explicitly_disabled": false,
+      "display_order": 190,
+      "description": null,
+      "created_at": "2026-06-15 11:31:26",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 0,
+        "visibility_contexts": [],
+        "applicant_visible": 0,
+        "min_amount": 500000000,
+        "max_amount": 1000000000,
+        "active_installments": "6,12",
+        "supplier_costs_percent": 8.5,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 130,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 1,
+        "interest_rate": 23,
+        "effective_interest_rate": 53.9,
+        "credit_share_percent": 100,
+        "other_deductions_amount": 1000000,
+        "plan_letterhead_url": "",
+        "plan_footer_url": "",
+        "plan_contract_text": "",
+        "plan_contract_template_key": "",
+        "contract_first_due_rule": "interval",
+        "contract_signing_mode": "physical",
+        "completed_check_files_enabled": 1,
+        "plan_conditions": "✔ داشتن حساب فعال در بانک ملیrn✔ سن متقاضی 18 تا 75 سالrn✔ نیازمند احراز هویت انلاین می باشد.",
+        "required_document_descriptions": {
+          "national_card_front": "لطفا واضح و خوانا باشد.",
+          "national_card_back": "لطفا واضح و خوانا باشد.",
+          "payslip": "آخرین فیش حقوقی دریافتی (همراه با سربرگ و مهر سازمان)"
+        },
+        "occupation_documents_enabled": 0,
+        "required_documents_by_occupation": {
+          "official_employee": [],
+          "contract_employee": [],
+          "worker": [],
+          "freelancer": [],
+          "retired": [],
+          "pensioner": [],
+          "employer": [],
+          "other": []
+        },
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "loanAmount",
+        "installmentCount",
+        "totalPayment",
+        "installmentAmount",
+        "walletCharge",
+        "operationCostWithVat"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "payslip"
+      ],
+      "display_fields_context": {
+        "mlr_loan_request_form": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "operationCostWithVat"
+        ],
+        "mlr_loan_calculator": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "operationCostWithVat"
+        ]
+      }
+    },
+    {
+      "wp_id": 24,
+      "name": "یاور بازنشستگان تامین اجتماعی (ملی) (100 تا 200 میلیون)",
+      "type": "leasing",
+      "is_active": false,
+      "listed_for_applicants": true,
+      "explicitly_disabled": false,
+      "display_order": 200,
+      "description": null,
+      "created_at": "2026-06-15 11:37:24",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 0,
+        "visibility_contexts": [],
+        "applicant_visible": 0,
+        "min_amount": 1000000000,
+        "max_amount": 2000000000,
+        "active_installments": "12,18,24",
+        "supplier_costs_percent": 8.5,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 130,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 1,
+        "interest_rate": 23,
+        "effective_interest_rate": 53.9,
+        "credit_share_percent": 100,
+        "other_deductions_amount": 1000000,
+        "plan_letterhead_url": "",
+        "plan_footer_url": "",
+        "plan_contract_text": "",
+        "plan_contract_template_key": "",
+        "contract_first_due_rule": "interval",
+        "contract_signing_mode": "physical",
+        "completed_check_files_enabled": 1,
+        "plan_conditions": "✔ داشتن حساب فعال در بانک ملیrn✔ سن متقاضی 18 تا 75 سالrn✔ نیازمند احراز هویت انلاین می باشد.",
+        "required_document_descriptions": {
+          "national_card_front": "لطفا واضح و خوانا باشد.",
+          "national_card_back": "لطفا واضح و خوانا باشد.",
+          "payslip": "آخرین فیش حقوقی دریافتی (همراه با سربرگ و مهر سازمان)"
+        },
+        "occupation_documents_enabled": 0,
+        "required_documents_by_occupation": {
+          "official_employee": [],
+          "contract_employee": [],
+          "worker": [],
+          "freelancer": [],
+          "retired": [],
+          "pensioner": [],
+          "employer": [],
+          "other": []
+        },
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "loanAmount",
+        "installmentCount",
+        "totalPayment",
+        "installmentAmount",
+        "walletCharge",
+        "operationCostWithVat"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "payslip"
+      ],
+      "display_fields_context": {
+        "mlr_loan_request_form": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "operationCostWithVat"
+        ],
+        "mlr_loan_calculator": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "operationCostWithVat"
+        ]
+      }
+    },
+    {
+      "wp_id": 25,
+      "name": "یاور بازنشستگان تامین اجتماعی (ملی) (200 تا 300 میلیون)",
+      "type": "leasing",
+      "is_active": false,
+      "listed_for_applicants": true,
+      "explicitly_disabled": false,
+      "display_order": 210,
+      "description": null,
+      "created_at": "2026-06-15 11:39:30",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 0,
+        "visibility_contexts": [],
+        "applicant_visible": 0,
+        "min_amount": 2000000000,
+        "max_amount": 3000000000,
+        "active_installments": "18,24,36",
+        "supplier_costs_percent": 8,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 130,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 1,
+        "interest_rate": 23,
+        "effective_interest_rate": 53.9,
+        "credit_share_percent": 100,
+        "other_deductions_amount": 1000000,
+        "plan_letterhead_url": "",
+        "plan_footer_url": "",
+        "plan_contract_text": "",
+        "plan_conditions": "✔ داشتن حساب فعال در بانک ملیrn✔ سن متقاضی 18 تا 75 سالrn✔ نیازمند احراز هویت انلاین می باشد.",
+        "required_document_descriptions": {
+          "national_card_front": "لطفا واضح و خوانا باشد.",
+          "national_card_back": "لطفا واضح و خوانا باشد.",
+          "payslip": "آخرین فیش حقوقی دریافتی (همراه با سربرگ و مهر سازمان)"
+        },
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "loanAmount",
+        "installmentCount",
+        "totalPayment",
+        "installmentAmount",
+        "walletCharge",
+        "operationCostWithVat"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "payslip"
+      ],
+      "display_fields_context": {
+        "mlr_loan_request_form": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "operationCostWithVat"
+        ],
+        "mlr_loan_calculator": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "operationCostWithVat"
+        ]
+      }
+    },
+    {
+      "wp_id": 33,
+      "name": "چک دی (کالای مصرفی بادوام)",
+      "type": "leasing",
+      "is_active": false,
+      "listed_for_applicants": false,
+      "explicitly_disabled": false,
+      "display_order": 70,
+      "description": null,
+      "created_at": "2026-08-17 12:41:22",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 1,
+        "visibility_contexts": [],
+        "applicant_visible": 0,
+        "min_amount": 5000000000,
+        "max_amount": 6600000000,
+        "active_installments": "12,24,36,48,60",
+        "supplier_costs_percent": 7,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 130,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 1,
+        "interest_rate": 23,
+        "effective_interest_rate": 45,
+        "credit_share_percent": 60,
+        "other_deductions_amount": 3000000,
+        "plan_letterhead_url": "",
+        "plan_footer_url": "",
+        "plan_contract_text": "",
+        "plan_declaration_enabled": 0,
+        "plan_declaration_text": "",
+        "plan_declaration_signature_url": "",
+        "plan_contract_template_key": "",
+        "contract_first_due_rule": "interval",
+        "contract_signing_mode": "physical",
+        "completed_check_files_enabled": 1,
+        "plan_conditions": "✔ داشتن رتبه اعتباری A/B/C rn✔ داشتن حساب فعال در بانک دی rn(افتتاح حساب انلاین در دی جت)rn✔ نداشتن معوقه بانکی و چک برگشتیrn✔ داشتن چک صیادی بنفشrn✔ سن متقاضی 18 تا 65 سالrn✔ حداکثر تسهیلات پرداختی به میزان 60 درصد ارزش کالا",
+        "required_document_descriptions": {
+          "activity_license": "شامل فیش حقوقی /جواز کسب و ..."
+        },
+        "occupation_documents_enabled": 1,
+        "required_documents_by_occupation": {
+          "official_employee": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "payslip",
+            "sana_certificate",
+            "residence_document",
+            "account_statement"
+          ],
+          "contract_employee": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "employment_certificate",
+            "sana_certificate",
+            "residence_document",
+            "account_statement"
+          ],
+          "worker": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "employment_certificate",
+            "sana_certificate",
+            "residence_document",
+            "account_statement"
+          ],
+          "freelancer": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "business_license",
+            "sana_certificate",
+            "residence_document",
+            "workplace_document",
+            "account_statement"
+          ],
+          "retired": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "payslip",
+            "sana_certificate",
+            "residence_document",
+            "account_statement"
+          ],
+          "pensioner": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "payslip",
+            "sana_certificate",
+            "residence_document",
+            "account_statement"
+          ],
+          "employer": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "sana_certificate",
+            "residence_document",
+            "workplace_document",
+            "account_statement",
+            "activity_license"
+          ],
+          "other": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "sana_certificate",
+            "workplace_document",
+            "account_statement",
+            "activity_license"
+          ]
+        },
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "installmentCount",
+        "totalPayment",
+        "installmentAmount",
+        "walletCharge"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "birth_certificate",
+        "sana_certificate",
+        "residence_document",
+        "account_statement",
+        "activity_license"
+      ],
+      "display_fields_context": {
+        "mlr_loan_request_form": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge"
+        ],
+        "mlr_applicant_loan_request_form": [
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge"
+        ],
+        "mlr_loan_calculator": [
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge"
+        ]
+      }
+    },
+    {
+      "wp_id": 26,
+      "name": "یاور بازنشستگان تامین اجتماعی (بلوبانک) (100 تا 200 میلیون)",
+      "type": "leasing",
+      "is_active": false,
+      "listed_for_applicants": true,
+      "explicitly_disabled": false,
+      "display_order": 170,
+      "description": null,
+      "created_at": "2026-07-02 13:03:35",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 0,
+        "visibility_contexts": [],
+        "applicant_visible": 0,
+        "min_amount": 1000000000,
+        "max_amount": 2000000000,
+        "active_installments": "18,24",
+        "supplier_costs_percent": 8.5,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 130,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 1,
+        "interest_rate": 23,
+        "effective_interest_rate": 53.9,
+        "credit_share_percent": 100,
+        "other_deductions_amount": 1000000,
+        "plan_letterhead_url": "",
+        "plan_footer_url": "",
+        "plan_contract_text": "",
+        "plan_contract_template_key": "",
+        "contract_first_due_rule": "interval",
+        "contract_signing_mode": "physical",
+        "completed_check_files_enabled": 1,
+        "plan_conditions": "✔ داشتن حساب فعال در بانک سامانrn✔ سن متقاضی 18 تا 75 سالrn✔ نیازمند احراز هویت انلاین می باشد.",
+        "required_document_descriptions": {
+          "national_card_front": "لطفا واضح و خوانا باشد.",
+          "national_card_back": "لطفا واضح و خوانا باشد.",
+          "payslip": "آخرین فیش حقوقی دریافتی (همراه با سربرگ و مهر سازمان)"
+        },
+        "occupation_documents_enabled": 0,
+        "required_documents_by_occupation": {
+          "official_employee": [],
+          "contract_employee": [],
+          "worker": [],
+          "freelancer": [],
+          "retired": [],
+          "pensioner": [],
+          "employer": [],
+          "other": []
+        },
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "loanAmount",
+        "installmentCount",
+        "totalPayment",
+        "walletCharge",
+        "operationCostWithVat"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "payslip"
+      ],
+      "display_fields_context": {
+        "mlr_loan_request_form": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "operationCostWithVat"
+        ],
+        "mlr_loan_calculator": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "operationCostWithVat"
+        ]
+      }
+    },
+    {
+      "wp_id": 27,
+      "name": "همیار (بازنشستگان کشوری صادرات) (بلوبانک) (100 تا 200 میلیون)",
+      "type": "leasing",
+      "is_active": true,
+      "listed_for_applicants": true,
+      "explicitly_disabled": false,
+      "display_order": 100,
+      "description": null,
+      "created_at": "2026-07-02 13:06:18",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 0,
+        "visibility_contexts": [
+          "mlr_loan_request_form",
+          "mlr_applicant_loan_request_form",
+          "mlr_loan_calculator"
+        ],
+        "applicant_visible": 1,
+        "min_amount": 1000000000,
+        "max_amount": 2000000000,
+        "active_installments": "24",
+        "supplier_costs_percent": 6.5,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 130,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 1,
+        "interest_rate": 23,
+        "effective_interest_rate": 53.9,
+        "credit_share_percent": 100,
+        "other_deductions_amount": 1000000,
+        "plan_letterhead_url": "",
+        "plan_footer_url": "",
+        "plan_contract_text": "",
+        "plan_contract_template_key": "",
+        "contract_first_due_rule": "interval",
+        "contract_signing_mode": "physical",
+        "completed_check_files_enabled": 0,
+        "plan_conditions": "✔ داشتن حساب فعال در بانک سامانrn✔ سن متقاضی 18 تا 75 سالrn✔ نیازمند احراز هویت انلاین می باشد.rn✔ این طرح فقط شامل بازنشستگان کشوری می باشدrn(مستمری بگیران شامل نمی شود)",
+        "required_document_descriptions": {
+          "national_card_front": "لطفا واضح و خوانا باشد.",
+          "national_card_back": "لطفا واضح و خوانا باشد.",
+          "payslip": "آخرین فیش حقوقی دریافتی (همراه با سربرگ و مهر سازمان)"
+        },
+        "occupation_documents_enabled": 0,
+        "required_documents_by_occupation": {
+          "official_employee": [],
+          "contract_employee": [],
+          "worker": [],
+          "freelancer": [],
+          "retired": [],
+          "pensioner": [],
+          "employer": [],
+          "other": []
+        },
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "installmentCount",
+        "totalPayment",
+        "installmentAmount",
+        "walletCharge"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "payslip"
+      ],
+      "display_fields_context": {
+        "mlr_loan_request_form": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge"
+        ],
+        "mlr_loan_calculator": [
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge"
+        ]
+      }
+    },
+    {
+      "wp_id": 29,
+      "name": "خانه یار (اداری، تجاری و مسکونی)",
+      "type": "leasing",
+      "is_active": false,
+      "listed_for_applicants": true,
+      "explicitly_disabled": false,
+      "display_order": 150,
+      "description": null,
+      "created_at": "2026-07-12 12:53:41",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 1,
+        "visibility_contexts": [],
+        "applicant_visible": 0,
+        "min_amount": 10000000000,
+        "max_amount": 230000000000,
+        "active_installments": "48",
+        "supplier_costs_percent": 6,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 150,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 3,
+        "interest_rate": 26,
+        "effective_interest_rate": 50,
+        "credit_share_percent": 70,
+        "other_deductions_amount": 5000000,
+        "plan_letterhead_url": "",
+        "plan_footer_url": "",
+        "plan_contract_text": "",
+        "plan_conditions": "✔ ارائه ضامن و وثیقهrn✔ داشتن رتبه اعتباری A/B/C rn✔ نداشتن معوقه بانکیrn✔ نداشتن چک برگشتیrn✔ داشتن چک صیادی بنفشrn✔ سن متقاضی 22 تا 70 سال ؛ با احتساب مدت قرارداد",
+        "required_document_descriptions": {
+          "national_card_front": "کپی برابر اصل پشت و رو کارت ملی جدید یا رسید ثبت نام کارت ملی",
+          "national_card_back": "کپی برابر اصل پشت و رو کارت ملی جدید یا رسید ثبت نام کارت ملی",
+          "birth_certificate": "کپی برابر اصل کلیه صفحات شناسنامه",
+          "payslip": "آخرین فیش حقوقی مهر شده + لیست سوابق بیمه",
+          "employment_certificate": "کپی حکم کارگزینی یا اصل گواهی اشتغال",
+          "business_license": "کپی برابر اصل جواز کسب یا پروانه فعالیت",
+          "sana_certificate": "لطفا واضح و خوانا باشد.",
+          "residence_document": "سخا به آدرس محل سکونت تایید شده توسط پست یا کپی برابر اصل سند مالکیت یا اجاره نامه دارای کد رهگیری محل سکونت با اعتبار حداقل 4 ما ه فرم احراز هویت از سامانه ثنا",
+          "workplace_document": "کپی برابر اصل سند مالکیت یا اجاره نامه از محل فعالیت با اعتبار حداقل 4 ماه",
+          "account_statement": "پرینت حساب سه ماه اخیر با تایید و مهر بانک",
+          "additional_documents": "در صورت داشتن مدارک تکمیلی دیگر از این قسمت میتوانید بارگذاری نمایید.",
+          "other_completed_files": "مدارک مربوط به ملک مورد نظر جهت ترهین )کپی برابر اصل سند، پایانکار، صورتمجلس تفکیکی، بنچاق اولیه ( ارائه مدارک مثبته خرید ملک اداری-تجاری"
+        },
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "loanAmount",
+        "prepayment",
+        "totalPayment",
+        "installmentAmount",
+        "walletCharge",
+        "guaranteeCheckTotal",
+        "operationCostWithVat"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "birth_certificate",
+        "payslip",
+        "employment_certificate",
+        "business_license",
+        "sana_certificate",
+        "residence_document",
+        "workplace_document",
+        "account_statement",
+        "additional_documents",
+        "other_completed_files"
+      ],
+      "display_fields_context": {
+        "mlr_loan_request_form": [
+          "loanAmount",
+          "prepayment",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "guaranteeCheckTotal",
+          "operationCostWithVat"
+        ],
+        "mlr_loan_calculator": [
+          "loanAmount",
+          "prepayment",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "guaranteeCheckTotal",
+          "operationCostWithVat"
+        ]
+      }
+    },
+    {
+      "wp_id": 32,
+      "name": "گرین پی (حقوق بگیران بانک کشاورزی ،گندم کاران و کشاورزان)",
+      "type": "leasing",
+      "is_active": true,
+      "listed_for_applicants": false,
+      "explicitly_disabled": false,
+      "display_order": 60,
+      "description": null,
+      "created_at": "2026-08-02 11:20:07",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 0,
+        "visibility_contexts": [
+          "mlr_loan_request_form",
+          "mlr_applicant_loan_request_form",
+          "mlr_loan_calculator"
+        ],
+        "applicant_visible": 1,
+        "min_amount": 100000000,
+        "max_amount": 1000000000,
+        "active_installments": "1",
+        "supplier_costs_percent": 0,
+        "intermediary_deductions_percent": 4.4,
+        "babanovel_deductions_percent": 5.6,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 0,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 1,
+        "interest_rate": 0,
+        "effective_interest_rate": 0,
+        "credit_share_percent": 100,
+        "other_deductions_amount": 0,
+        "plan_letterhead_url": "https://babanoell.com/wp-content/uploads/image.png-6.jpeg",
+        "plan_footer_url": "",
+        "plan_contract_text": "<div class=\"mlr-contract-document mlr-hami-retirees-contract\" dir=\"rtl\">rn<div class=\"mlr-retirees-contract-head\">rn<div class=\"mlr-retirees-header-grid\">rn<div class=\"mlr-retirees-contract-meta\">rn<div><strong>تاریخ:</strong> <span class=\"mlr-contract-value\">[contract_date]</span></div>rn<div><strong>شماره:</strong> <span class=\"mlr-contract-value\">[contract_number]</span></div>rn</div>rn<h1>رسید تحویل کالا</h1>rn<div class=\"mlr-retirees-logo-wrap\"></div>rn</div>rn</div>rn<strong>خریدار:</strong> اینجانب آقای/خانم <span class=\"mlr-contract-value\">[full_name]</span> فرزند <span class=\"mlr-contract-value\">[father_name]</span> به شماره شناسنامه <span class=\"mlr-contract-value\">[certificate_number]</span> صادره از <span class=\"mlr-contract-value\">[certificate_city]</span> متولد <span class=\"mlr-contract-value\">[birth_date]</span> وکدملی <span class=\"mlr-contract-value\">[national_code]</span> به نشانی: استان <span class=\"mlr-contract-value\">[residential_address]</span> کدپستی: <span class=\"mlr-contract-value\">[postal_code]</span> تلفن ثابت: <span class=\"mlr-contract-value\">[phone_number]</span> تلفن همراه : <span class=\"mlr-contract-value\">[mobile_number]</span> و نشانی محل کار: <span class=\"mlr-contract-value\">[work_address]</span> کالا ( <span class=\"mlr-contract-value\">[product_name]</span>) را در تاریخ <span class=\"mlr-contract-value\">[invoice_date] از فروشنده تحویل گرفته</span>rn<h2></h2>rnخریدار با امضاء دیجیتالی این رسید اقرار نمود که مورد معامله به صورت صحیح و سالم و مطابق با مشخصات مندرج به وی تحویل شده است.</div>",
+        "plan_contract_template_key": "hami-retirees-final-1405-v2",
+        "contract_first_due_rule": "jalali_month_end_half",
+        "contract_signing_mode": "digital",
+        "completed_check_files_enabled": 0,
+        "plan_conditions": "",
+        "required_document_descriptions": [],
+        "occupation_documents_enabled": 0,
+        "required_documents_by_occupation": {
+          "official_employee": [],
+          "contract_employee": [],
+          "worker": [],
+          "freelancer": [],
+          "retired": [],
+          "pensioner": [],
+          "employer": [],
+          "other": []
+        },
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "loanAmount"
+      ],
+      "required_documents": null,
+      "display_fields_context": {
+        "mlr_loan_request_form": [
+          "loanAmount",
+          "walletCharge"
+        ],
+        "mlr_applicant_loan_request_form": [
+          "loanAmount"
+        ],
+        "mlr_loan_calculator": [
+          "loanAmount"
+        ]
+      }
+    },
+    {
+      "wp_id": 34,
+      "name": "حامی پلاس بازنشستگان (تامین اجتماعی رفاه)",
+      "type": "leasing",
+      "is_active": true,
+      "listed_for_applicants": false,
+      "explicitly_disabled": true,
+      "display_order": 10,
+      "description": null,
+      "created_at": "2026-09-21 09:12:08",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 0,
+        "visibility_contexts": [
+          "mlr_loan_request_form",
+          "mlr_applicant_loan_request_form",
+          "mlr_loan_calculator"
+        ],
+        "applicant_visible": 1,
+        "min_amount": 1000000000,
+        "max_amount": 3000000000,
+        "active_installments": "12,18,24",
+        "supplier_costs_percent": 6.5,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 130,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 1,
+        "interest_rate": 26,
+        "effective_interest_rate": 52.25,
+        "credit_share_percent": 100,
+        "other_deductions_amount": 1000000,
+        "plan_letterhead_url": "https://babanoell.com/wp-content/uploads/Screenshot-2026-10-11-135511.png",
+        "plan_footer_url": "https://babanoell.com/wp-content/uploads/Screenshot-2026-10-11-135511.png",
+        "plan_contract_text": "<div class=\"mlr-contract-document mlr-hami-plus-contract\">rn<div class=\"mlr-contract-document-head\">rn<div class=\"mlr-contract-meta-row\"><strong>تاریخ:</strong> [contract_date]rn<strong>شماره:</strong> [contract_number]</div>rn<h1>قرارداد فروش اقساطی کالا</h1>rn<div class=\"mlr-contract-parties-bar\">لیزینگ: شرکت لیزینگ ایران و شرق (سهامی عام)rnپلتفرم: شرکت آرمان فراز هیوا (سهامی خاص) - بابانوئلrnخریدار: [full_name]</div>rn</div>rn<h2>ماده 1- طرفین قرارداد</h2>rn<strong>الف- لیزینگ:</strong> شرکت لیزینگ ایران و شرق (سهامی عام) ثبت شده به شماره 250731 و شناسه ملی 10102912170 در اداره ثبت شرکت‌های تهران دارای صاحبان امضا مجاز مطابق روزنامه رسمی شماره 23571 مورخ 06/12/1404 به نشانی تهران، خیابان ولیعصر، روبرو پارک ملت، خیابان عاطفی غربی، پلاک 100، طبقه اول کدپستی 1967933759 تلفن 22027003-021 که از این پس در این قرارداد به اختصار «لیزینگ» نامیده می‌شود.rnrn<strong>ب- پلتفرم (تامین کننده / فروشنده و ضامن):</strong> شرکت آرمان فراز هیوا (سهامی خاص) تحت برند تجاری بابانوئل به شماره ثبت 70935 به شناسه ملی 14011126653 با نمایندگی آقای مهدی مشتاقی با شماره ملی 1100049101 به سمت نائب رئیس هیات مدیره و مدیر عامل مطابق روزنامه رسمی شماره 23644 مورخ 1405/03/11 به نشانی اصفهان شهرستان اصفهان – بخش مرکزی شهر اصفهان محله وحید خیابان علامه جعفری 87 بلوار کشاورز پلاک 201 ساختمان ملل طبقه یک واحد 104 کد پستی 8176995595 تلفن 03191001055 که از این پس در این قرارداد نقش تامین کالا، فروشنده کالا، اعتبارسنجی از طریق سامانه بتا، معرفی مشتریان/خریداران، تحویل کالا به مشتریان/خریداران و تعهد بازپرداخت اقساط ایشان و سایر تعهداتی که در این قرارداد و تفاهم نامه فی مابین در نظر گرفته شده است را به عهده دارد و به اختصار پلتفرم نامیده می‌شود.rnrn<strong>ج- خریدار:</strong> آقای/خانم <span class=\"mlr-contract-value\">[full_name]</span> فرزند <span class=\"mlr-contract-value\">[father_name]</span> به شماره شناسنامه <span class=\"mlr-contract-value\">[certificate_number]</span> صادره از <span class=\"mlr-contract-value\">[certificate_city]</span> متولد <span class=\"mlr-contract-value\">[birth_date]</span> و کدملی <span class=\"mlr-contract-value\">[national_code]</span> دارای کد بازنشستگی <span class=\"mlr-contract-value\">[retirement_code]</span> از سازمان <span class=\"mlr-contract-value\">[retirement_organization]</span> به نشانی <span class=\"mlr-contract-value\">[residential_address]</span> کدپستی <span class=\"mlr-contract-value\">[postal_code]</span> تلفن ثابت <span class=\"mlr-contract-value\">[phone_number]</span> تلفن همراه <span class=\"mlr-contract-value\">[mobile_number]</span> و نشانی محل کار <span class=\"mlr-contract-value\">[work_address]</span> که از این پس در این قرارداد به اختصار «خریدار» نامیده می‌شود.rn<h2>ماده 2- مورد معامله</h2>rnفروش اقساطی <span class=\"mlr-contract-value\">[product_name]</span> با مشخصات مندرج در فاکتور شماره <span class=\"mlr-contract-value\">[invoice_number]</span> مورخ <span class=\"mlr-contract-value\">[invoice_date]</span> که جزء لاینفک این قرارداد است؛ تامین/ فروش کالا از جانب پلتفرم، پیرو تفاهم نامه شماره 1297 مورخ 05/07/1405 انجام می‌شود و اعطای تسهیلات به خریدار از جانب لیزینگ صورت می‌گیرد. تسهیلات پس از کسر بازاریابی، تخفیف توسعه فروش و مالیات بر ارزش افزوده آن، در وجه پلتفرم پرداخت می‌شود. خریدار اقرار می‌کند که مورد معامله را کامل و سالم و مطابق درخواست خود تحویل گرفته و از کمیت و کیفیت آن مطلع است و مسئولیت انتخاب کالا را می پذیرد؛ (امضا این قرارداد به منزله دریافت کالا است). پس از تحویل کالا به خریدار، لیزینگ هیچ‌گونه مسئولیتی در قبال آن ندارد.rnrn<strong>تبصره 1:</strong> تمامی کالاهای مورد فروش از طریق پلتفرم و یا فروشگاه های (پذیرندگان) طرف قرارداد پلتفرم تامین شده و به خریدار تحویل می گردد.rn<h2>ماده 3- مدت قرارداد</h2>rnمدت اين قرارداد <span class=\"mlr-contract-value\">[contract_duration_months]</span> ماه مي باشد كه از تاريخ <span class=\"mlr-contract-value\">[contract_start_date]</span> شروع و در تاريخ <span class=\"mlr-contract-value\">[contract_end_date]</span> خاتمه مي يابد.rn<h2>ماده 4- بهاي موارد معامله</h2>rnكل قیمت مورد معامله به مبلغ <span class=\"mlr-contract-value\">[total_price]</span> ريال به حروف <span class=\"mlr-contract-value\">[total_price_words]</span> ریال می باشد که دین مسلم خریدار محسوب و بر ذمه وی بوده و بایستی به اقساط در سرسیدهای ذیل تادیه شود. قسط اول به مبلغ (به عدد) <span class=\"mlr-contract-value\">[first_installment_amount]</span> (به حروف) <span class=\"mlr-contract-value\">[first_installment_amount_words]</span> و مابقی اقساط به مبلغ (به عدد) <span class=\"mlr-contract-value\">[remaining_installment_amount]</span> (به حروف) <span class=\"mlr-contract-value\">[remaining_installment_amount_words]</span> با شروع سررسید از تاریخ <span class=\"mlr-contract-value\">[first_due_date]</span> به تعداد <span class=\"mlr-contract-value\">[payment_count]</span> و هر یک به فاصله <span class=\"mlr-contract-value\">[installment_interval]</span> ماه تا پایان قرارداد می باشد و خریدار با اقرار به اینکه تسهیلات لیزینگ را به منظور خرید کالاهای مندرج در ماده 2 استفاده نمود و تعهد نمود از این تسهیلات صرفاً به منظور فوق استفاده نماید. ضمناً خریدار موظف است در سررسید آخرین قسط چنانچه از بدهی و یا سایر هزینه هاو مطالبات ناشی از قرارداد و متعلقات آن دینی بر ذمه وی باقی باشد همه را به صورت یکجا به لیزینگ بپردازد. در صورت عدم پرداخت توسط مشتری، پلتفرم موظف است پس از اعلام کتبی لیزینگ به صورت یکجا به لیزینگ بپردازد. در صورت واریز پیش پرداخت به حساب پلتفرم، لیزینگ تعهدی نداشته و مسئولیت آن تمام و کمال پلتفرم خواهد بود.rnrn<strong>تبصره 2:</strong> برای بازپرداخت تسهیلات اعطایی لیزینگ، طرفین قرارداد پذیرفتند که با تنظیم این قرارداد فروش اقساطی کالا با خریدار و پلتفرم، خریدار اقساط تسهیلات اعطایی را به پلتفرم پرداخت نماید و پس از آن پلتفرم، اقساط تسهیلات اعطایی را به لیزینگ پرداخت نماید. خریدار (بازنشسته) با ثبت درخواست در سامانه «بتا» بانک رفاه کارگران، رضایت و اجازه خود را جهت کسر اقساط و مطالبات موضوع قرارداد از حقوق و مزایای خویش اعطا نماید و بانک رفاه اقساط خریدار را از حقوق کسر و به حساب پلتفرم واریز نماید و پلتفرم نیز در همان لحظه اقساط را به حساب لیزینگ واریز نماید و چنانچه به هر علت، کسر یا برداشت اقساط توسط بانک انجام نپذیرد، خریدار و پلتفرم منفرداً، متضامناً و مشترکاً مسئول پرداخت اقساط و مطالبات سررسیدشده خواهد بود و عدم کسر وجه توسط بانک، رافع مسئولیت و تعهدات قراردادی پلتفرم نخواهد بود و در صورت عدم بازپرداخت توسط خریدار پلتفرم می بایست کل بدهی و جرائم اعلام شده بر مبنای تبصره 2 این قرارداد را به حساب لیزینگ پرداخت نماید و مبلغ اعلام شده توسط لیزینگ از هر نظر مورد تایید خریدار و پلتفرم خواهد بود.rnrn<strong>تبصره 3:</strong> چنانچه خريدار/پلتفرم به هردليلي از ايفاي تعهدات مو ضوع اين قرارداد و يا پرداخت هر يك از اقساط به لیزینگ خودداري نمايد، خریدار/پلتفرم مكلف است به ازاي هر روز تاخير ناشي از عدم ايفاي تعهدات و پرداخت اقساط، مبلغ (نرخ به اضافه 6 درصد) ريال مطابق ضوابط بانک مرکزی ج.ا.ا به عنوان وجه الترام به لیزینگ پرداخت نمايد. بديهي است مطالبه خسارت فوق نافي حقوق لیزینگ در استيفاي ساير مطالبات وي نمي باشد.rnrn<strong>تبصره 4:</strong> در مواردي كه خريدار با ارائه اطلاعات نادرست و يا غير قانوني در تشكيل پرونده خود، از تسهيلات قرارداد حاضر استفاده نموده باشد متعهد به پرداخت خسارتي بر مبناي تبصره 3 از تاريخ دريافت تسهيلات ميباشد.rnrn<strong>تبصره 5:</strong> در صورت عدم پرداخت 3 قسط متوالی لیزینگ این حق را دارد که قرارداد را به صورت یکطرفه فسخ و تمامی بدهی پرداخت نشده را به صورت یکجا از خریدار/پلتفرم مطالبه کند و خریدار/پلتفرم حق هر گونه اعتراضی را از خود سلب و ساقط نمود.rn<h2>ماده 5</h2>rnخريدار/ پلتفرم با اقرار به بدهي مرقوم در ماده 4 و قبول شروط آن به موجب اين قرارداد و ضمن عقد خارج لازم به اقرار تعهد نمود اقساط مقرر را بدون آنكه نيازي به اخطار لیزینگ باشد، پرداخت نمايد و در صورت تأخير در پرداخت هر يك از اقساط بيش از يك ماه از سررسيد و يا تخلف خريدار از هر يك از شروط قرارداد بنا به تشخيص لیزینگ، به لیزینگ اختيار و اجازه غير قابل عدول تفويض نمود تا كليه مانده بدهي خریدار را تبديل به دين حال نموده و به همراه خسارات، خسارت تاخير در ايفاي تعهدات، حق الوكاله، هزينه هاي دادرسي و اجرائي، دفعتاً واحده و از هر طريق قانوني كه صلاح بداند نسبت به استيفاء و وصول تمامي مطالبات خود از خريدار/پلتفرم اقدام نمايد. حال شدن ديون نافي دريافت خسارت تاخير در ايفاي تعهدات موضوع تبصره دو ماده 4 و يا تأمين و وصول مطالبات خود از محل تضامين پلتفرم يا ساير اموال متعلق به خريدار نخواهد بود واخذ مبالغ فوق نيز مانع از اختيار حال نمودن ديون نخواهد شد.rn<h2>ماده 6</h2>rnدفاتر و صورتحسابهاي لیزینگ در هر مورد براي طرفين معتبر و غير قابل اعتراض بوده و تشخيص تخلف از هر يك از شرايط و مقررات و تعهدات ناشي از اين قرارداد با لیزینگ ميباشد و تفسير و تعبير لیزینگ براي خريدار/ پلتفرم الزام آور است و از نظر صدور اجرائيه و اقدامات بعدي، صورتحساب و اعلام لیزینگ در هر مورد قاطع و براي دواير و مراجع مربوطه ذيصلاح كافي است.rnrn<strong>1-6- تاریخ تحویل کالا به خریدار:</strong> از آنجایی که انتخاب کالا به عهده خریدار و مسئولیت تحویل آن به عهده پلتفرم می باشد و زمانبندی تحویل کالا قبلا براساس توافق اولیه خریدار با پلتفرم تعیین شده است، پلتفرم امکان تغییر در زمانبندی تحویل کالا را ندارد.rn<h2>ماده 7- شرایط و تعهدات</h2>rn<strong>1-7-</strong> خريدار متعهد است از مورد معامله منحصراً براي استفاده شغلي و شخصي خود كه صراحتاً در فرمهاي تقاضاي تسهیلات شركت لیزینگ ایران و شرق (سهامی عام) تكميل نموده، استفاده كند و از زمان عقد قرارداد حاضر خريدار مسئول هر نوع خسارت وارده ناشي از مورد معامله به اشخاص ثالث و اموال ديگران است.rnrn<strong>2-7-</strong> خريدار متعهد است كليه مقررات و قوانين مربوط به استفاده از مورد معامله را ازجمله مقررات ايمني وساير قوانين مدني وجزائي چه در رابطه با مورد معامله و چه در رابطه با جان و مال مردم دقيقاً رعايت نمايد.rnrn<strong>3-7-</strong> در صورتي كه خريدار مايل باشد نسبت به تسويه ديون خود قبل از موعد مقرر اقدام نمايد، مي تواند تقاضاي خود را كتباً به پلتفرم داده تا در صورت موافقت و حسب شرايط و ضوابط مورد عمل لیزینگ در زمان پذيرش تقاضا اقدام گردد.rnrn<strong>4-7-</strong> خريدار تعهد مينمايد كه از كم و كيف و اوصاف مورد معامله و قيمت آن اطلاع كامل و كافي دارد و به هيچ عنوان موضوع مبهم و مجهولي در اين مورد براي وي وجود ندارد و عرضه كننده كالا (پلتفرم – فروشندگان طرف قرارداد برابر ضوابط حاكم متعهد و ملتزم به كيفيت كالاي واگذار نموده خود بوده، در نتيجه لیزینگ هيچگونه تعهد و مسئوليتي در اين مورد نداشته و ندارد.rnrn<strong>5-7-</strong> لیزینگ حق دارد از هرگونه وجوهي كه پس از سررسيد يا معوق شدن مطالبات قرارداد به وي پرداخت و يا از حسابها و اموال و اسناد خريدار نزد خود برداشت شود ابتدا كل هزينههاي متعلقه اعم از دادرسي و اجرايي و حق الوكاله، سپس با تسهيم بالنسبه بين اصل تسهيلات، سود و خسارت تاخير در ايفاي تعهدات را محاسبه و كسر نمايد.rnrn<strong>6-7- تسویه حساب با خریدار در صورت انصراف قبل از تحویل کالا:</strong> از آنجایی که لیزینگ هیچگونه مبلغی از خریدار بابت پیش پرداخت اخذ نکرده است، در صورت انصراف قبل از عقد قرارداد، این شرکت هیچگونه وجهی بابت تشکیل پرونده اخذ نخواهد نمود.rnrn<strong>7-7-</strong> مسئولیت جبران کلیه خسارات وارده به خریدار ناشی از قصور یا تخلف طرف مسئول، مطابق مفاد این قرارداد، بر عهده پلتفرم خواهد بود. با این حال، در صورتی که مورد معامله به هر علت از جمله سرقت، تلف، مفقودی یا نقص و خرابی فنی، کلاً یا جزئاً از بین رفته یا غیرقابل استفاده شود، این امر، فی‌نفسه، موجب تعلیق، توقف یا عدم پرداخت اقساط و سایر تعهدات مالی خریدار در قبال لیزینگ نخواهد بود؛ مگر در مواردی که قانوناً یا به موجب مفاد قرارداد، خلاف آن مقرر شده باشد.rnrn<strong>8-7-</strong> خریدار با امضای این قرارداد اقرار و تأیید می‌نماید که مورد معامله را از پلتفرم به صورت صحیح و سالم و مطابق با مشخصات و اوصاف مندرج در قرارداد تحویل گرفته است. بنابراین، ادعای مغایرت، کسری یا ایراد ظاهری نسبت به مورد معامله، پس از تحویل، صرفاً در صورت اثبات عدم انطباق با مشخصات قراردادی یا وجود عیب پنهان، مطابق قوانین و مفاد قرارداد قابل بررسی خواهد بود و پاسخگوئی آن جزء تعهدات پلتفرم بوده و لیزینگ هیچگونه مسئولیتی نخواهد داشت.rnrn<strong>9-7- خدمات پس از فروش:</strong> در صورتیکه کالای مورد معامله نیازمند خدمات پس از فروش باشد از زمان تحویل مورد معامله به خریدار تابع شرایط شرکت سازنده یا وارد کننده مورد معامله بوده و لیزینگ در این خصوص مسئولیتی برعهده ندارد و در صورتیکه مورد معامله تحویلی به خریدار دارای ایراد ونقص فنی باشد واز این بابت خسارتی به خریدار وارد گردد شرکت سازنده یا وارد کننده مورد معامله مسئول پرداخت کلیه خسارات وارده به خریدار می باشد. لازم به ذکر است در صورتیکه مورد معامله سرقت ویا تلف گردد خریدار نمی تواند بصرف از بین رفتن یا نقص فنی مورد معامله از پرداخت اقساط بدهی خود به لیزینگ خودداری نماید.rn<h2>ماده 8 - مبلغ بازاریابی و توسعه فروش</h2>rnبا توجه به اثر تسهیلات اعطایی از سوی لیزینگ در فروش کالاهای پذیرندگان پلتفرم و به منظور جبران خدمات ارائه شده از سوی لیزینگ، پلتفرم متعهد گردید بابت تسهیلات اعطایی در چارچوب این قرارداد، مبلغی مشخص مطابق تفاهم نامه فی مابین، بابت بازاریابی و توسعه فروش و مالیات و عوارض بر ارزش افزوده آن به لیزینگ بپردازد. این مبلغ از تسهیلات تخصیص یافته کسر و باقی‌مانده آن در وجه پلتفرم پرداخت می‌شود.rn<h2>ماده 9</h2>rnمسئوليت تحويل و پرداخت كليه هزينه هاي مربوط به تحويل محصول به خريدار و ارائه مدارك و اخذ خدمات قبل و پس از فروش، گارانتي و وارانتي مورد معامله راساً به عهده خريدار است و لیزینگ در اين موارد هيچگونه مسئوليتي ندارد.rn<h2>ماده 10- حل اختلاف</h2>rnتمامی اختلافات ناشی از این قرارداد (از هر نوع که باشد) یا اختلاف در تفسیر و اجرای مفاد این قرارداد، ابتدا از طریق مصالحه طرفین و در صورت عدم رفع آن از طریق مراجع ذی‌صلاح قضایی و قانونی شهر تهران پیگیری خواهد شد.rn<div class=\"mlr-contract-subsection\">rn<h2>اطلاع‌رسانی شرایط قرارداد اعطای تسهیلات</h2>rn<h3>(ماده 45 دستورالعمل اجرايي تأسيس، فعاليت و نظارت بر شرکتهاي ليزينگ)</h3>rn<strong>1- مبلغ تسهیلات:</strong> <span class=\"mlr-contract-value\">[facility_amount]</span> ریالrnrn<strong>2- نرخ سود تسهیلات اعطایی:</strong> <span class=\"mlr-contract-value\">[annual_interest_rate]</span> درصدrnrn<strong>3- قیمت نقدی فروش:</strong> قیمت مندرج در صورتحساب فروشنده (پلتفرم)rnrn<strong>5- نحوه تسویه حساب در صورت انصراف قبل از تحویل کالا:</strong> از آنجایی که هیچگونه مبلغی از مشتری بابت پیش پرداخت اخذ نمی گردد، در صورت انصراف قبل از عقد قرارداد و قبل از تحویل کالا، پلتفرم هیچگونه وجهی بابت تشکیل پرونده از مشتری اخذ نخواهد نمود.rnrn<strong>6- نحوه محاسبه اقساط:</strong> بر اساس بخشنامه صادره از سوی بانک مرکزی جمهوری اسلامی ایران از فرمول ذیل استفاده می‌شود:rn<div class=\"mlr-contract-formula\" dir=\"ltr\">A = P × [ r(1+r)<sup>N</sup> / ((1+r)<sup>N</sup> - 1) ]</div>rn<p class=\"mlr-contract-formula-legend\">A: مبلغ اقساط (اجور) — P: مبلغ اصل تسهیلات — r: نرخ سود سالانه به درصد — N: تعداد اقساط</p>rn<strong>7- تاریخ تحویل کالا به مشتری:</strong> <span class=\"mlr-contract-value\">[delivery_date]</span>rnrn<strong>8- زمان تسویه حساب:</strong> با توجه به قرارداد فروش اقساطی پس از وصول کلیه مطالبات شرکت و با دریافت درخواست مکتوبrnrn<strong>9- نوع وثائق و تضامین:</strong>rnrn<strong>خریدار:</strong> کسر حقوق بازنشسته و پرداخت اقساط از طریق سامانه بتا بانک رفاهrnrn<strong>پلتفرم:</strong> پلتفرم به منظور تضمین حسن اجرای کلیه تعهدات خود ناشی از تفاهم‌نامه، تعداد 4 فقره چک به مبلغ مجموعاً 570 میلیارد ریال در اختیار لیزینگ قرار می‌دهد. تضمین مذکور، حسب مورد، تعهدات پلتفرم از جمله انتقال به موقع وجوه وصول‌شده، پرداخت مبلغ اقساط مشتریانی که به هر دلیل در موعد مقرر به حساب لیزینگ واریز نشده و پرداخت مطالبات لیزینگ در مواعد مقرر، ارائه صحیح و کامل اطلاعات و اسناد، رعایت فرآیندهای مورد توافق و جبران خسارات ناشی از تخلف از تعهدات قراردادی را پوشش خواهد داد.rnrn<strong>10- نحوه محاسبه خسارت ناشی از عدم ایفای تعهدات طرفین:</strong> بر حسب توافق صورت پذیرفته در قرارداد خواهد بود که در صورت عدم پرداخت به موقع اقساط، جریمه تأخیر تأدیه دین به میزان 6 درصد علاوه بر نرخ سود تسهیلات از مشتری اخذ خواهد شد.rnrn<strong>11-</strong> درصورت شكايت و اعتراض، مشتري ميتواند با شماره 22027003-021 تماس بگيرد و يا اينكه شكايت خود را از طريق پست الکترونيکي info@isleasingco.com و يا نمابر 22027004-021 منعکس نمايد.rn<p class=\"mlr-contract-acknowledgement\">اينجانب <span class=\"mlr-contract-value\">[full_name]</span> با کد ملی <span class=\"mlr-contract-value\">[national_code]</span> با اطلاع و قبول کلیه شرایط اعطای تسهیلات اعلام میدارم در خصوص کلیه موارد بالا توضیحات کافی و وافی به اینجانب ارائه شده و اینجانب کلیه مفاد بالا را قبول داشته و حق هرگونه دادخواهی، اعلام دعوی و مطالبه خسارت و صدمه ناشی از عدم اطلاع از موارد فوق را از خود سلب مينمايم.</p>rnrn</div>rn<div class=\"mlr-contract-subsection mlr-contract-aml\">rn<h2>تعهدنامه مبارزه با پولشویی</h2>rnباتوجه به قانون مبارزه با پولشویی مصوب 12/11/1386 مجلس شوراي اسلامی (مندرجات برگ دوم) و آئین نامه و دستورالعمل هاي اجرایی آن، بدینوسیله متعهد و ملتزم می شود/ می شوم ضمن رعایت مواد قانون یاد شده و مقررات مربوط از هرگونه اقدامی که منجر به پولشویی گردد، خودداري نموده همچنین اعلام می نماید/ می نمایم اطلاعات ارائه شده بر اساس آخرین تغییرات می باشد و به علاوه متعهد و ملتزم می شود/می شوم، هرگونه تغییر در کد و نشانی پستی/ثبتی و سایر تغییرات را در کوتاه ترین زمان ممکن به مراجع قانونی ذیربط (ثبت احوال و یا اسناد و املاك) اطلاع داده و مستندات را به شرکت لیزینگ ایران و شرق ارائه نماید/ نمایم.rn<h3>قانون مبارزه با پولشویی:</h3>rn<strong>ماده1-</strong> اصل بر صحت و اصالت معاملات تجاري موضوع ماده (2) قانون تجارت است، مگر آن که براساس مفاد این قانون خلاف آن به اثبات برسد. استیلاي اشخاص بر اموال و دارایی اگر توام با ادعاي مالکیت شود، دال بر مالکیت است.rnrn<strong>ماده2ـ جرم پولشویی عبارت است از:</strong>rnrnالف ـ تحصیل، تملک، نگهداري یا استفاده از عواید حاصل از فعالیت هاي غیرقانونی با علم به این که به طور مستقیم یا غیرمستقیم در نتیجه ارتکاب جرم به دست آمده باشد.rnrnب- تبدیل، مبادله یا انتقال عوایدي به منظور پنهان کردن منشا غیرقانونی آن با علم به این که به طور مستقیم یا غیرمستقیم ناشی از ارتکاب جرم بوده یا کمک به مرتکب به نحوي که وي مشمول آثار و تبعات قانونی ارتکاب جرم نگردد.rnrnج- اخفاء یا پنهان یا کتمان کردن ماهیت واقعی، منشا، منبع، محل، نقل و انتقال، جابه جایی یا مالکیت عوایدي که به طور مستقیم یا غیرمستقیم در نتیجه جرم تحصیل شده باشد.rnrn<strong>ماده3ـ</strong> عواید حاصل از جرم به معناي هر نوع مالی است که به طور مستقیم یا غیرمستقیم از فعالیتهاي مجرمانه به دست آمده باشد.rnrn<strong>ماده4-</strong> به منظور هماهنگ کردن دستگاههاي ذيربط در امر جمع آوري، پردازش و تحلیل اخبار، اسناد و مدارك، اطلاعات و گزارشهاي واصله، تهیه سیستم هاي اطلاعاتی هوشمند، شناسایی معاملات مشکوك و به منظور مقابله باجرم پولشویی شوراي عالی مبارزه باپولشویی به ریاست و مسوولیت وزیر امور اقتصادي و دارایی و با عضویت وزراء بازرگانی، اطلاعات، کشور و رئیس بانک مرکزي ب اوظایف ذیل تشکیل میگردد:rnrn1ـ جمع آوري و کسب اخبار و اطلاعات مرتبط و تجزیه و تحلیل و طبقه بندي فنی و تخصصی آنها در مواردي که قرینه اي بر تخلف وجود دارد طبق مقررات.rnrn2ـ تهیه و پیشنهاد آئین نامه هاي لازم درخصوص اجراء قانون به هیات وزیران.rnrn3ـ هماهنگ کردن دستگاه هاي ذيربط و پیگیري اجراء کامل قانون در کشور.rnrn4ـ ارزیابی گزارش هاي دریافتی و ارسال به قوه قضائیه در مواردي که به احتمال قوي صحت دارد و یا محتمل آن از اهمیت برخوردار است.rnrn5 ـ تبادل تجارب و اطلاعات با سازمان هاي مشابه در سایر کشورها در چارچوب مفاد ماده 11rnrn<strong>تبصره1ـ</strong> دبیرخانه شوراي عالی در وزارت امور اقتصادي و دارارایی خواهد بود.rnrn<strong>تبصره2ـ</strong> ساختار و تشکیلات اجرائی شورا متناسب با وظایف قانونی آن با پیشنهاد شورا به تصویب هیات وزیران خواهد رسید.rnrn<strong>تبصره3-</strong> کلیه آئین نامه هاي اجرائی شوراي فوق الذکر پس از تصویب هیات وزیران براي تمامی اشخاص حقیقی و حقوقی ذيربط لازم الاجراء خواهد بود. متخلف از این امر به تشخیص مراجع اداري و قضائی حسب مورد به دو تا پنج سال انفصال از خدمت مربوط محکوم خواهد شد.rnrn<strong>ماده5 -</strong> کلیه اشخاص حقوقی از جمله بانک مرکزي جمهوري اسلامی ایران، بانکها، موسسات مالی و اعتباري، بیمه ها، بیمه مرکزي، صندوق هاي قرض الحسنه، بنیادها و موسسات خیریه و شهرداری ها مکلفند آئین نامه هاي مصوب هیات وزیران در اجراء این قانون را به مورد اجراء گذارند.rnrn<strong>ماده6 -</strong> دفاتر اسناد رسمی، وکلاي دادگستري، حسابرسان، حسابداران، کارشناسان رسمی دادگستري و بازرسان قانونی مکلفند اطلاعات مورد نیاز در اجراء این قانون را که هیات وزیران مصوب میکند، حسب درخواست شوراي عالی مبارزه با پولشویی، ارائه نمایند.rnrn<strong>ماده7-</strong> اشخاص، نهادها و دستگاه هاي مشمول این قانون (موضوع مواد 5 و 6) برحسب نوع فعالیت و ساختار سازمانی خود مکلف به رعایت موارد زیر هستند:rnrnالف ـ احراز هویت ارباب رجوع و در صورت اقدام توسط نماینده یا وکیل، احراز سمت و هویت نماینده و وکیل و اصیل در مواردي که قرین هاي بر تخلف وجود دارد.rnrnتبصره ـ تصویب این قانون ناقض مواردي که در سایر قوانین و مقررات احراز هویت الزامی شده است، نمی‌باشد.rnrnب ـ ارائه اطلاعات، گزارش ها، اسناد و مدارك مربوط به موضوع این قانون به شوراي عالی مبارزه با پولشویی در چهارچوب آئین نامه مصوب هیات وزیران.rnrnج ـ گزارش معاملات و عملیات مشکوك به مرجع ذيصلاحی که شوراي عالی مبارزه با پولشویی تعیین میکند.rnrnد ـ نگهداري سوابق مربوط به شناسایی ارباب رجوع، سوابق حسابها، عملیات و معاملات به مدتی که در آئین نامه اجرائی تعیین میشود.rnrnهـ ـ تدوین معیارهاي کنترل داخلی و آموزش مدیران و کارکنان به منظور رعایت مفاد این قانون و آئین نامه هاي اجرائی آن.rnrn<strong>ماده8 -</strong> اطلاعات و اسناد گردآوري شده در اجراء این قانون، صرفاً در جهت اهداف تعیین شده در قانون مبارزه با پولشویی و جرائم منشا آن مورد استفاده قرار خواهد گرفت، افشاء اطلاعات یا استفاده از آن به نفع خود یا دیگري به طور مستقیم یا غیرمستقیم توسط ماموران دولتی یا سایر اشخاص مقرر در این قانون ممنوع بوده و متخلف به مجازات مندرج در قانون مجازات انتشار و افشاء اسناد محرمانه و سري دولتی مصوب 29/11/1353، محکوم خواهد شد.rnrn<strong>ماده 9-</strong> مرتکبین جرم پولشویی علاوه بر استرداد درآمد و عواید حاصل از ارتکاب جرم مشتمل بر اصل و منافع حاصل (و اگر موجود نباشد، مثل یا قیمت آن) به جزاي نقدي به میزان یک چهارم عواید حاصل از جرم محکوم میشوند که باید به حساب درآمد عمومی نزد بانک مرکزي جمهوري اسلامی ایران واریز گردد.rnrn<strong>تبصره1ـ</strong> چنانچه عواید حاصل به اموال دیگري تبدیل یا تغییر یافته باشد، همان اموال ضبط خواهد شد.rnrn<strong>تبصره2ـ</strong> صدور و اجراء حکم ضبط دارایی و منافع حاصل از آن در صورتی است که متهم به لحاظ جرم منشا، مشمول این حکم قرار نگرفته باشد.rnrn<strong>تبصره3-</strong> مرتکبین جرم منشا، در صورت ارتکاب جرم پولشویی، علاوه بر مجازاتهاي مقرر مربوط به جرم ارتکابی، به مجازات هاي پیش بینی شده در این قانون نیز محکوم خواهند شد.rnrn<strong>ماده 10ـ</strong> کلیه اموري که در اجراء این قانون نیاز به اقدام یا مجوز قضائی دارد باید طبق مقررات انجام پذیرد. قوه قضائیه موظف است طبق مقررات همکاري نماید.rnrn<strong>ماده 11-</strong> شعبی از دادگاه هاي عمومی در تهران و در صورت نیاز در مراکز استانها به امر رسیدگی به جرم پولشویی و جرائم مرتبط اختصاص می یابد. اختصاصی بودن شعبه مانع رسیدگی به سایر جرائم نمی باشد.rnrn<strong>ماده 12-</strong> درمواردي که بین دولت ج.ا.ا و سایرکشورها قانون معاضدت قضایی واطلاعاتی در امرمبارزه باپولشویی تصویب شده باشد، همکاري طبق شرایط مندرج در توافقنامه صورت خواهد گرفت.rnrnقانون فوق مشتمل بر دوازده ماده و هفت تبصره در جلسه علنی روز سه شنبه مورخ دوم بهمن ماه یکهزارو سیصد و هشتاد و شش مجلس شوراي اسلامی تصویب و در تاریخ 17/11/1386 به تایید شوراي نگهبان رسید.rnrn</div>rn</div>",
+        "plan_declaration_enabled": 1,
+        "plan_declaration_text": "اقرارنامه و تأییدیه الکترونیکی مشتری اینجانب [full_name] فرزند [father_name] به شماره ملی [national_code]، در خصوص قرارداد تسهیلاتی به شماره/شناسه [request_id] با شرکت لیزینگ ایران و شرق، بدین‌وسیله با علم و اطلاع از مفاد و آثار حقوقی این تأییدیه، اعلام و اقرار می‌نمایم:rn۱. قرارداد تسهیلاتی مذکور را به‌طور کامل مشاهده و مطالعه نموده و از مفاد، شرایط، تعهدات مالی، مبلغ تسهیلات، مشخصات کالا، فروشگاه طرف قرارداد، تعداد و مبلغ اقساط و سایر شرایط مندرج در آن آگاهی یافته‌ام.rn۲. تصویر امضای درج‌شده در قرارداد مذکور، متعلق به اینجانب بوده و استفاده از آن در قرارداد حاضر با اطلاع و رضایت اینجانب صورت گرفته است.rn۳. قرارداد مذکور و تعهدات ناشی از آن را با اراده و اختیار شخصی خود پذیرفته و نسبت به مفاد آن اعلام رضایت می‌نمایم.rn۴. تأیید می‌نمایم که استفاده از تصویر امضای اینجانب در قرارداد مشخص فوق مورد اطلاع و تأیید من بوده و نسبت به انتساب آن به خود اقرار دارم.rn۵. این تأییدیه از طریق سامانه الکترونیکی شرکت لیزینگ و با استفاده از شماره همراه احراز هویت‌شده اینجانب ثبت گردیده و بیانگر اراده و رضایت من نسبت به قرارداد دارای شناسه اختصاصی فوق است.rnمشخصات تاییدکننده: نام و نام خانوادگی: [full_name] کد ملی: [national_code] شماره همراه احراز هویت‌شده: [mobile_number] شماره قرارداد: [contract_number] مبلغ تسهیلات: [facility_amount]",
+        "plan_declaration_signature_url": "https://babanoell.com/wp-content/uploads/مهر-و-امضا-11-fococlipping-standard.png",
+        "plan_contract_template_key": "hami-plus-1405-v2",
+        "contract_first_due_rule": "interval",
+        "contract_signing_mode": "digital",
+        "completed_check_files_enabled": 0,
+        "plan_conditions": "✔ ثبت کسر اقساط در سامانه بتا به آدرس: rnhttps://beta.bkr724.ir/rn✔ سن متقاضی 18 تا 70 سالrn✔ سن 70 تا 75 : ارائه یک فقره چک (شخص ثالث)",
+        "required_document_descriptions": {
+          "national_card_front": "لطفا واضح و خوانا باشد.",
+          "national_card_back": "لطفا واضح و خوانا باشد.",
+          "payslip": "آخرین فیش حقوقی (دریافت از سامانه تامین اجتماعی)"
+        },
+        "occupation_documents_enabled": 0,
+        "required_documents_by_occupation": {
+          "official_employee": [],
+          "contract_employee": [],
+          "worker": [],
+          "freelancer": [],
+          "retired": [],
+          "pensioner": [],
+          "employer": [],
+          "other": []
+        },
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "installmentCount",
+        "totalPayment",
+        "installmentAmount",
+        "walletCharge"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "birth_certificate",
+        "payslip"
+      ],
+      "display_fields_context": {
+        "mlr_loan_request_form": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge"
+        ],
+        "mlr_loan_calculator": [
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge"
+        ]
+      }
+    },
+    {
+      "wp_id": 35,
+      "name": "سفیر (خودرو سواری،کارکرده)",
+      "type": "leasing",
+      "is_active": true,
+      "listed_for_applicants": false,
+      "explicitly_disabled": false,
+      "display_order": 130,
+      "description": null,
+      "created_at": "2026-11-08 10:11:27",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 1,
+        "visibility_contexts": [
+          "mlr_loan_request_form",
+          "mlr_applicant_loan_request_form",
+          "mlr_loan_calculator"
+        ],
+        "applicant_visible": 1,
+        "min_amount": 2000000000,
+        "max_amount": 58000000000,
+        "active_installments": "6,9,12,18",
+        "supplier_costs_percent": 12,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 150,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 3,
+        "interest_rate": 26,
+        "effective_interest_rate": 45,
+        "credit_share_percent": 60,
+        "other_deductions_amount": 3000000,
+        "plan_letterhead_url": "",
+        "plan_footer_url": "",
+        "plan_contract_text": "",
+        "plan_contract_template_key": "",
+        "contract_first_due_rule": "interval",
+        "contract_signing_mode": "physical",
+        "completed_check_files_enabled": 1,
+        "plan_conditions": "✔ داشتن رتبه اعتباری A/B/C rn✔ نداشتن معوقه بانکی چک بر گشتیrn✔ داشتن چک صیادی بنفشrn✔ سن متقاضی 18 تا 70 سال ؛ با احتساب مدت قرارداد",
+        "required_document_descriptions": {
+          "national_card_front": "کپی برابر اصل پشت و رو کارت ملی جدید یا رسید ثبت نام کارت ملی",
+          "national_card_back": "کپی برابر اصل پشت و رو کارت ملی جدید یا رسید ثبت نام کارت ملی",
+          "birth_certificate": "کپی برابر اصل کلیه صفحات شناسنامه",
+          "payslip": "آخرین فیش حقوقی مهر شده + لیست سوابق بیمه",
+          "employment_certificate": "کپی حکم کارگزینی یا اصل گواهی اشتغال",
+          "business_license": "کپی برابر اصل جواز کسب یا پروانه فعالیت",
+          "workplace_document": "کپی برابر اصل سند مالکیت یا اجاره نامه از محل فعالیت با اعتبار حداقل 4 ماه",
+          "account_statement": "پرینت حساب سه ماه اخیر با تایید و مهر بانک"
+        },
+        "occupation_documents_enabled": 1,
+        "required_documents_by_occupation": {
+          "official_employee": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "payslip",
+            "sana_certificate",
+            "residence_document",
+            "account_statement"
+          ],
+          "contract_employee": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "employment_certificate",
+            "sana_certificate",
+            "residence_document",
+            "account_statement"
+          ],
+          "worker": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "employment_certificate",
+            "sana_certificate",
+            "residence_document",
+            "account_statement"
+          ],
+          "freelancer": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "business_license",
+            "sana_certificate",
+            "residence_document",
+            "workplace_document",
+            "account_statement"
+          ],
+          "retired": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "payslip",
+            "sana_certificate",
+            "residence_document",
+            "account_statement"
+          ],
+          "pensioner": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "payslip",
+            "sana_certificate",
+            "residence_document",
+            "account_statement"
+          ],
+          "employer": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "business_license",
+            "sana_certificate",
+            "residence_document",
+            "workplace_document",
+            "account_statement"
+          ],
+          "other": [
+            "national_card_front",
+            "national_card_back",
+            "birth_certificate",
+            "sana_certificate",
+            "residence_document",
+            "account_statement",
+            "activity_license"
+          ]
+        },
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "prepayment",
+        "totalPayment",
+        "installmentAmount",
+        "walletCharge",
+        "guaranteeCheckTotal",
+        "numberOfInstallments"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "birth_certificate",
+        "sana_certificate",
+        "residence_document",
+        "account_statement",
+        "activity_license"
+      ],
+      "display_fields_context": {
+        "mlr_loan_request_form": [
+          "prepayment",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "guaranteeCheckTotal",
+          "numberOfInstallments"
+        ],
+        "mlr_applicant_loan_request_form": [
+          "prepayment",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "guaranteeCheckTotal",
+          "numberOfInstallments"
+        ],
+        "mlr_loan_calculator": [
+          "prepayment",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "guaranteeCheckTotal",
+          "numberOfInstallments"
+        ]
+      }
+    },
+    {
+      "wp_id": 36,
+      "name": "سپه مهر (نیروهای مسلح)، بزودی",
+      "type": "leasing",
+      "is_active": true,
+      "listed_for_applicants": false,
+      "explicitly_disabled": false,
+      "display_order": 50,
+      "description": null,
+      "created_at": "2026-11-25 09:56:02",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 0,
+        "visibility_contexts": [
+          "mlr_loan_calculator"
+        ],
+        "applicant_visible": 0,
+        "min_amount": 100000000,
+        "max_amount": 3000000000,
+        "active_installments": "12,18,24,36",
+        "supplier_costs_percent": 4,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 0,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 1,
+        "interest_rate": 23,
+        "effective_interest_rate": 60.58,
+        "credit_share_percent": 100,
+        "other_deductions_amount": 1500000,
+        "plan_letterhead_url": "",
+        "plan_footer_url": "",
+        "plan_contract_text": "",
+        "plan_declaration_enabled": 0,
+        "plan_declaration_text": "",
+        "plan_declaration_signature_url": "",
+        "plan_contract_template_key": "",
+        "contract_first_due_rule": "interval",
+        "contract_signing_mode": "physical",
+        "completed_check_files_enabled": 1,
+        "plan_conditions": "",
+        "required_document_descriptions": [],
+        "occupation_documents_enabled": 0,
+        "required_documents_by_occupation": {
+          "official_employee": [],
+          "contract_employee": [],
+          "worker": [],
+          "freelancer": [],
+          "retired": [],
+          "pensioner": [],
+          "employer": [],
+          "other": []
+        },
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "loanAmount",
+        "totalPayment",
+        "installmentAmount",
+        "walletCharge",
+        "operationCostWithVat"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "birth_certificate",
+        "payslip",
+        "additional_documents"
+      ],
+      "display_fields_context": {
+        "mlr_loan_request_form": [
+          "loanAmount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "numberOfInstallments",
+          "operationCostWithVat"
+        ],
+        "mlr_loan_calculator": [
+          "loanAmount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "numberOfInstallments",
+          "operationCostWithVat"
+        ]
+      }
+    },
+    {
+      "wp_id": 37,
+      "name": "حامی بازنشستگان (تامین اجتماعی رفاه) (تا 100 میلیون تومان)",
+      "type": "leasing",
+      "is_active": true,
+      "listed_for_applicants": false,
+      "explicitly_disabled": false,
+      "display_order": 30,
+      "description": null,
+      "created_at": "2026-11-25 09:58:30",
+      "limits": {
+        "min_amount": 0,
+        "max_amount": 0,
+        "min_interval": 1,
+        "max_interval": 12,
+        "min_count": 1,
+        "max_count": 24
+      },
+      "flags": {
+        "requires_bank_validation": 0,
+        "requires_national_card_front": 0,
+        "requires_national_card_back": 0,
+        "issue_check": 0
+      },
+      "settings": {
+        "requires_bank_validation": 0,
+        "visibility_contexts": [
+          "mlr_loan_request_form",
+          "mlr_applicant_loan_request_form",
+          "mlr_loan_calculator"
+        ],
+        "applicant_visible": 1,
+        "min_amount": 100000000,
+        "max_amount": 1000000000,
+        "active_installments": "6,12",
+        "supplier_costs_percent": 6.5,
+        "intermediary_deductions_percent": 0,
+        "babanovel_deductions_percent": 0,
+        "insurance_percent": 0,
+        "guarantee_check_percent": 130,
+        "acceptor_commission_percent": 2.5,
+        "additional_deductions_percent": 0,
+        "acceptor_deductions_amount": 0,
+        "vat_percent": 10,
+        "min_interval": 1,
+        "max_interval": 1,
+        "interest_rate": 26,
+        "effective_interest_rate": 55.4,
+        "credit_share_percent": 100,
+        "other_deductions_amount": 1000000,
+        "plan_letterhead_url": "https://babanoell.com/wp-content/uploads/image.png-5.jpeg",
+        "plan_footer_url": "https://babanoell.com/wp-content/uploads/Untitled-2-4.png",
+        "plan_contract_text": "<div class=\"mlr-contract-document mlr-hami-retirees-contract\" dir=\"rtl\">این قرارداد پیرو مذاکرات صورت گرفته میان طرفین به موجب ماده 10 قانون مدنی منعقد شده و طرفین خود را با امضای آن ملتزم به مفاد قرارداد دانسته اندrn<h2>ماده 1- طرفین قرارداد:</h2>rn<strong>الف- تسهیلات دهنده:</strong> شرکت اقتصاد فناور شرقی (سهامی‌خاص) ثبت شده به شماره 652904 و شناسه ملی 14014515738 در اداره ثبت شرکت‌های تهران با نمایندگی آقایان محمد علی کاشانی مقدم وشنوه به شماره ملی 0069147264 به سمت نایب رئیس هیئت مدیره و علی اکبر تیموری به شماره ملی 0073071749 به سمت رئیس هیئت مدیره به نشانی استان تهران، شهرستان تهران، بخش مرکزی، شهر تهران، شهرک راه آهن، خیابان کامیاب، کوچه کاوش، پلاک 0 ساختمان پزشکان تریتا، طبقه 8، واحد 8a کدپستی 1498711288 تلفن 40441915-021 که از این پس در این قرارداد به به اختصار «تسهیلات دهنده» نامیده میشود. <strong>ب- فروشنده:</strong> : شرکت آرمان فراز هیوا (سهامی خاص ) با برند بابانوئل به شماره ثبت 70935 به شناسه ملی 14011126653 با نمایندگی آقای مهدی مشتاقی با شماره ملی 1100049101 به سمت نائب رئیس هیئت مدیره و مدیر عامل به نشانی اصفهان شهرستان اصفهان – بخش مرکزی شهر اصفهان محله وحید خیابان علامه جعفری 87 بلوار کشاورز پلاک 201 ساختمان ملل طبقه یک واحد 104 کد پستی 8176995595 تلفن 03191001055 که از این پس در این تفاهم نامه به اختصار \"فروشنده\" ناميده ميشوند از طرف ديگر، منعقد می گردد. <strong>ج- خریدار:</strong> آقای/خانم <span class=\"mlr-contract-value\">[full_name]</span> فرزند <span class=\"mlr-contract-value\">[father_name]</span> به شماره شناسنامه <span class=\"mlr-contract-value\">[certificate_number]</span> صادره از <span class=\"mlr-contract-value\">[certificate_city]</span> متولد <span class=\"mlr-contract-value\">[birth_date]</span> وکدملی <span class=\"mlr-contract-value\">[national_code]</span> به نشانی: <span class=\"mlr-contract-value\">[residential_address]</span> کدپستی: <span class=\"mlr-contract-value\">[postal_code]</span> تلفن ثابت: <span class=\"mlr-contract-value\">[phone_number]</span> تلفن همراه : <span class=\"mlr-contract-value\">[mobile_number]</span> و نشانی محل کار: <span class=\"mlr-contract-value\">[work_address]</span> که از این پس در این قرارداد به اختصار\"خریدار\" نامیده می شود. <strong>تبصره1:</strong> نشاني، پست الکترونيک و تلفن‏هاي «تسهیلات دهنده »، « فروشنده » ، «خریدار» و ضامن/ضامنين همان موارد مندرج در اين ماده است. چنانچه يكي از اشخاص مزبور نشاني، پست الکترونيک و تلفن‏هاي خود را تغيير دهد بايد موضوع را به صورت کتبي به طرف‏هاي ديگر ابلاغ كند. تا وقتي كه تغيير موارد فوق، كتباً به طرف ديگر ابلاغ نشده باشد، كليه مكاتبات و مراسلات و ابلاغيه‏ ها و اخطاريه‏ هاي اجرايي و غيره، حسب مورد از طريق شماره تلفن (پيامک)، پست الکترونيک و نشاني كه در اين ماده قيد شده است، ارسال مي‏شود و ابلاغ شده تلقي مي‏گردد.rn<h2>ماده2- موضوع قرارداد:</h2>rnموضوع قرارداد عبارت است از فروش اقساطی کالا ( <span class=\"mlr-contract-value\">[product_name]</span>) به «خریدار» با مشخصات مندرج در ‏فاکتور شماره <span class=\"mlr-contract-value\">[invoice_number]</span> مورخ <span class=\"mlr-contract-value\">[invoice_date]</span> پیوست این قرارداد (از جانب فروشنده به خریدار و اعطای تسهیلات از جانب تسهیلات دهنده به خریدار برای تامین مالی قرارداد و پرداخت آن به فروشنده) که جزء لاینفک این قرارداد می‏باشد ،که تماماً وعیناً به رویت خریدار رسیده واز کمیت وکیفیت وسلامت آن کلاً وکاملاً مطلع می باشد صیغه عقد بیع جاری و مورد معامله پس از قبض واقباض از سوی فروشنده بصورت کامل و صحیح وسالم وبا کیفیتی که مورد تقاضای خریداربوده است تحویل خریدار گردید خریدار با پذیرش وتاییداین موضوع ، مسئولیت انتخاب کالای موردمعامله را بعهده گرفت....( امضا و تایید فاکتور کالا بمنزله دریافت کالا میباشد ) . <strong>تبصره 2:</strong> خریدار با توجه به رویت مورد معامله وامضاء صورتجلسه تحویل،کلیه خیارات متصوره قانونی را خصوصاً خیار عیب وغبن ولو آنکه فاحش باشد را از خود سلب وساقط نمود.rn<h2>ماده 3- مدت قرارداد:</h2>rnمدت قرارداد <span class=\"mlr-contract-value\">[contract_duration_months]</span> ماه شمسی می‌باشد که ابتدای آن تاریخ <span class=\"mlr-contract-value\">[contract_start_date]</span> و خاتمۀ آن <span class=\"mlr-contract-value\">[contract_duration_months]</span> ماه پس از تاریخ خرید است.rn<h2>ماده 4-نرخ سود تسهیلات:</h2>rnنرخ سود تسهیلات اعطایی <span class=\"mlr-contract-value\">[annual_interest_rate]</span> درصد در سال می باشد.rn<h2>ماده 5-مبلغ قرارداد:</h2>rnقیمت فروش نقدی مورد معامله به مبلغ <span class=\"mlr-contract-value\">[cash_price]</span> ریال می باشد و قیمت فروش اقساطی مورد معامله با احتساب نرخ سود <span class=\"mlr-contract-value\">[annual_interest_rate]</span> درصد سالانه به مبلغ <span class=\"mlr-contract-value\">[installment_sale_price]</span> ریال تعیین گردید که خریدار خرید اقساطی را انتخاب نمود ، از این رو خریدار متعهد گردید ، کل مبلغ ثمن معامله به مبلغ <span class=\"mlr-contract-value\">[installment_sale_price]</span> ریال را در <span class=\"mlr-contract-value\">[payment_count]</span> ماه به مبلغ هر قسط <span class=\"mlr-contract-value\">[installment_amount]</span> ریال به صورت متوالی ماهانه به تسهیلات دهنده بپردازد . . ضمنا در صورتی که تاریخ عقد قرارداد از 1 ام تا 15 ام هر ماه باشد در پایان همان ماه و در صورتی که از 16 ام تا پایان هر ماه باشد در پایان ماه بعد، سررسید اولین قسط آن می باشد.rn<h2>ماده 6-شرایط اعطای تسهیلات:</h2>rn<strong>6-1:</strong> تسویه حساب با مشتری در صورت انصراف قبل از تحویل کالا: از آنجایی که شرکت اقتصاد فناور شرقی هیچگونه مبلغی از مشتری بابت پیش پرداخت اخذ نکرده است، در صورت انصراف قبل از عقد قرارداد، این شرکت هیچگونه وجهی بابت تشکیل پرونده اخذ نخواهد نمود. <strong>6-2:</strong> نحوه محاسبه اقساط: از آنجایی که بابت تهیه کالای مورد نظر شرکت اقتصاد فناور شرقی نسبت به تسویه حساب نقدی با فروشنده اقدام نموده و ثمن معامله به صورت اقساطی از سوی شما پرداخت می شود، براساس دوره و نحوه بازپرداخت مورد توافق نسبت به محاسبه سود با نرخ اعلامی به شرح پیوست به رویت شما رسیده است و جزء لاینفک این فرم می باشد. مبلغ قسط برابر است با:rn<div class=\"mlr-contract-formula mlr-retirees-formula\" dir=\"rtl\">rn<div class=\"mlr-formula-label\">مبلغ قسط =</div>rn<div class=\"mlr-formula-fraction\" dir=\"ltr\">rn<div class=\"mlr-formula-num\">(اصل تسهیلات × نرخ سود × فاصله اقساط به ماه ÷ 12) × (1 + (نرخ سود × فاصله اقساط به ماه ÷ 12))<sup>(تعداد کل اقساط ÷ فاصله اقساط به ماه)</sup></div>rn<div class=\"mlr-formula-den\">(1 + (نرخ سود × فاصله اقساط به ماه ÷ 12))<sup>(تعداد کل اقساط ÷ فاصله اقساط به ماه)</sup> − 1</div>rn</div>rn</div>rn<strong>6-3:</strong> نحوه محاسبه خسارت ناشی از عدم ایفای تعهد طرفین: در صورت عدم ایفای تعهدات از سوی جنابعالی در طی قرارداد علاوه بر محاسبه روزشمار مطابق فرمول ،rn<div class=\"mlr-contract-formula mlr-retirees-formula\" dir=\"ltr\">rn<div class=\"mlr-formula-fraction\">rn<div class=\"mlr-formula-num\">مبلغ قسط × (نرخ سود + 6) × تعداد روز تأخیر</div>rn<div class=\"mlr-formula-den\">36000</div>rn</div>rn</div>rnاین شرکت بر اساس قرارداد فی‌مابین نسبت به وصول مطالبات اقدام خواهد نمود. بدیهی است با توجه به اینکه این شرکت هیچ پیش دریافتی از شما اخذ نکرده است هیچگونه تعهدی نیز در خصوص ایفای تعهدات ندارد. <strong>6-4:</strong> تاریخ تحویل کالا به مشتری: از آنجایی که انتخاب کالا به عهده شما مشتری گرامی و مسئولیت تحویل آن به عهده فروشنده می باشد و زمانبندی تحویل کالا قبلا براساس توافق اولیه شما با فروشنده تعیین شده است، این شرکت امکان تغییر در زمانبندی تحویل کالا را ندارد و بدیهی است در جهت حمایت از حقوق مشتری و در زمان تحویل کالا به شما و براساس صورتجلسه تحویل فی مابین شما و فروشنده نسبت به پرداخت مانده ثمن معامله فروشنده اقدام خواهد نمود و تاریخ شروع تسهیلات برای شما تاریخ پرداخت تسهیلات خواهد بود. <strong>6-5:</strong> زمان و نحوه انتقال مالکیت اموال به مشتری: با توجه به اینکه قرارداد فی مابین این شرکت و شما مشتری گرامی در قالب قرارداد فروش اقساطی می‌باشد، حسب توافقات انجام شده، کالای موضوع قرارداد پس از امضای قرارداد فروش اقساطی توسط جنابعالی و ایفای تعهدات طبق قرارداد مزبور، در مالکیت شما میباشد. <strong>6-6:</strong> تسویه زودتر از موعد: چنانچه مشتری زودتر از موعد بخواهد نسبت به تسویه حساب اقدام نماید، کلیه سود اقساط آتی قرارداد و مالیات ارزش افزوده آن بخشوده خواهد شد و تنها مطابق با قوانین اعلامی از سوی بانک مرکزی کارمزد تسویه زودتر از موعد دریافت خواهد شد. <strong>6-7:</strong> برای بازپرداخت تسهیلات اعطایی تسهیلات دهنده ، طرفین قرارداد پذیرفتند که خریدار با تنظیم قرارداد فروش اقساطی کالا با فروشنده، اقساط تسهیلات اعطایی را به فروشنده پرداخت نماید و پس از آن فروشنده ، اقساط تسهیلات اعطایی را به تسهیلات دهنده پرداخت نماید. <strong>6-8:</strong> در صورت تشخیص تسهیلات دهنده کالای موضوع قرارداد توسط کارشناس رسمی دادگستری منتخب تسهیلات دهنده کارشناسی می‏شود و هزینه آن برعهده مشتری است. <strong>6-9:</strong> خریدار و فروشنده حق طرح هرگونه ادعا و دعوی را علیه تسهیلات دهنده از خود سلب و ساقط نمودند. <strong>6-10:</strong> در صورت انفساخ این قرارداد، خریدار نیز موظف است کالای مورد معامله را به فروشنده مسترد نماید در غیر این صورت موظف است علاوه بر استرداد کالای مورد معامله، از تاریخ انفساخ، بابت هر روز تأخیر در استرداد، معادل نیم درصد ثمن معامله به عنوان وجه التزام در وجه فروشنده بپردازد. <strong>تبصره3:</strong> بندهای 10-6 این قرارداد به صورت شرط مستقل از این قرارداد است و در صورت انفساخ این قرارداد، این بندها به قوت و اعتبار خود باقی است.rn<h2>ماده 7- مبلغ بازاریابی و توسعه فروش:</h2>rnبا توجه به اثر تسهیلات اعطایی از سوی تسهیلات دهنده در فروش کالای فروشنده و به منظور جبران خدمات ارائه شده از سوی تسهیلات دهنده، فروشنده متعهد گردید بابت تسهیلات اعطایی در چارچوب این قرارداد ،مبلغی مشخص مطابق تفاهم نامه فی مابین به شماره 012/1404/ق به تاریخ 1404/11/08 بابت بازاریابی و توسعه فروش و مالیات و عوارض بر ارزش افزوده آن به تسهیلات دهنده بپردازد. این مبالغ از تسهیلات کسر و باقی‌مانده آن در وجه فروشنده نزد بانک صادرات پرداخت می‌شود.rn<h2>ماده 8-دفاتر قانونی:</h2>rnدفاتر و صورتحساب‌های مالی تسهیلات دهنده در هر مورد معتبر وقابل قبول خریدار بوده و ملاک عمل می باشد.rn<h2>ماده9- خدمات پس از فروش:</h2>rnدر صورتیکه کالای مورد معامله نیازمند خدمات پس از فروش باشد از زمان تحویل مورد معامله به خریدار تابع شرایط شرکت سازنده یا وارد کننده مورد معامله بوده و تسهیلات دهنده در این خصوص مسئولیتی برعهده ندارد و در صورتیکه مورد معامله تحویلی به خریدار دارای ایراد ونقص فنی باشد واز این بابت خسارتی به خریدار وارد گردد شرکت سازنده یا وارد کننده مورد معامله مسئول پرداخت کلیه خسارات وارده به خریدار می باشد .لازم بذکر است در صورتیکه مورد معامله سرقت ویا تلف گردد خریدارنمی تواند بصرف از بین رفتن یا نقص فنی مورد معامله از پرداخت اقساط بدهی خود به تسهیلات دهنده خودداری نماید.rn<h2>ماده10- زمان تحویل :</h2>rnخریدار با امضاء این قرارداد اقرار نمود که مورد معامله به صورت صحیح و سالم و مطابق با مشخصات موضوع قرارداد به وی تحویل شده است.rn<h2>ماده 11- اسقاط خیارات:</h2>rnخریدار و فروشنده کلیه خیارات به خصوص خیار عیب و خیار غبن ولو فاحش را از خود سلب و ساقط نمودند.rn<h2>ماده 12 - تعهدنامه پولشویی:</h2>rnبا توجه به مفاد 2 و 9 قانون مبارزه با پولشویی مصوب 1386/11/02 مجلس شورای اسلامی و آیین نامه و دستورالعمل های اجرایی آن، طرفین قرارداد متعهد و ملتزم می شوند ضمن رعایت قانون یاد شده و مقررات مربوطه از هرگونه اقدامی که منجر به پولشویی گردد خودداری نموده و همچنین به اشخاص ثالث اجازه استفاده از حساب ها و خدمات بانکی و ابزارهای بانکداری الکترونیکی خود را ندهد و همچنین اعلام می نماید اطلاعات ارائه شده بر اساس آخرین تغییرات می باشد و به علاوه متعهد و ملتزم می شوند هرگونه تغییر در کد و نشانی پستی، ثبتی و سایر تغییرات را در کوتاه ترین زمان ممکن به مراجع قانونی ذیربط (از جمله ادارات ثبت احوال و اسناد و املاک) اطلاع داده و مستندات تغییرات را به طرف مقابل ارائه نماید. هر یک از طرفین با امضای ذیل این قرارداد اقرار می نمایند که متن فوق الاشاره را مطالعه نموده و مندرجات آن دقیقا به ایشان تفهیم شده است.rn<h2>ماده 13- اقامتگاه قانونی طرفین:</h2>rnاقامتگاه قانونی طرفین قرارداد همان است که در ماده یک این قرارداد ذکر گردیده و هرگونه ابلاغ و اخطاری به همان محل به عمل خواهد آمد. خریدار متعهد می‏گردد که 15 روز قبل از تغییر اقامتگاه، نشانی جدید خود را کتباً به تسهیلات دهنده اعلام نماید، در غیر اینصورت ابلاغ به نشانی مذکور در این قرارداد ملاک عمل و معتبر خواهد بود.rn<h2>ماده 14-حل اختلاف</h2>rnتمامی اختلافات ناشی از این قرارداد (از هر نوع که باشد) یا اختلاف در تفسیر و اجرای مفاد این قرارداد، از طریق مراجع ذی‏صلاح قضایی و قانونی شهر تهران پیگیری خواهد شد.rn<h2>ماده 15 – نسخ قرارداد:</h2>rnاین قرارداد در تاریخ <span class=\"mlr-contract-value\">[contract_date]</span> در 15 ماده و 3 تبصره و در 3 نسخه تهیه و تنظیم گردید و به امضای خریدار ، فروشنده و تسهیلات دهنده رسید و هر سه نسخه حکم واحد را دارد.و برای طرفین لازم الاجرا می باشد.</div>",
+        "plan_declaration_enabled": 0,
+        "plan_declaration_text": "",
+        "plan_declaration_signature_url": "",
+        "plan_contract_template_key": "hami-retirees-final-1405-v2",
+        "contract_first_due_rule": "jalali_month_end_half",
+        "contract_signing_mode": "physical",
+        "completed_check_files_enabled": 0,
+        "plan_conditions": "✔ ثبت کسر اقساط در سامانه بتا به آدرس: rnhttps://beta.bkr724.ir/rn✔ سن متقاضی 18 تا 70 سالrn✔ سن 70 تا 75 : ارائه یک فقره چک (شخص ثالث)",
+        "required_document_descriptions": {
+          "national_card_front": "لطفا واضح و خوانا باشد.",
+          "national_card_back": "لطفا واضح و خوانا باشد.",
+          "payslip": "آخرین فیش حقوقی (دریافت از سامانه تامین اجتماعی)"
+        },
+        "occupation_documents_enabled": 0,
+        "required_documents_by_occupation": {
+          "official_employee": [],
+          "contract_employee": [],
+          "worker": [],
+          "freelancer": [],
+          "retired": [],
+          "pensioner": [],
+          "employer": [],
+          "other": []
+        },
+        "plan_downloadable_files": []
+      },
+      "display_fields": [
+        "loanAmount",
+        "installmentCount",
+        "totalPayment",
+        "installmentAmount",
+        "walletCharge",
+        "operationCostWithVat"
+      ],
+      "required_documents": [
+        "national_card_front",
+        "national_card_back",
+        "payslip"
+      ],
+      "display_fields_context": {
+        "mlr_loan_request_form": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "operationCostWithVat"
+        ],
+        "mlr_loan_calculator": [
+          "loanAmount",
+          "installmentCount",
+          "totalPayment",
+          "installmentAmount",
+          "walletCharge",
+          "operationCostWithVat"
+        ]
+      }
+    }
+  ]
+}

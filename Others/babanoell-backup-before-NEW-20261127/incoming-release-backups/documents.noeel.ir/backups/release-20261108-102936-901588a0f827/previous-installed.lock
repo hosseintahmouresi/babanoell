@@ -1,0 +1,7 @@
+{
+    "service": "documents",
+    "version": "1.22.0",
+    "ui": "2.17.0",
+    "environment": "staging",
+    "updated_at": "2026-11-07T21:16:58+00:00"
+}

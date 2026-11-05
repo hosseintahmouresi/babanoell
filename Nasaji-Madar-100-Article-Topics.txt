@@ -1,0 +1,100 @@
+﻿ [string]$persianDigits[[int]1.Value] . چک‌لیست خرید عمده پارچه بیمارستانی – قبل از استعلام چه چیزهایی را مشخص کنیم؟
+ [string]$persianDigits[[int]2.Value] . برای دوخت اسکراب پزشکی تترون، ترگال یا کجراه انتخاب کنیم؟
+ [string]$persianDigits[[int]3.Value] . پارچه ملحفه بیمارستانی عرض ۱۵۰ یا ۳۰۰؟ مقایسه با نقشه برش
+ [string]$persianDigits[[int]4.Value] . گرماژ اسپان‌باند پزشکی را چطور برای هر محصول انتخاب کنیم؟
+ [string]$persianDigits[[int]5.Value] . تترون یا ترگال بیمارستانی؟ تفاوت در بافت، پوشانندگی و افت پارچه
+ [string]$persianDigits[[int]6.Value] . SMS، SMMS و SMMMS چه فرقی دارند؟ جدول ساختار و مشخصات خرید
+ [string]$persianDigits[[int]7.Value] . برای لباس بیمار چه پارچه‌ای انتخاب کنیم؟ جدول پوشانندگی، وزن و شست‌وشو
+ [string]$persianDigits[[int]8.Value] . قیمت پارچه بیمارستانی چگونه محاسبه می‌شود؟ مقایسه متر، کیلو و طاقه
+ [string]$persianDigits[[int]9.Value] . قبل از سفارش پارچه گان و شان جراحی چه مشخصاتی را از فروشنده بخواهیم؟
+ [string]$persianDigits[[int]10.Value]  [string]$persianDigits[[int]10.Value] . چک‌لیست کنترل کیفیت پارچه بیمارستانی هنگام تحویل طاقه
+ [string]$persianDigits[[int]11.Value]  [string]$persianDigits[[int]11.Value] . برای دوخت یک ست اسکراب چند متر پارچه لازم است؟ محاسبه با الگوی سایزبندی
+ [string]$persianDigits[[int]12.Value]  [string]$persianDigits[[int]12.Value] . فلامنت پنبه یا فلامنت فلامنت؟ مقایسه برای لباس بیمار و ملحفه
+ [string]$persianDigits[[int]13.Value]  [string]$persianDigits[[int]13.Value] . ملحفه یکبارمصرف یا قابل‌شست‌وشو؟ هزینه هر بار استفاده را حساب کنید
+ [string]$persianDigits[[int]14.Value]  [string]$persianDigits[[int]14.Value] . اسپان‌باند و SMS چه تفاوتی دارند؟ از ساختمان پارچه تا استعلام مشخصات
+ [string]$persianDigits[[int]15.Value]  [string]$persianDigits[[int]15.Value] . برای تنظیف مراکز درمانی اسپان‌لیس بهتر است یا تنظیف نخی؟
+ [string]$persianDigits[[int]16.Value]  [string]$persianDigits[[int]16.Value] . پرت برش پارچه چطور محاسبه می‌شود؟ دو مثال با الگو و عرض مفید
+ [string]$persianDigits[[int]17.Value]  [string]$persianDigits[[int]17.Value] . برای اسکراب دندانپزشکی چه پارچه‌ای انتخاب کنیم؟
+ [string]$persianDigits[[int]18.Value]  [string]$persianDigits[[int]18.Value] . گرماژ پارچه را چطور بخوانیم؟ تبدیل GSM، گرم بر متر طول و وزن رول
+ [string]$persianDigits[[int]19.Value]  [string]$persianDigits[[int]19.Value] . برای چاپ لوگوی کلینیک روی اسکراب چه فایل و نمونه‌ای آماده کنیم؟
+ [string]$persianDigits[[int]20.Value]  [string]$persianDigits[[int]20.Value] . برای خرید حضوری پارچه بیمارستانی در اصفهان چه چیزهایی همراه ببریم؟
+ [string]$persianDigits[[int]21.Value]  [string]$persianDigits[[int]21.Value] . اسکراب کشی یا بدون کش؟ مقایسه تترون کش و گزینه‌های بدون کش
+ [string]$persianDigits[[int]22.Value]  [string]$persianDigits[[int]22.Value] . ترگال ساده و کجراه را از روی بافت و کاربرد چطور تشخیص دهیم؟
+ [string]$persianDigits[[int]23.Value]  [string]$persianDigits[[int]23.Value] . تترون یا پلی‌استر پنبه برای ملحفه بیمارستانی؟ مقایسه دو نمونه هم‌کاربرد
+ [string]$persianDigits[[int]24.Value]  [string]$persianDigits[[int]24.Value] . اسپان‌باند S، SS و SSS چه تفاوتی دارند؟ جدول انتخاب نمونه
+ [string]$persianDigits[[int]25.Value]  [string]$persianDigits[[int]25.Value] . سطوح AAMI PB70 برای گان پزشکی چگونه خوانده می‌شوند؟
+ [string]$persianDigits[[int]26.Value]  [string]$persianDigits[[int]26.Value] . ملت‌بلون و اسپان‌باند در ماسک چه نقشی دارند؟
+ [string]$persianDigits[[int]27.Value]  [string]$persianDigits[[int]27.Value] . چطور برگه مشخصات فنی و گواهی آنالیز پارچه را بخوانیم؟
+ [string]$persianDigits[[int]28.Value]  [string]$persianDigits[[int]28.Value] . فرم استعلام پارچه بیمارستانی برای تدارکات و کارگاه دوخت
+ [string]$persianDigits[[int]29.Value]  [string]$persianDigits[[int]29.Value] . برای سفارش رنگرزی پارچه فرم سازمانی چه نمونه‌ای بفرستیم؟
+ [string]$persianDigits[[int]30.Value]  [string]$persianDigits[[int]30.Value] . برای روپوش سفید پزشکی چطور پوشانندگی پارچه را پیش از دوخت بسنجیم؟
+ [string]$persianDigits[[int]31.Value]  [string]$persianDigits[[int]31.Value] . نسبت پنبه و پلی‌استر چه اثری روی لباس پزشکی می‌گذارد؟
+ [string]$persianDigits[[int]32.Value]  [string]$persianDigits[[int]32.Value] . لباس بیمار یکبارمصرف یا پارچه‌ای؟ چطور برای هر بخش انتخاب کنیم؟
+ [string]$persianDigits[[int]33.Value]  [string]$persianDigits[[int]33.Value] . اسپان‌باند هیدروفیل و هیدروفوب چه فرقی دارند؟
+ [string]$persianDigits[[int]34.Value]  [string]$persianDigits[[int]34.Value] . پارچه آب‌گریز، پوشش‌دار و لمینت پزشکی چه تفاوتی دارند؟
+ [string]$persianDigits[[int]35.Value]  [string]$persianDigits[[int]35.Value] . BFE، PFE و افت فشار چه می‌گویند؟ راهنمای خواندن گزارش ماسک
+ [string]$persianDigits[[int]36.Value]  [string]$persianDigits[[int]36.Value] . آبرفت پارچه را پیش از برش عمده چگونه اندازه بگیریم؟
+ [string]$persianDigits[[int]37.Value]  [string]$persianDigits[[int]37.Value] . پارچه بیمارستانی را طاقه‌ای بخریم یا کیلویی؟ انتخاب واحد سفارش
+ [string]$persianDigits[[int]38.Value]  [string]$persianDigits[[int]38.Value] . برای چاپ تترون بیمارستانی چه نمونه‌ای را قبل از تیراژ تأیید کنیم؟
+ [string]$persianDigits[[int]39.Value]  [string]$persianDigits[[int]39.Value] . پارچه اسکراب پرستاری برای شیفت طولانی – سه معیار برای انتخاب نمونه
+ [string]$persianDigits[[int]40.Value]  [string]$persianDigits[[int]40.Value] . تترون ساده یا چاپی برای لباس بیمار؟ اثر طرح روی پرت و سفارش مجدد
+ [string]$persianDigits[[int]41.Value]  [string]$persianDigits[[int]41.Value] . برای ملحفه کش‌دار تخت بیمارستان چقدر پارچه لازم است؟
+ [string]$persianDigits[[int]42.Value]  [string]$persianDigits[[int]42.Value] . برای کلاه و کاور کفش یکبارمصرف چه مشخصاتی از رول پارچه بخواهیم؟
+ [string]$persianDigits[[int]43.Value]  [string]$persianDigits[[int]43.Value] . گان جراحی و گان ایزوله چه تفاوتی در خرید سازمانی دارند؟
+ [string]$persianDigits[[int]44.Value]  [string]$persianDigits[[int]44.Value] . استحکام خیس اسپان‌لیس را برای سفارش دستمال چطور بررسی کنیم؟
+ [string]$persianDigits[[int]45.Value]  [string]$persianDigits[[int]45.Value] . قبل از سفارش عمده چطور ثبات رنگ پارچه بیمارستانی را بررسی کنیم؟
+ [string]$persianDigits[[int]46.Value]  [string]$persianDigits[[int]46.Value] . برای سفارش کالیته پارچه بیمارستانی چه اطلاعاتی به فروشنده بدهیم؟
+ [string]$persianDigits[[int]47.Value]  [string]$persianDigits[[int]47.Value] . چطور فایل الگو را برای سفارش برش سفارشی پارچه آماده کنیم؟
+ [string]$persianDigits[[int]48.Value]  [string]$persianDigits[[int]48.Value] . چگونه برای بخش‌های یک مرکز درمانی رنگ اسکراب تعریف کنیم؟
+ [string]$persianDigits[[int]49.Value]  [string]$persianDigits[[int]49.Value] . کجراه سفید برای روپوش آزمایشگاه – چه چیزهایی را روی نمونه بررسی کنیم؟
+ [string]$persianDigits[[int]50.Value]  [string]$persianDigits[[int]50.Value] . پارچه روبالشی بیمارستانی را با چه معیارهایی کنار ملحفه انتخاب کنیم؟
+ [string]$persianDigits[[int]51.Value]  [string]$persianDigits[[int]51.Value] . رول ملحفه ساده یا پرفراژدار؟ مقایسه مصرف برای تخت معاینه
+ [string]$persianDigits[[int]52.Value]  [string]$persianDigits[[int]52.Value] . چک‌لیست تحویل پارچه لمینت پزشکی – پوسته‌شدن، سوراخ و اتصال لایه
+ [string]$persianDigits[[int]53.Value]  [string]$persianDigits[[int]53.Value] . تنظیف رولی یا برش‌خورده؟ حساب‌کردن هزینه هر قطعه قابل استفاده
+ [string]$persianDigits[[int]54.Value]  [string]$persianDigits[[int]54.Value] . اختلاف رنگ بین طاقه‌ها را چطور پیش از تولید ثبت و مدیریت کنیم؟
+ [string]$persianDigits[[int]55.Value]  [string]$persianDigits[[int]55.Value] . جدول ارزیابی تأمین‌کننده پارچه بیمارستانی برای خریدهای تکرارشونده
+ [string]$persianDigits[[int]56.Value]  [string]$persianDigits[[int]56.Value] . رنگرزی یا چاپ پارچه فرم؟ انتخاب مسیر برای رنگ سازمانی و نقش تکرارشونده
+ [string]$persianDigits[[int]57.Value]  [string]$persianDigits[[int]57.Value] . جهت کش پارچه اسکراب را قبل از چیدن الگو چگونه تشخیص دهیم؟
+ [string]$persianDigits[[int]58.Value]  [string]$persianDigits[[int]58.Value] . تترون سبک و سنگین بیمارستانی برای چه سفارش‌هایی مناسب‌اند؟
+ [string]$persianDigits[[int]59.Value]  [string]$persianDigits[[int]59.Value] . محاسبه متراژ پارچه لباس بیمار برای تیراژ عمده
+ [string]$persianDigits[[int]60.Value]  [string]$persianDigits[[int]60.Value] . وزن خالص رول اسپان‌باند را چگونه کنترل و با سفارش مقایسه کنیم؟
+ [string]$persianDigits[[int]61.Value]  [string]$persianDigits[[int]61.Value] . EN 13795 و AAMI PB70 برای گان و شان چه چیزهایی را ارزیابی می‌کنند؟
+ [string]$persianDigits[[int]62.Value]  [string]$persianDigits[[int]62.Value] . برای خرید ملت‌بلون چه اطلاعاتی باید در دیتاشیت و گزارش بچ باشد؟
+ [string]$persianDigits[[int]63.Value]  [string]$persianDigits[[int]63.Value] . پیلینگ و پرزدهی پارچه را چطور از هم تشخیص دهیم؟
+ [string]$persianDigits[[int]64.Value]  [string]$persianDigits[[int]64.Value] . از تعداد سفارش تا مقدار خرید پارچه بیمارستانی با یک برگه برآورد
+ [string]$persianDigits[[int]65.Value]  [string]$persianDigits[[int]65.Value] . تلرانس برش سفارشی پارچه را چطور توافق و کنترل کنیم؟
+ [string]$persianDigits[[int]66.Value]  [string]$persianDigits[[int]66.Value] . قبل از سفارش پارچه اسکراب دوام آن را در چرخه شست‌وشو چطور بسنجیم؟
+ [string]$persianDigits[[int]67.Value]  [string]$persianDigits[[int]67.Value] . فلامنت پنبه یعنی چه و جنس تار و پود را چطور تأیید کنیم؟
+ [string]$persianDigits[[int]68.Value]  [string]$persianDigits[[int]68.Value] . برای روکش تشک بیمارستانی پارچه لمینت را با چه معیارهایی مقایسه کنیم؟
+ [string]$persianDigits[[int]69.Value]  [string]$persianDigits[[int]69.Value] . عرض مفید رول اسپان‌باند را چطور اندازه بگیریم و برای برش ثبت کنیم؟
+ [string]$persianDigits[[int]70.Value]  [string]$persianDigits[[int]70.Value] . عدد مقاومت پارچه پزشکی در آزمون فشار آب را چگونه تفسیر کنیم؟
+ [string]$persianDigits[[int]71.Value]  [string]$persianDigits[[int]71.Value] . سرعت جذب و ظرفیت جذب پارچه تنظیف چه فرقی دارند؟
+ [string]$persianDigits[[int]72.Value]  [string]$persianDigits[[int]72.Value] . روش چهارامتیازی بازرسی پارچه چیست؟ یک مثال برای ثبت عیب طاقه
+ [string]$persianDigits[[int]73.Value]  [string]$persianDigits[[int]73.Value] . حداقل سفارش پارچه بیمارستانی چطور تعیین می‌شود؟
+ [string]$persianDigits[[int]74.Value]  [string]$persianDigits[[int]74.Value] . راپورت طرح چاپی چیست و چه اثری روی سفارش عمده پارچه دارد؟
+ [string]$persianDigits[[int]75.Value]  [string]$persianDigits[[int]75.Value] . اسکراب ساده یا طرح‌دار برای کلینیک؟ مقایسه سفارش و نگهداری
+ [string]$persianDigits[[int]76.Value]  [string]$persianDigits[[int]76.Value] . آیا ترگال بیمارستانی آبرفت دارد؟ نتیجه نمونه‌ها را چطور مقایسه کنیم؟
+ [string]$persianDigits[[int]77.Value]  [string]$persianDigits[[int]77.Value] . برای دوخت لباس بیمار کودک چه ویژگی‌هایی از پارچه بخواهیم؟
+ [string]$persianDigits[[int]78.Value]  [string]$persianDigits[[int]78.Value] . برای انبارداری رول اسپان‌باند چه اطلاعاتی روی هر رول ثبت کنیم؟
+ [string]$persianDigits[[int]79.Value]  [string]$persianDigits[[int]79.Value] . برای تطبیق گزارش آزمون با گان یا شان سفارش‌داده‌شده چه مواردی را چک کنیم؟
+ [string]$persianDigits[[int]80.Value]  [string]$persianDigits[[int]80.Value] . برای سطوح حساس آزمایشگاه تنظیف کم‌پرز را چطور انتخاب کنیم؟
+ [string]$persianDigits[[int]81.Value]  [string]$persianDigits[[int]81.Value] . چطور سوراخ، خط بافت و اختلاف عرض پارچه را ثبت و پیگیری کنیم؟
+ [string]$persianDigits[[int]82.Value]  [string]$persianDigits[[int]82.Value] . چطور برای تأمین دوره‌ای پارچه بیمارستانی برنامه‌ریزی کنیم؟
+ [string]$persianDigits[[int]83.Value]  [string]$persianDigits[[int]83.Value] . لب‌دیپ و تأیید نمونه رنگ پارچه فرم چگونه ارزیابی می‌شود؟
+ [string]$persianDigits[[int]84.Value]  [string]$persianDigits[[int]84.Value] . قبل از تولید انبوه اسکراب نمونه دوخته‌شده را چطور تأیید کنیم؟
+ [string]$persianDigits[[int]85.Value]  [string]$persianDigits[[int]85.Value] . عرض اسمی و عرض مفید پارچه کجراه در چیدمان الگو چه تفاوتی دارند؟
+ [string]$persianDigits[[int]86.Value]  [string]$persianDigits[[int]86.Value] . تولیدی‌ها دوخت ملحفه بیمارستانی را پیش از تحویل چگونه بررسی کنند؟
+ [string]$persianDigits[[int]87.Value]  [string]$persianDigits[[int]87.Value] . برای بررسی یکنواختی گرماژ رول بی‌بافت از کجا نمونه برداریم؟
+ [string]$persianDigits[[int]88.Value]  [string]$persianDigits[[int]88.Value] . شان جراحی ساده و تقویت‌شده از نظر ساختار و مدارک خرید چه فرقی دارند؟
+ [string]$persianDigits[[int]89.Value]  [string]$persianDigits[[int]89.Value] . هنگام تحویل و انبارداری رول ملت‌بلون چه چیزهایی را ثبت کنیم؟
+ [string]$persianDigits[[int]90.Value]  [string]$persianDigits[[int]90.Value] . چطور شماره بچ پارچه را از تحویل تا محصول دوخته‌شده ثبت کنیم؟
+ [string]$persianDigits[[int]91.Value]  [string]$persianDigits[[int]91.Value] . اختلاف رنگ فایل و چاپ روی پارچه را پیش از سفارش تیراژ چطور مدیریت کنیم؟
+ [string]$persianDigits[[int]92.Value]  [string]$persianDigits[[int]92.Value] . سفارش عمده پارچه بیمارستانی با چه اطلاعاتی باید تحویل شود؟
+ [string]$persianDigits[[int]93.Value]  [string]$persianDigits[[int]93.Value] . ترگال یا کجراه برای لباس کار خدماتی؟ مقایسه وزن، دوام و راحتی
+ [string]$persianDigits[[int]94.Value]  [string]$persianDigits[[int]94.Value] . برای فرم کار تابستانی چطور وزن و تنفس‌پذیری پارچه را مقایسه کنیم؟
+ [string]$persianDigits[[int]95.Value]  [string]$persianDigits[[int]95.Value] . تترون یا ترگال برای فرم مدارس؟ مقایسه برای سفارش سال تحصیلی
+ [string]$persianDigits[[int]96.Value]  [string]$persianDigits[[int]96.Value] . متراژ پارچه فرم مدارس را با ترکیب سایزهای دانش‌آموزان چطور حساب کنیم؟
+ [string]$persianDigits[[int]97.Value]  [string]$persianDigits[[int]97.Value] . چطور ثبات رنگ پارچه فرم مدارس را پیش از سفارش عمده بررسی کنیم؟
+ [string]$persianDigits[[int]98.Value]  [string]$persianDigits[[int]98.Value] . برای چادر نماز جشن تکلیف چه پارچه‌ای انتخاب کنیم؟
+ [string]$persianDigits[[int]99.Value]  [string]$persianDigits[[int]99.Value] . برای سفارش گروهی چادر جشن تکلیف چقدر پارچه لازم است؟
+ [string]$persianDigits[[int]100.Value]  [string]$persianDigits[[int]100.Value]  [string]$persianDigits[[int]100.Value] . برای دوخت لگ ورزشی چطور کشش، بازگشت و پوشانندگی پارچه را مقایسه کنیم؟

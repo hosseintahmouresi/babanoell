@@ -1,0 +1,66 @@
+.campaign-page {
+    --campaign-accent: #e6f0f7;
+    --campaign-card: #fff;
+    margin-top: 18px;
+    line-height: 1.8;
+}
+.campaign-chekyar { --campaign-accent: #eeeaf8; }
+.campaign-page > section { padding-block: clamp(24px, 5vw, 58px); }
+.campaign-page :is(.bn-wrap,.w) { width: min(calc(100% - 50px), 1220px); margin-inline: auto; }
+.campaign-page :is(h1,h2,h3) { line-height: 1.4; margin: 0 0 .55em; }
+.campaign-page h1 { font-size: clamp(30px, 4.6vw, 58px); }
+.campaign-page h2 { font-size: clamp(23px, 3vw, 40px); }
+.campaign-page h3 { font-size: clamp(17px, 2vw, 22px); }
+.campaign-page p { margin: 0 0 1em; }
+.campaign-page img { width: 100%; display: block; height: auto; border-radius: 16px; }
+.campaign-page :is(.bn-hero,.hero,.bn-cats,.cats) { background: var(--campaign-accent); }
+.campaign-page :is(.bn-benefits,.benefits) { padding-block: 28px; }
+.campaign-page :is(.bn-hero-grid,.hero-grid,.bn-about,.two,.bn-process-grid,.bn-docs-grid,.doc-grid,.bn-faq-grid,.faq-grid,.bn-cta) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    align-items: center;
+    gap: clamp(18px, 3.5vw, 44px);
+}
+.campaign-page :is(.bn-hero-media,.hero-art) { position: relative; min-width: 0; }
+.campaign-page :is(.bn-benefit-grid,.bg,.bn-cat-grid,.cat-grid,.steps) {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    align-items: stretch;
+    gap: 18px;
+}
+.campaign-page :is(.bn-benefit-grid,.bg,.steps) { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.campaign-page :is(.bn-benefit,.benefit,.bn-card,.panel,.bn-cat,.cat,.bn-step,.step,.bn-point,.point,.bn-contact,.contact,.plan-faq,.bn-cta,.cta) {
+    min-width: 0;
+    padding: clamp(14px,2.3vw,27px);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--campaign-card);
+}
+.campaign-page :is(.bn-points,.points,.bn-step-list,.bn-accordion,.acc) { display: grid; gap: 12px; }
+.campaign-page :is(.bn-cat,.cat) { padding: 0; overflow: hidden; }
+.campaign-page :is(.bn-cat,.cat) img { aspect-ratio: 16/9; object-fit: cover; border-radius: 0; }
+.campaign-page :is(.bn-cat-content,.cat-content) { padding: 22px; }
+.campaign-page :is(.bn-actions,.actions,.bn-contact-links) { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 15px; }
+.campaign-page a[href*='/applicant/'], .campaign-page :is(.bn-actions,.actions) a[href^='#'] {
+    display: inline-flex;
+    min-height: 44px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    padding: 8px 16px;
+    text-align: center;
+    background: var(--navy);
+    color: white;
+}
+.campaign-page :is(.bn-actions,.actions) a[href^='#'] { background: white; color: var(--navy); border: 1px solid var(--line); }
+.campaign-page :is(.bn-note,.note,.bn-limit,.bn-trust,.trust) { padding: 10px 14px; border-radius: 10px; background: var(--campaign-accent); margin-block: 12px; }
+.campaign-page .plan-faq { padding: 0; }
+.campaign-page .plan-faq > summary { cursor: pointer; padding: 10px 15px; font-weight: 700; }
+.campaign-page .plan-faq > :is(.bn-faq-a,.a) { padding: 0 15px 12px; }
+.campaign-page :is(.bn-float,.float) { display: none; }
+@media (max-width: 760px) {
+    .campaign-page :is(.bn-wrap,.w) { width: calc(100% - 32px); }
+    .campaign-page :is(.bn-hero-grid,.hero-grid,.bn-about,.two,.bn-process-grid,.bn-docs-grid,.doc-grid,.bn-faq-grid,.faq-grid,.bn-cta) { grid-template-columns: 1fr; }
+    .campaign-page :is(.bn-benefit-grid,.bg,.steps) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .campaign-page :is(.bn-cat-grid,.cat-grid) { grid-template-columns: 1fr; }
+}

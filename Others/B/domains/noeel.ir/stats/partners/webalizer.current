@@ -1,0 +1,159 @@
+# Webalizer V2.23-08 Incremental Data - 10/28/2026 18:02:14
+2026 10 28 18 2 14
+145 123 4 9 2 4 650385 70 23 0
+1 7 15 1 28
+14 14 9476 1 14 3
+0 0 0 0 0 0
+0 0 0 0 0 0
+1 1 254 1 1 1
+0 0 0 0 0 0
+8 8 2032 1 8 5
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+37 28 273244 2 9 3
+18 16 165908 2 8 3
+47 36 191112 3 10 6
+0 0 0 0 0 0
+0 0 0 0 0 0
+1 1 254 1 1 1
+0 0 0 0 0 0
+19 19 8105 1 19 1
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+9 9 8222 9
+3 3 762 3
+4 4 985 4
+16 14 211319 3
+9 8 52554 1
+22 18 20206 4
+17 10 8564 11
+12 12 3151 12
+8 8 5208 8
+6 4 3104 2
+5 4 5399 0
+11 9 163972 1
+14 12 164701 4
+9 8 2238 8
+0
+0
+0
+123
+0
+0
+0
+0
+0
+0
+0
+0
+1
+10
+0
+0
+0
+0
+5
+0
+0
+6
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+# -urls- 
+/api/v1/merchants
+0 1 0 1360 0 0
+/health
+0 44 0 11191 23 18
+/api/v1/merchants/63fa8f991ac3a8585a504815de
+0 1 0 1547 0 0
+/api/v1/stats
+0 8 0 2745 0 1
+/ui-asset.php
+0 18 0 568040 0 0
+/api/v1/admin/reports/daily
+0 3 0 1464 0 0
+/api/v1/marketplace/requests
+0 1 0 231 0 1
+/api/v1/me/merchant
+0 7 0 7714 0 1
+/update.php
+0 40 0 53951 0 0
+# End Of Table - urls
+# -sites- (monthly)
+164.215.170.47
+0 36 26 188187 0 0
+-
+185.223.160.59
+0 70 65 27392 23 1793210534
+/api/v1/admin/reports/daily
+37.148.75.136
+0 11 8 163718 0 0
+-
+188.122.123.83
+0 28 24 271088 0 0
+-
+# End Of Table - sites (monthly)
+# -sites- (daily)
+185.223.160.59
+0 19 19 8105 1 1793210534
+/api/v1/admin/reports/daily
+# End Of Table - sites (daily)
+# -referrers- 
+- (Direct Request)
+0 144
+https://panel.noeel.ir/
+0 1
+# End Of Table - referrers
+# -agents- 
+BabanoellPanel/2.5.0
+0 62
+BabanoellFinanceInstaller/1.0.0
+0 1
+BabanoellLoans/2.5.0
+0 7
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36
+0 75
+# End Of Table - agents
+# -search strings- 
+# End Of Table - search strings
+# -usernames- 
+# End Of Table - usernames

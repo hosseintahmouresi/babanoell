@@ -1,0 +1,143 @@
+{
+    "source": "wp_options mlr_cooperation_form_config \/ mlr_cooperation_form_options",
+    "fields": {
+        "store_name": {
+            "visible": 1,
+            "required": 1
+        },
+        "store_owner_name": {
+            "visible": 1,
+            "required": 1
+        },
+        "store_address": {
+            "visible": 1,
+            "required": 1
+        },
+        "store_images": {
+            "visible": 1,
+            "required": 1
+        },
+        "company_name": {
+            "visible": 1,
+            "required": 1
+        },
+        "contact_person": {
+            "visible": 1,
+            "required": 1
+        },
+        "company_address": {
+            "visible": 1,
+            "required": 1
+        },
+        "email": {
+            "visible": 1,
+            "required": 0
+        },
+        "company_images": {
+            "visible": 1,
+            "required": 1
+        },
+        "company_docs": {
+            "visible": 1,
+            "required": 1
+        },
+        "activity_field": {
+            "visible": 1,
+            "required": 1
+        },
+        "how_heard": {
+            "visible": 1,
+            "required": 1
+        },
+        "activity_description": {
+            "visible": 1,
+            "required": 1
+        },
+        "postal_code": {
+            "visible": 1,
+            "required": 1
+        },
+        "applicant_id_number": {
+            "visible": 1,
+            "required": 1
+        },
+        "mobile_number": {
+            "visible": 1,
+            "required": 1
+        },
+        "phone_number": {
+            "visible": 1,
+            "required": 1
+        },
+        "website": {
+            "visible": 1,
+            "required": 0
+        },
+        "branches": {
+            "visible": 1,
+            "required": 0
+        },
+        "description": {
+            "visible": 1,
+            "required": 0
+        },
+        "national_card": {
+            "visible": 1,
+            "required": 1
+        },
+        "id_card": {
+            "visible": 1,
+            "required": 1
+        },
+        "business_license": {
+            "visible": 1,
+            "required": 1
+        },
+        "ownership_or_lease": {
+            "visible": 1,
+            "required": 1
+        },
+        "thana_certificate": {
+            "visible": 0,
+            "required": 0
+        },
+        "logo": {
+            "visible": 1,
+            "required": 0
+        },
+        "check_image": {
+            "visible": 1,
+            "required": 1
+        },
+        "signature_certificate": {
+            "visible": 0,
+            "required": 0
+        },
+        "tax_info": {
+            "visible": 0,
+            "required": 0
+        },
+        "enamad": {
+            "visible": 1,
+            "required": 0
+        }
+    },
+    "options": {
+        "activity_field_options": [
+            "کالای دیجیتال",
+            "کالای خانگی",
+            "طلا",
+            "موتور سیکلت",
+            "خودرو",
+            "مسکن",
+            "تجهیزات صنعتی",
+            "تجهیزات فروشگاهی"
+        ],
+        "how_heard_options": [
+            "اینستاگرام",
+            "همکاران خود",
+            "سایت",
+            "IBC"
+        ]
+    }
+}

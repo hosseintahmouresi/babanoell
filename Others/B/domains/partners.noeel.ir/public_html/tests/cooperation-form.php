@@ -1,0 +1,30 @@
+<?php
+declare(strict_types=1);
+$root=dirname(__DIR__);spl_autoload_register(static function(string$c)use($root):void{$p='Babanoell\\Partners\\';if(str_starts_with($c,$p)){$f=$root.'/src/'.str_replace('\\','/',substr($c,strlen($p))).'.php';if(is_file($f))require$f;}});
+use Babanoell\Partners\Domain\CooperationFormDefinition as Form;
+if(!class_exists(Form::class)){fwrite(STDERR,"[FAIL] authoritative cooperation form policy is missing\n");exit(1);}
+$checks=0;$failed=0;$check=static function(bool$ok,string$m)use(&$checks,&$failed):void{$checks++;echo($ok?'[PASS] ':'[FAIL] ').$m."\n";if(!$ok)$failed++;};
+$throws=static function(callable$f):bool{try{$f();return false;}catch(InvalidArgumentException){return true;}};
+$default=Form::defaults();$default['revision']=1;
+$check(count(Form::catalog())===30,'all thirty reference fields are represented');
+$data=Form::validate('individual',['full_name'=>'Synthetic owner','trade_name'=>'Synthetic store'],$default);
+$check($data['store_owner_name']==='Synthetic owner'&&$data['full_name']==='Synthetic owner','legacy individual names normalize without losing compatibility');
+$data=Form::validate('legal',['full_name'=>'Synthetic company'],$default);$check($data['company_name']==='Synthetic company','legacy legal name is retained');
+$check($throws(fn()=>Form::validate('individual',[],$default)),'structural name cannot be omitted');
+$new=Form::configure($default,['options'=>['activity_field_options'=>"  الف \nب\nالف\n",'how_heard_options'=>['گوگل','دوستان']],'fields'=>['mobile_number'=>['visible'=>true,'required'=>true],'website'=>['visible'=>false,'required'=>false]]]);
+$check($new['options']['activity_field_options']===['الف','ب'],'options trim deduplicate and preserve order');
+$check($throws(fn()=>Form::validate('individual',['full_name'=>'Test'],$new)),'configured mandatory field is enforced on server');
+$data=Form::validate('individual',['full_name'=>'Test','mobile_number'=>'۰۹۱۲۰۰۰۰۰۰۰','website'=>'https://hidden.invalid','activity_field'=>'الف'],$new);
+$check($data['mobile']==='09120000000'&&!isset($data['website']),'digits normalize and hidden field injection is ignored');
+$check($throws(fn()=>Form::validate('individual',['full_name'=>'Test','mobile_number'=>'09120000000','activity_field'=>'حذف شده'],$new)),'unconfigured option cannot bypass API');
+$check($throws(fn()=>Form::configure($default,['fields'=>['unknown'=>['visible'=>true]]])),'unknown field is rejected');
+$check($throws(fn()=>Form::configure($default,['fields'=>['store_owner_name'=>['visible'=>false,'required'=>false]]])),'structural identity cannot be hidden');
+$check($throws(fn()=>Form::configure($default,['fields'=>['website'=>['visible'=>false,'required'=>true]]])),'hidden required contradiction is rejected');
+$check($throws(fn()=>Form::validate('other',['full_name'=>'Test'],$default)),'request type is bounded');
+$old=Form::configure($default,['options'=>['activity_field_options'=>['قدیمی','جدید']]]);$snapshot=$old;$current=Form::configure($old,['options'=>['activity_field_options'=>['جدید']]]);
+$data=Form::validate('individual',['store_owner_name'=>'Test','activity_field'=>'قدیمی'],$snapshot);$check($data['activity']==='قدیمی','old request snapshot retains removed option');
+$policy=Form::documentPolicy(['request_type'=>'individual','data'=>['_form'=>$new]]);$check(count($policy)>=10,'document policy is derived by owner');
+$legacy=Form::documentPolicy(['request_type'=>'individual','data'=>['full_name'=>'Legacy']]);$check(count($legacy)===3&&!array_filter($legacy,fn($f)=>$f['required']),'legacy document requirements are not invented');
+$check($throws(fn()=>Form::configure($default,['options'=>['activity_field_options'=>array_fill(0,101,'x')]])),'oversized option input is rejected before deduplication');
+$data=Form::validate('individual',['full_name'=>'Test','_form'=>['revision'=>999]],$default);$check(!isset($data['_form']),'caller definition cannot override server snapshot');
+echo'Cooperation form policy: '.$checks.' checks, '.$failed." failed\n";exit($failed?1:0);

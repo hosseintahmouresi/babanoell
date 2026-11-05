@@ -1,0 +1,121 @@
+{
+    "source": "wp_options mlr_sms_settings (provider credentials removed)",
+    "settings": {
+        "cooperation_statuses": {
+            "در حال بررسی": {
+                "enabled": 1,
+                "bodyId": "382087",
+                "var_0": "[[applicant_name]]",
+                "var_1": "",
+                "var_2": ""
+            },
+            "نقص مدارک": {
+                "enabled": 1,
+                "bodyId": "420682",
+                "var_0": "[[applicant_name]]",
+                "var_1": "",
+                "var_2": ""
+            },
+            "تکمیل مدارک": {
+                "enabled": 1,
+                "bodyId": "420686",
+                "var_0": "[[applicant_name]]",
+                "var_1": "",
+                "var_2": ""
+            },
+            "تایید مدارک": {
+                "enabled": 1,
+                "bodyId": "382092",
+                "var_0": "[[applicant_name]]",
+                "var_1": "[[contract_link]]",
+                "var_2": ""
+            },
+            "عقد قرارداد": {
+                "enabled": 1,
+                "bodyId": "382093",
+                "var_0": "[[applicant_name]]",
+                "var_1": "",
+                "var_2": ""
+            },
+            "انصراف": {
+                "enabled": 1,
+                "bodyId": "379416",
+                "var_0": "[[applicant_name]]",
+                "var_1": "",
+                "var_2": ""
+            },
+            "رد شده": {
+                "enabled": 1,
+                "bodyId": "382096",
+                "var_0": "[[applicant_name]]",
+                "var_1": "",
+                "var_2": ""
+            }
+        },
+        "loan_statuses": {
+            "در حال بررسی": {
+                "enabled": 1,
+                "bodyId": "382149",
+                "var_0": "[[full_name]]",
+                "var_1": "",
+                "var_2": "",
+                "send_to_applicant": 1,
+                "send_to_acceptor": 0
+            },
+            "نقص مدارک": {
+                "enabled": 1,
+                "bodyId": "382150",
+                "var_0": "[[full_name]]",
+                "var_1": "",
+                "var_2": "",
+                "send_to_applicant": 1,
+                "send_to_acceptor": 0
+            },
+            "تکمیل مدارک": {
+                "enabled": 1,
+                "bodyId": "427913",
+                "var_0": "[[full_name]]",
+                "var_1": "",
+                "var_2": "",
+                "send_to_applicant": 1,
+                "send_to_acceptor": 0
+            },
+            "تأیید مدارک": {
+                "enabled": 0,
+                "bodyId": "382154",
+                "var_0": "[[full_name]]",
+                "var_1": "",
+                "var_2": "",
+                "send_to_applicant": 0,
+                "send_to_acceptor": 0
+            },
+            "اعطا شده": {
+                "enabled": 1,
+                "bodyId": "382154",
+                "var_0": "[[full_name]]",
+                "var_1": "",
+                "var_2": "",
+                "send_to_applicant": 1,
+                "send_to_acceptor": 1
+            },
+            "رد شده": {
+                "enabled": 1,
+                "bodyId": "382159",
+                "var_0": "[[full_name]]",
+                "var_1": "",
+                "var_2": "",
+                "send_to_applicant": 1,
+                "send_to_acceptor": 0
+            }
+        },
+        "otp_settings": {
+            "cooperation_sign": {
+                "enabled": 1,
+                "bodyId": "382099",
+                "var_0": "[[otp_code]]",
+                "var_1": "",
+                "var_2": ""
+            }
+        }
+    }
+}

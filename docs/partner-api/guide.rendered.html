@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>راهنمای API محاسبه‌گر اقساط — نسخه ۱</title>
+<style>
+@font-face{
+  font-family:Vazirmatn;
+  src:url('assets/vazirmatn.woff2') format('woff2');
+  font-weight:100 900;font-style:normal;font-display:block;
+}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{
+  font-family:Vazirmatn,"Segoe UI",Tahoma,sans-serif;
+  direction:rtl;color:#1A2431;background:#fff;
+  font-size:9.9pt;line-height:1.8;overflow-wrap:anywhere;
+}
+.page{
+  width:210mm;height:297mm;padding:11mm 15mm 12mm;
+  display:flex;flex-direction:column;position:relative;
+  page-break-after:always;break-after:page;
+}
+.page:last-child{page-break-after:auto;break-after:auto}
+
+/* ---------- running header ---------- */
+.ph{display:flex;justify-content:space-between;align-items:center;
+    border-bottom:.25mm solid #DDE3EB;padding-bottom:2mm;margin-bottom:3.5mm;
+    font-size:7.6pt;color:#6B7A8C;letter-spacing:.1px}
+.ph .b{font-weight:800;color:#0F2740;font-size:8.6pt}
+.ph .b span{color:#A8792F;font-weight:700}
+.pbody{flex:1}
+/* ---------- footer ---------- */
+.pf{display:flex;justify-content:space-between;align-items:center;
+    border-top:.25mm solid #DDE3EB;padding-top:1.8mm;margin-top:3mm;
+    font-size:7.4pt;color:#7A8899}
+.pf .mid{color:#A8792F;font-weight:700}
+
+/* ---------- headings ---------- */
+h2{font-size:13.4pt;font-weight:800;color:#0F2740;margin:0 0 1.2mm;
+   display:flex;align-items:center;gap:2.6mm;letter-spacing:-.2px}
+h2 .chip{background:#0F2740;color:#fff;font-size:8.6pt;font-weight:700;
+   border-radius:1.2mm;padding:.4mm 2.2mm;line-height:1.6}
+h2+.rule{height:.5mm;width:100%;background:linear-gradient(90deg,#A8792F 0,#A8792F 18mm,#E6D6BC 18mm,#E6D6BC 100%);
+   border-radius:1mm;margin-bottom:3.4mm}
+h3{font-size:10.6pt;font-weight:700;color:#0F2740;margin:3.4mm 0 1.5mm;
+   padding-right:4mm;position:relative}
+h3::before{content:"";position:absolute;right:0;top:2.2mm;width:1.6mm;height:1.6mm;
+   background:#A8792F;border-radius:.3mm}
+p{margin:0 0 2.3mm;text-align:justify;text-justify:inter-word}
+.lead{color:#43536A}
+ul,ol{margin:0 0 2.4mm;padding-right:6mm}
+ul.two{columns:2;column-gap:7mm}
+ul.two li{break-inside:avoid}
+li{margin-bottom:1.1mm;text-align:right}
+strong{font-weight:750;color:#0F2740}
+a{color:#0F2740;text-decoration:none}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;font-size:8.6pt;margin:1.2mm 0 2.8mm}
+caption{caption-side:top;text-align:right;font-size:8pt;color:#6B7A8C;padding-bottom:1.4mm}
+th{background:#EBF0F6;color:#0F2740;font-weight:750;text-align:right;
+   padding:1.5mm 2mm;border-bottom:.4mm solid #C6D2E0;font-size:8.5pt}
+td{padding:1.3mm 2mm;border-bottom:.2mm solid #E4E9F0;vertical-align:top;line-height:1.6}
+tbody tr:nth-child(even) td{background:#FAFBFD}
+td.c,th.c{text-align:center}
+.nowrap{white-space:nowrap}
+
+/* ---------- inline code ---------- */
+.ic{font-family:Consolas,"Courier New",monospace;direction:ltr;unicode-bidi:isolate;
+    background:#F1F4F9;border:.2mm solid #E1E7EF;border-radius:1mm;
+    padding:0 1.1mm;font-size:8.4pt;color:#0B2A4A;white-space:nowrap}
+
+/* ---------- code blocks ---------- */
+.code{border:.25mm solid #E1E7EF;border-radius:1.8mm;overflow:hidden;
+      margin:1.2mm 0 2.8mm;background:#F7F9FB;break-inside:avoid}
+.code .cl{background:#EFF3F8;border-bottom:.25mm solid #E1E7EF;
+      font-size:7.2pt;color:#5B6B7E;padding:.9mm 2.4mm;font-weight:700}
+.code pre{direction:ltr;text-align:left;unicode-bidi:isolate;
+      font-family:Consolas,"Courier New",monospace;font-size:7.35pt;line-height:1.45;
+      padding:2mm 2.6mm;color:#12263F;white-space:pre-wrap;word-break:break-word}
+.code pre .k{color:#8A4B12}
+.code pre .s{color:#1F5C3A}
+
+/* ---------- callouts ---------- */
+.note,.warn,.ok{border-radius:1.6mm;padding:2mm 2.8mm;font-size:8.8pt;
+      margin:1.5mm 0 2.8mm;line-height:1.7;break-inside:avoid}
+.note{border-right:1mm solid #A8792F;background:#FCF8F1}
+.warn{border-right:1mm solid #B4472C;background:#FDF3F1}
+.ok{border-right:1mm solid #2E6B4F;background:#F1F8F4}
+.note b,.warn b,.ok b{display:block;font-size:8.4pt;margin-bottom:.6mm}
+
+/* ---------- checklist ---------- */
+.chk{list-style:none;padding:0;margin:0 0 3mm}
+.chk li{padding-right:7mm;position:relative;margin-bottom:1.3mm}
+.chk li::before{content:"";position:absolute;right:0;top:1.5mm;width:3.6mm;height:3.6mm;
+   border:.35mm solid #A8792F;border-radius:.8mm}
+
+/* ---------- flow diagram ---------- */
+.flow{display:flex;align-items:stretch;gap:1.4mm;margin:1.5mm 0 3mm}
+.flow .n{flex:1;border:.3mm solid #D5DFEA;background:#F7F9FC;border-radius:1.6mm;
+   padding:1.9mm 1.6mm;font-size:7.6pt;text-align:center;color:#20344E;line-height:1.6}
+.flow .n b{display:block;color:#0F2740;font-size:8.2pt;margin-bottom:.3mm}
+.flow .n.hi{background:#0F2740;border-color:#0F2740;color:#C9D6E4}
+.flow .n.hi b{color:#fff}
+.flow .a{align-self:center;color:#A8792F;font-size:11pt;font-weight:700}
+
+/* ---------- cover ---------- */
+.cover{background:#0F2740;color:#fff;padding:0;display:flex;flex-direction:column;
+       justify-content:space-between}
+.cover .top{padding:18mm 18mm 0;display:flex;justify-content:space-between;align-items:flex-start}
+.cover .brand{font-size:20pt;font-weight:800;letter-spacing:-.4px}
+.cover .brand small{display:block;font-size:8.4pt;font-weight:500;color:#A9BACE;
+       letter-spacing:.6px;margin-top:1.5mm}
+.cover .badge{border:.3mm solid #48617D;border-radius:1.6mm;padding:1.6mm 3mm;
+       font-size:7.8pt;color:#BFD0E1;text-align:center;line-height:1.7}
+.cover .badge b{display:block;color:#fff;font-size:10pt}
+.cover .mid{padding:0 18mm;flex:1;display:flex;flex-direction:column;justify-content:center}
+.cover .kicker{font-size:8.4pt;color:#A8792F;font-weight:700;letter-spacing:1.4px;
+       margin-bottom:5mm}
+.cover h1{font-size:30pt;font-weight:800;line-height:1.45;letter-spacing:-.8px}
+.cover .cr{width:34mm;height:1.1mm;background:#A8792F;border-radius:1mm;margin:7mm 0}
+.cover .lead2{font-size:10.4pt;color:#C3D2E2;line-height:2;max-width:145mm;font-weight:500}
+.cover .bottom{padding:0 18mm 16mm}
+.cover .spec{display:flex;border-top:.25mm solid #3A5069;padding-top:5mm;gap:0}
+.cover .spec div{flex:1;font-size:7.6pt;color:#93A8BF;line-height:1.8;
+       border-left:.25mm solid #3A5069;padding-left:4mm;margin-left:4mm}
+.cover .spec div:last-child{border-left:0;margin-left:0;padding-left:0}
+.cover .spec b{display:block;color:#fff;font-size:9.2pt;font-weight:700;margin-bottom:.5mm}
+.cover .foot{margin-top:6mm;font-size:7.4pt;color:#7E93A9;display:flex;justify-content:space-between}
+
+/* ---------- toc ---------- */
+.tocrow{display:flex;align-items:baseline;gap:2mm;padding:1.35mm 0;
+        border-bottom:.2mm dotted #CDD6E1;font-size:9.3pt}
+.tocrow .t{color:#22344C}
+.tocrow .d{flex:1;border-bottom:.2mm dotted #D6DEE8;transform:translateY(-1mm)}
+.tocrow .p{color:#A8792F;font-weight:700;font-size:8.6pt;min-width:7mm;text-align:left}
+.tocrow.sub .t{color:#5A6A7D;font-size:8.8pt;padding-right:5mm}
+.toc-col{display:flex;gap:9mm}
+.toc-col>div{flex:1}
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="page cover">
+  <div class="top">
+    <div class="brand">بابانوئل<small>سامانهٔ تأمین مالی و فروش اقساطی</small></div>
+    <div class="badge"><b>API v1</b>رابط برنامه‌نویسی<br>محاسبه‌گر اقساط</div>
+  </div>
+  <div class="mid">
+    <div class="kicker">مستندات فنی API — برای سامانه‌های همکار</div>
+    <h1>راهنمای یکپارچه‌سازی<br>سرویس محاسبه‌گر اقساط</h1>
+    <div class="cr"></div>
+    <p class="lead2">دسترسی برنامه‌نویسی به موتور محاسبهٔ اقساط بابانوئل؛ همان موتور و همان تنظیمات طرح‌ها که در محاسبه‌گر رسمی به کار می‌رود. این سند همهٔ اطلاعات لازم برای پیاده‌سازی، آزمون و بهره‌برداری از این سرویس را در اختیار تیم فنی سامانهٔ همکار قرار می‌دهد.</p>
+  </div>
+  <div class="bottom">
+    <div class="spec">
+      <div><b>نسخهٔ سند</b>۱٫۰ — انتشار اولیه</div>
+      <div><b>تاریخ انتشار</b>۱۶ آذر ۱۴۰۵<br>۷ دسامبر ۲۰۲۶</div>
+      <div><b>نسخهٔ API</b>v1 · سرویس loans</div>
+      <div><b>طبقه‌بندی</b>عمومی — بدون داده محرمانه</div>
+    </div>
+    <div class="foot"><span>خدمات تأمین مالی بابانوئل</span><span>loans.noeel.ir</span></div>
+  </div>
+</section>
+
+<!-- ============ P2 ============ -->
+<section class="page">
+  <div class="ph"><div class="b">بابانوئل <span>|</span> تأمین مالی</div><div>API محاسبه‌گر اقساط · نسخهٔ ۱</div></div>
+  <div class="pbody">
+    <h2><span class="chip">۰</span>شناسنامهٔ سند و فهرست</h2><div class="rule"></div>
+
+    <table>
+      <tbody>
+        <tr><th style="width:38mm">عنوان سند</th><td>راهنمای یکپارچه‌سازی API محاسبه‌گر اقساط</td></tr>
+        <tr><th>شناسهٔ سند</th><td><span class="ic">LOANS-PARTNER-API-GUIDE-v1</span></td></tr>
+        <tr><th>نسخهٔ سند</th><td>۱٫۰ — انتشار اولیه</td></tr>
+        <tr><th>تاریخ انتشار</th><td>۱۶ آذر ۱۴۰۵ برابر با ۷ دسامبر ۲۰۲۶</td></tr>
+        <tr><th>نسخهٔ API / سرویس</th><td><span class="ic">v1</span> — سرویس <span class="ic">loans</span> نسخهٔ ۲٫۱۸٫۷</td></tr>
+        <tr><th>مالک سند</th><td>تیم فنی بابانوئل</td></tr>
+        <tr><th>مخاطب</th><td>تیم فنی و توسعهٔ سامانهٔ همکار</td></tr>
+        <tr><th>طبقه‌بندی</th><td>عمومی؛ قابل ارائه به پیمانکاران و تیم‌های فنی همکار</td></tr>
+        <tr><th>وضعیت</th><td>منتشرشده و قابل استناد در قرارداد یکپارچه‌سازی</td></tr>
+      </tbody>
+    </table>
+
+    <h3>فهرست مطالب</h3>
+    <div class="toc-col">
+      <div>
+        <div class="tocrow"><span class="t">۱. مرور کلی</span><span class="d"></span><span class="p">۳</span></div>
+        <div class="tocrow"><span class="t">۲. مشخصات فنی اتصال</span><span class="d"></span><span class="p">۴</span></div>
+        <div class="tocrow"><span class="t">۳. احراز هویت و مدیریت کلید</span><span class="d"></span><span class="p">۵</span></div>
+        <div class="tocrow"><span class="t">۴. اشتراک‌گذاری منابع (CORS)</span><span class="d"></span><span class="p">۶</span></div>
+        <div class="tocrow"><span class="t">۵. سقف نرخ درخواست</span><span class="d"></span><span class="p">۷</span></div>
+        <div class="tocrow"><span class="t">۶. مرجع مسیرها</span><span class="d"></span><span class="p">۸</span></div>
+        <div class="tocrow sub"><span class="t">۶٫۱ اطلاعات سرویس — <span class="ic">GET /meta</span></span><span class="d"></span><span class="p">۹</span></div>
+        <div class="tocrow sub"><span class="t">۶٫۲ فهرست طرح‌ها — <span class="ic">GET /plans</span></span><span class="d"></span><span class="p">۱۰</span></div>
+        <div class="tocrow sub"><span class="t">۶٫۳ محاسبهٔ اقساط — <span class="ic">POST /quote</span></span><span class="d"></span><span class="p">۱۲</span></div>
+        <div class="tocrow sub"><span class="t">۶٫۴ ساختار پاسخ محاسبه</span><span class="d"></span><span class="p">۱۳</span></div>
+      </div>
+      <div>
+        <div class="tocrow"><span class="t">۷. کدهای خطا و رفتار بازیابی</span><span class="d"></span><span class="p">۱۴</span></div>
+        <div class="tocrow"><span class="t">۸. نمونه‌کدهای آماده</span><span class="d"></span><span class="p">۱۵</span></div>
+        <div class="tocrow"><span class="t">۹. جریان پیاده‌سازی در سامانهٔ همکار</span><span class="d"></span><span class="p">۱۷</span></div>
+        <div class="tocrow"><span class="t">۱۰. چک‌لیست پیش از بهره‌برداری</span><span class="d"></span><span class="p">۱۸</span></div>
+        <div class="tocrow"><span class="t">۱۱. پایداری، پایش و پشتیبانی</span><span class="d"></span><span class="p">۱۹</span></div>
+        <div class="tocrow"><span class="t">۱۲. الزامات امنیتی</span><span class="d"></span><span class="p">۱۹</span></div>
+        <div class="tocrow"><span class="t">۱۳. نسخه‌بندی و سیاست تغییر</span><span class="d"></span><span class="p">۲۰</span></div>
+        <div class="tocrow"><span class="t">۱۴. عیب‌یابی</span><span class="d"></span><span class="p">۲۰</span></div>
+        <div class="tocrow"><span class="t">۱۵. فعال‌سازی و تحویل</span><span class="d"></span><span class="p">۲۱</span></div>
+        <div class="tocrow"><span class="t">۱۶. تاریخچهٔ تغییرات و واژه‌نامه</span><span class="d"></span><span class="p">۲۱</span></div>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>دامنهٔ اعتبار این سند</b>
+      این سند فقط رابط برنامه‌نویسی سرویس <span class="ic">loans</span> را توصیف می‌کند. رفتار موتور محاسبه، تنظیمات طرح‌ها و تغییرات آن‌ها در حیطهٔ این سند نیست؛ مبنای محاسبه همیشه آخرین نسخهٔ منتشرشدهٔ هر طرح است و از طریق <span class="ic">GET /plans</span> در دسترس قرار می‌گیرد.
+    </div>
+  </div>
+  <div class="pf"><span>راهنمای API محاسبه‌گر اقساط · نسخهٔ ۱٫۰</span><span class="mid">عمومی</span><span>صفحهٔ ۲ از ۲۱</span></div>
+</section>
+
+<!-- ============ P3 ============ -->
+<section class="page">
+  <div class="ph"><div class="b">بابانوئل <span>|</span> تأمین مالی</div><div>۱. مرور کلی</div></div>
+  <div class="pbody">
+    <h2><span class="chip">۱</span>مرور کلی</h2><div class="rule"></div>
+
+    <h3>۱٫۱ هدف سرویس</h3>
+    <p>این سرویس موتور محاسبهٔ اقساط بابانوئل را به شکل یک رابط REST/JSON در اختیار سامانه‌های همکار قرار می‌دهد. سامانهٔ همکار با سه فراخوانی، فهرست طرح‌های قابل نمایش و مبلغ هر قسط را به دست می‌آورد و نیازی به پیاده‌سازی فرمول‌های محاسبه، نگهداری نرخ‌ها یا هم‌سان‌سازی دستی با تغییرات طرح‌ها ندارد.</p>
+    <ul>
+      <li><strong>یکسانی نتایج:</strong> محاسبه در سرور بابانوئل و با همان موتور و همان داده‌ای انجام می‌شود که محاسبه‌گر رسمی از آن استفاده می‌کند؛ بنابراین دو مسیر هیچ‌گاه عدد متفاوت نمی‌دهند.</li>
+      <li><strong>به‌روزرسانی متمرکز:</strong> تغییر نرخ، پیش‌پرداخت یا تعداد اقساط یک طرح، بدون هیچ تغییری در کد سامانهٔ همکار اعمال می‌شود.</li>
+      <li><strong>بدون نگهداشت داده:</strong> سرویس فقط‌خواندنی است؛ هیچ رکوردی ایجاد یا تغییر نمی‌کند و نتیجهٔ محاسبه ذخیره نمی‌شود.</li>
+    </ul>
+
+    <h3>۱٫۲ دامنهٔ سرویس</h3>
+    <table>
+      <thead><tr><th style="width:42mm">قابلیت</th><th>توضیح</th></tr></thead>
+      <tbody>
+        <tr><td>فهرست طرح‌ها</td><td>طرح‌های فعال که برای نمایش در محاسبه‌گر مجاز شده‌اند، همراه بازهٔ مبلغ، گزینه‌های تعداد قسط، فاصلهٔ اقساط، شرایط و مدارک.</td></tr>
+        <tr><td>محاسبهٔ اقساط</td><td>مبلغ هر قسط، پیش‌پرداخت و مبلغ کل بازپرداخت برای یک طرح و ورودی مشخص.</td></tr>
+        <tr><td>اطلاعات سرویس</td><td>نسخهٔ سرویس، مسیرها و محدودیت‌های جاری؛ ابزار بررسی سلامت اتصال در مرحلهٔ راه‌اندازی.</td></tr>
+        <tr><td>کنترل دسترسی</td><td>کلید API اختصاصی، دامنه‌های مجاز هر کلید و سقف نرخ درخواست مستقل.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>۱٫۳ خارج از دامنه</h3>
+    <p>موارد زیر در این رابط پوشش داده نمی‌شود و در صورت نیاز، مسیر و قرارداد جداگانه لازم دارد:</p>
+    <ul>
+      <li>ثبت درخواست تسهیلات، بارگذاری مدارک، استعلام هویت و اعتبارسنجی متقاضی.</li>
+      <li>پرداخت، تسویه، پیگیری پرونده و اعلام نتیجهٔ اعتبارسنجی.</li>
+      <li>انتقال اطلاعات مشتریان سامانهٔ همکار به بابانوئل؛ این سرویس هیچ داده‌ای از کاربران دریافت نمی‌کند.</li>
+      <li>گزارش‌های مدیریتی، صورت‌حساب و خروجی‌های مالی.</li>
+    </ul>
+
+    <h3>۱٫۴ مسیر فراخوان</h3>
+    <div class="flow">
+      <div class="n"><b>سامانهٔ همکار</b>فرم یا سرویس شما</div><div class="a">←</div>
+      <div class="n"><b>HTTPS + کلید API</b>سرآیند <span class="ic">X-Api-Key</span></div><div class="a">←</div>
+      <div class="n"><b>دروازهٔ ورود</b>احراز کلید، دامنه، سقف نرخ</div><div class="a">←</div>
+      <div class="n hi"><b>موتور محاسبه</b>تنظیمات نسخهٔ فعال طرح</div><div class="a">←</div>
+      <div class="n"><b>پاسخ JSON</b>مبلغ قسط و پیش‌پرداخت</div>
+    </div>
+
+    <div class="ok">
+      <b>نکتهٔ عملیاتی</b>
+      برای نمایش سریع‌تر محاسبه‌گر، توصیه می‌شود فهرست طرح‌ها یک بار در شروع و سپس با فاصلهٔ زمانی مشخص (۵ تا ۱۰ دقیقه) خوانده شود؛ محاسبهٔ مبلغ اما در هر تغییر ورودی و با احترام به سقف نرخ انجام می‌شود.
+    </div>
+  </div>
+  <div class="pf"><span>راهنمای API محاسبه‌گر اقساط · نسخهٔ ۱٫۰</span><span class="mid">عمومی</span><span>صفحهٔ ۳ از ۲۱</span></div>
+</section>
+
+<!-- ============ P4 ============ -->
+<section class="page">
+  <div class="ph"><div class="b">بابانوئل <span>|</span> تأمین مالی</div><div>۲. مشخصات فنی اتصال</div></div>
+  <div class="pbody">
+    <h2><span class="chip">۲</span>مشخصات فنی اتصال</h2><div class="rule"></div>
+
+    <table>
+      <thead><tr><th style="width:44mm">مورد</th><th>مقدار</th></tr></thead>
+      <tbody>
+        <tr><td>آدرس پایه</td><td><span class="ic">https://loans.noeel.ir/api/v1/open/v1</span></td></tr>
+        <tr><td>پروتکل</td><td>HTTPS با TLS 1.2 یا بالاتر؛ درخواست بدون HTTPS پذیرفته نمی‌شود.</td></tr>
+        <tr><td>نسخهٔ رابط</td><td><span class="ic">v1</span> — در مسیر و در سرآیند <span class="ic">X-Noel-Api-Version</span></td></tr>
+        <tr><td>قالب داده</td><td>JSON با کدگذاری UTF-8 (<span class="ic">application/json</span>)</td></tr>
+        <tr><td>روش‌ها</td><td><span class="ic">GET</span> برای خواندن، <span class="ic">POST</span> برای محاسبه، <span class="ic">OPTIONS</span> برای preflight</td></tr>
+        <tr><td>واحد مبالغ</td><td>ریال، همیشه عدد صحیح؛ تبدیل تومان در سمت شما انجام شود.</td></tr>
+        <tr><td>سقف بدنهٔ درخواست</td><td>۴۰۹۶ بایت (بیش از آن: <span class="ic">413</span>)</td></tr>
+        <tr><td>اندازهٔ صفحهٔ فهرست طرح‌ها</td><td>۱۰۰ طرح؛ شمارهٔ صفحه از ۱ تا ۱۰۰</td></tr>
+        <tr><td>سقف نرخ پیش‌فرض</td><td>۶۰ درخواست در دقیقه برای هر کلید</td></tr>
+        <tr><td>تایم‌اوت پیشنهادی</td><td>اتصال ۳ ثانیه، خواندن ۱۰ ثانیه</td></tr>
+        <tr><td>ذخیره‌سازی پاسخ</td><td>غیرمجاز؛ پاسخ‌ها با <span class="ic">Cache-Control: no-store</span> فرستاده می‌شوند.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>۲٫۱ سرآیندهای پاسخ</h3>
+    <table>
+      <thead><tr><th style="width:52mm">سرآیند</th><th>محتوا</th></tr></thead>
+      <tbody>
+        <tr><td><span class="ic">Content-Type</span></td><td><span class="ic">application/json; charset=utf-8</span></td></tr>
+        <tr><td><span class="ic">X-Request-Id</span></td><td>شناسهٔ یکتای درخواست؛ همان مقدار در <span class="ic">meta.request_id</span> نیز هست.</td></tr>
+        <tr><td><span class="ic">X-Noel-Service</span></td><td>نام سرویس؛ مقدار ثابت <span class="ic">loans</span></td></tr>
+        <tr><td><span class="ic">X-Noel-Api-Version</span></td><td>نسخهٔ رابط؛ مقدار ثابت <span class="ic">v1</span></td></tr>
+        <tr><td><span class="ic">X-RateLimit-Limit</span> و دو سرآیند همراه</td><td>سقف، باقی‌مانده و ثانیهٔ مانده تا پنجرهٔ بعد (بند ۵)</td></tr>
+        <tr><td><span class="ic">Retry-After</span></td><td>فقط در پاسخ <span class="ic">429</span>؛ ثانیهٔ انتظار پیش از تلاش دوباره</td></tr>
+      </tbody>
+    </table>
+
+    <h3>۲٫۲ ملاحظات پیاده‌سازی</h3>
+    <ul class="two">
+      <li><strong>بدون اثر جانبی:</strong> فراخوان محاسبه هیچ تغییری در دادهٔ سرویس ایجاد نمی‌کند؛ بنابراین تکرار یک درخواست پس از خطای شبکه یا پاسخ <span class="ic">5xx</span> بی‌خطر است.</li>
+      <li><strong>شناسهٔ درخواست:</strong> سرویس شناسه را خودش تولید می‌کند و آن را در سرآیند و بدنه برمی‌گرداند؛ همین مقدار را در گزارش خطا ذکر کنید.</li>
+      <li><strong>فیلدهای ناشناخته:</strong> فیلدهای تازه ممکن است در پاسخ‌ها اضافه شوند؛ مصرف‌کننده باید آن‌ها را نادیده بگیرد و به ساختار ثابت تکیه نکند.</li>
+      <li><strong>صفحه‌بندی:</strong> مقدار <span class="ic">total</span> مبنای محاسبهٔ تعداد صفحه است؛ ممکن است صفحهٔ آخر کمتر از ۱۰۰ مورد داشته باشد.</li>
+      <li><strong>پروکسی و فایروال:</strong> در صورت اعمال محدودیت خروجی در شبکهٔ شما، دامنهٔ <span class="ic">loans.noeel.ir</span> روی پورت ۴۴۳ باید مجاز باشد.</li>
+    </ul>
+
+    <div class="warn">
+      <b>توجه</b>
+      تنها مسیرهای بند ۶ بخشی از این رابط هستند؛ مسیرهای داخلی پنل با احراز هویت دیگری محافظت می‌شوند.
+    </div>
+  </div>
+  <div class="pf"><span>راهنمای API محاسبه‌گر اقساط · نسخهٔ ۱٫۰</span><span class="mid">عمومی</span><span>صفحهٔ ۴ از ۲۱</span></div>
+</section>
+
+<!-- ============ P5 ============ -->
+<section class="page">
+  <div class="ph"><div class="b">بابانوئل <span>|</span> تأمین مالی</div><div>۳. احراز هویت و مدیریت کلید</div></div>
+  <div class="pbody">
+    <h2><span class="chip">۳</span>احراز هویت و مدیریت کلید</h2><div class="rule"></div>
+
+    <p>هر سامانهٔ همکار یک <strong>کلید API اختصاصی</strong> دریافت می‌کند که در سرآیند <span class="ic">X-Api-Key</span> هر درخواست فرستاده می‌شود. کلید، هویت سامانه و دامنه‌های مجاز آن را مشخص می‌کند و مبنای شمارش سقف نرخ است.</p>
+
+    <div class="code"><div class="cl">قالب سرآیند</div><pre>X-Api-Key: nk_live_<span class="s">&lt;48 hex characters&gt;</span></pre></div>
+
+    <h3>۳٫۱ مشخصات کلید</h3>
+    <table>
+      <thead><tr><th style="width:40mm">مورد</th><th>شرح</th></tr></thead>
+      <tbody>
+        <tr><td>قالب</td><td>پیشوند <span class="ic">nk_live_</span> به‌همراه ۴۸ نویسهٔ هگزادسیمال lowercase</td></tr>
+        <tr><td>ذخیره در سرور</td><td>فقط هش <span class="ic">SHA-256</span> کلید نگهداری می‌شود؛ خود کلید در سرور ذخیره نمی‌شود.</td></tr>
+        <tr><td>قابلیت بازیابی</td><td>ندارد. کلید تنها یک بار و به‌صورت امن تحویل می‌شود.</td></tr>
+        <tr><td>محدودهٔ اثر</td><td>هر کلید به دامنه‌های ثبت‌شدهٔ خود و سقف نرخ مستقل خود محدود است.</td></tr>
+        <tr><td>نحوهٔ تحویل</td><td>از طریق فایل محافظت‌شده یا کانال امن توافق‌شده؛ هرگز در ایمیل معمولی یا پیام‌رسان گروهی.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>۳٫۲ دو الگوی فراخوان</h3>
+    <table>
+      <thead><tr><th style="width:38mm">الگو</th><th>شرح</th><th style="width:36mm">توصیه</th></tr></thead>
+      <tbody>
+        <tr><td>الف) سرور به سرور</td><td>سامانهٔ همکار فرم را نمایش می‌دهد و درخواست را از بک‌اند خود به API می‌فرستد. کلید هرگز به مرورگر کاربر نمی‌رسد.</td><td>الگوی اصلی؛ برای همهٔ سامانه‌های دارای بک‌اند.</td></tr>
+        <tr><td>ب) مرورگر مستقیم</td><td>درخواست با <span class="ic">fetch</span> از خود مرورگر فرستاده می‌شود. دامنه باید در فهرست مجاز کلید باشد.</td><td>فقط برای سایت ایستا و با کلید جداگانه و سقف پایین.</td></tr>
+      </tbody>
+    </table>
+    <p>در الگوی «ب» کلید در ابزار توسعه‌دهندهٔ مرورگر قابل مشاهده است؛ بنابراین کلید آن الگو باید مستقل، دارای سقف نرخ پایین و قابل ابطال سریع باشد. برای محافظت از سهمیهٔ اصلی، دو کلید جداگانه صادر می‌شود.</p>
+
+    <h3>۳٫۳ چرخهٔ عمر کلید</h3>
+    <table>
+      <thead><tr><th style="width:34mm">مرحله</th><th>اقدام</th></tr></thead>
+      <tbody>
+        <tr><td>صدور</td><td>بابانوئل کلید را با دامنهٔ اعلام‌شده و سقف نرخ توافق‌شده صادر و به‌صورت امن تحویل می‌دهد.</td></tr>
+        <tr><td>نگهداری</td><td>در متغیر محیطی یا سامانهٔ مدیریت راز سرور؛ خارج از مخزن کد، بستهٔ فرانت‌اند و گزارش خطا.</td></tr>
+        <tr><td>چرخش</td><td>هر ۶ ماه یا در هر تغییر ترکیب تیم؛ کلید تازه هم‌زمان با کلید قدیم فعال و پس از انتقال ترافیک، قدیم باطل می‌شود.</td></tr>
+        <tr><td>ابطال</td><td>در صورت افشا، بلافاصله با اعلام به بابانوئل؛ ابطال بدون نیاز به تغییر سایر تنظیمات انجام می‌شود.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="warn">
+      <b>پاسخ‌های احراز هویت</b>
+      نبود سرآیند: <span class="ic">401 api_key_required</span> — کلید نادرست یا باطل: <span class="ic">401 api_key_invalid</span> — کلید معتبر با دامنهٔ غیرمجاز: <span class="ic">403 origin_not_allowed</span>. در هیچ یک از این پاسخ‌ها جزئیاتی دربارهٔ علت دقیق رد شدن کلید افشا نمی‌شود.
+    </div>
+  </div>
+  <div class="pf"><span>راهنمای API محاسبه‌گر اقساط · نسخهٔ ۱٫۰</span><span class="mid">عمومی</span><span>صفحهٔ ۵ از ۲۱</span></div>
+</section>
+
+<!-- ============ P6 ============ -->
+<section class="page">
+  <div class="ph"><div class="b">بابانوئل <span>|</span> تأمین مالی</div><div>۴. اشتراک‌گذاری منابع (CORS)</div></div>
+  <div class="pbody">
+    <h2><span class="chip">۴</span>اشتراک‌گذاری منابع (CORS)</h2><div class="rule"></div>
+
+    <p>این بند تنها برای الگوی «ب» (فراخوان مستقیم از مرورگر) کاربرد دارد. در الگوی سرور به سرور، مرورگر دخالتی ندارد و محدودیت CORS اعمال نمی‌شود.</p>
+
+    <h3>۴٫۱ قواعد</h3>
+    <ul>
+      <li>مبدأ درخواست (<span class="ic">Origin</span>) باید <strong>دقیقاً</strong> برابر یکی از دامنه‌های ثبت‌شدهٔ همان کلید باشد؛ با طرح کامل (<span class="ic">https</span>)، بدون مسیر، بدون <span class="ic">/</span> انتهایی و بدون زیردامنهٔ اضافه.</li>
+      <li>درخواست <span class="ic">OPTIONS</span> با کد <span class="ic">204</span> و پاسخ کامل preflight داده می‌شود.</li>
+      <li>پاسخ‌ها با <span class="ic">Vary: Origin</span> فرستاده می‌شوند تا کش‌های میانی پاسخ یک دامنه را به دامنهٔ دیگر ندهند.</li>
+      <li>دامنهٔ ثبت‌نشده، حتی با کلید معتبر، با <span class="ic">403 origin_not_allowed</span> رد می‌شود.</li>
+      <li>افزودن دامنهٔ جدید فقط از طرف بابانوئل و با اعلام دامنه انجام می‌شود؛ دامنهٔ متغیر یا wildcard پذیرفته نیست.</li>
+    </ul>
+
+    <h3>۴٫۲ پاسخ preflight</h3>
+    <table>
+      <thead><tr><th style="width:52mm">سرآیند</th><th>مقدار</th></tr></thead>
+      <tbody>
+        <tr><td><span class="ic">Access-Control-Allow-Origin</span></td><td>مبدأ دقیق درخواست (نه <span class="ic">*</span>)</td></tr>
+        <tr><td><span class="ic">Access-Control-Allow-Methods</span></td><td><span class="ic">GET, POST, OPTIONS</span></td></tr>
+        <tr><td><span class="ic">Access-Control-Allow-Headers</span></td><td><span class="ic">Content-Type, X-Api-Key, X-Request-Id</span></td></tr>
+        <tr><td><span class="ic">Access-Control-Max-Age</span></td><td><span class="ic">600</span> — کش preflight به مدت ۱۰ دقیقه</td></tr>
+        <tr><td><span class="ic">Access-Control-Expose-Headers</span></td><td><span class="ic">X-Request-Id, X-RateLimit-*, Retry-After</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="code"><div class="cl">JavaScript — فراخوان از مرورگر (الگوی ب)</div><pre>const res = await fetch('https://loans.noeel.ir/api/v1/open/v1/quote', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'X-Api-Key': '<span class="s">public-browser-key</span>'
+  },
+  body: JSON.stringify({
+    plan_id: planId,
+    amount: 200000000,
+    installment_count: 12,
+    installment_interval: 1
+  })
+});
+
+const payload = await res.json();
+const remaining = res.headers.get('X-RateLimit-Remaining');</pre></div>
+
+    <p>در این الگو سرآیندهای سقف نرخ فقط در صورتی در کد شما خواندنی است که در <span class="ic">Access-Control-Expose-Headers</span> آمده باشد؛ که آمده است. سرآیندهای سفارشی اضافه‌تر از فهرست بالا باعث رد preflight می‌شوند.</p>
+
+    <div class="note">
+      <b>خطای رایج</b>
+      ارسال کوکی یا <span class="ic">credentials: 'include'</span> در این رابط پشتیبانی نمی‌شود. احراز هویت فقط با سرآیند <span class="ic">X-Api-Key</span> است و سرویس هیچ کوکی‌ای تنظیم نمی‌کند.
+    </div>
+  </div>
+  <div class="pf"><span>راهنمای API محاسبه‌گر اقساط · نسخهٔ ۱٫۰</span><span class="mid">عمومی</span><span>صفحهٔ ۶ از ۲۱</span></div>
+</section>
+
+<!-- ============ P7 ============ -->
+<section class="page">
+  <div class="ph"><div class="b">بابانوئل <span>|</span> تأمین مالی</div><div>۵. سقف نرخ درخواست</div></div>
+  <div class="pbody">
+    <h2><span class="chip">۵</span>سقف نرخ درخواست</h2><div class="rule"></div>
+
+    <p>هر کلید سقف نرخ مستقل دارد. سقف پیش‌فرض <strong>۶۰ درخواست در دقیقه</strong> است و در زمان صدور کلید بر اساس حجم ترافیک مورد انتظار تنظیم می‌شود. شمارش در پنجره‌های یک‌دقیقه‌ای ثابت انجام می‌شود و با شروع دقیقهٔ بعد بازنشانی می‌شود.</p>
+
+    <h3>۵٫۱ سرآیندهای سقف نرخ</h3>
+    <table>
+      <thead><tr><th style="width:56mm">سرآیند</th><th>معنی</th></tr></thead>
+      <tbody>
+        <tr><td><span class="ic">X-RateLimit-Limit</span></td><td>سقف درخواست در دقیقه برای این کلید</td></tr>
+        <tr><td><span class="ic">X-RateLimit-Remaining</span></td><td>تعداد درخواست باقی‌مانده در پنجرهٔ جاری</td></tr>
+        <tr><td><span class="ic">X-RateLimit-Reset</span></td><td>ثانیهٔ باقی‌مانده تا شروع پنجرهٔ بعد</td></tr>
+        <tr><td><span class="ic">Retry-After</span></td><td>فقط در پاسخ ۴۲۹؛ ثانیهٔ انتظار پیش از تلاش دوباره</td></tr>
+      </tbody>
+    </table>
+
+    <h3>۵٫۲ رفتار در عبور از سقف</h3>
+    <p>پس از عبور از سقف، پاسخ <span class="ic">429</span> با کد خطای <span class="ic">rate_limit_exceeded</span> و سرآیند <span class="ic">Retry-After</span> برگردانده می‌شود. درخواست‌های ردشده در صف قرار نمی‌گیرند و بعداً اجرا نمی‌شوند؛ پنجرهٔ بعد باید از ابتدا فراخوانی شود.</p>
+
+    <div class="code"><div class="cl">نمونهٔ پاسخ ۴۲۹</div><pre>HTTP/1.1 429 Too Many Requests
+Retry-After: 23
+X-RateLimit-Limit: 60
+X-RateLimit-Remaining: 0
+X-RateLimit-Reset: 23
+
+{
+  "error": {
+    "code": "rate_limit_exceeded",
+    "message": "تعداد درخواست‌ها از سقف مجاز این کلید بیش‌تر شده است."
+  },
+  "meta": { "request_id": "<span class="s">0193f0f4c1e24f6a9b3a2f7d8c1e5b40</span>", "api_version": "v1" }
+}</pre></div>
+
+    <h3>۵٫۳ سیاست پیشنهادی سمت مصرف‌کننده</h3>
+    <ul>
+      <li><strong>کاهش فراخوان:</strong> محاسبه را تنها پس از پایان ویرایش ورودی (مثلاً ۴۰۰ میلی‌ثانیه پس از آخرین کلید) بفرستید، نه با هر نویسه.</li>
+      <li><strong>کش فهرست طرح‌ها:</strong> پاسخ <span class="ic">/plans</span> را ۵ تا ۱۰ دقیقه نگه دارید؛ این مسیر پرمصرف‌ترین بخش یکپارچه‌سازی است.</li>
+      <li><strong>بدون حلقهٔ تلاش دوباره:</strong> در پاسخ ۴۲۹ تلاش خودکار پشت‌سرهم انجام ندهید؛ فقط پس از <span class="ic">Retry-After</span> و حداکثر یک بار.</li>
+      <li><strong>پایش مصرف:</strong> اگر <span class="ic">X-RateLimit-Remaining</span> به‌طور مکرر به صفر می‌رسد، سقف نرخ کلید بازبینی می‌شود؛ برای افزایش سقف با تیم فنی بابانوئل هماهنگ کنید.</li>
+      <li><strong>تفکیک محیط:</strong> ترافیک آزمون و عملیات را روی یک کلید قرار ندهید تا مصرف آزمون، سهمیهٔ کاربران واقعی را نگیرد.</li>
+    </ul>
+
+    <div class="note">
+      <b>سهمیهٔ مشترک درخواست‌های هم‌زمان</b>
+      سقف نرخ بر پایهٔ تعداد درخواست در دقیقه است، نه تعداد اتصال هم‌زمان؛ با این حال برای پایداری بیشتر، بیش از ۵ درخواست هم‌زمان از یک کلید توصیه نمی‌شود.
+    </div>
+  </div>
+  <div class="pf"><span>راهنمای API محاسبه‌گر اقساط · نسخهٔ ۱٫۰</span><span class="mid">عمومی</span><span>صفحهٔ ۷ از ۲۱</span></div>
+</section>
+
+<!-- ============ P8 ============ -->
+<section class="page">
+  <div class="ph"><div class="b">بابانوئل <span>|</span> تأمین مالی</div><div>۶. مرجع مسیرها</div></div>
+  <div class="pbody">
+    <h2><span class="chip">۶</span>مرجع مسیرها</h2><div class="rule"></div>
+
+    <table>
+      <thead><tr><th style="width:26mm">مسیر</th><th style="width:18mm">روش</th><th>کاربرد</th><th style="width:24mm">نیازمند کلید</th></tr></thead>
+      <tbody>
+        <tr><td><span class="ic">/meta</span></td><td><span class="ic">GET</span></td><td>اطلاعات سرویس، نسخه و محدودیت‌های کلید</td><td>بله</td></tr>
+        <tr><td><span class="ic">/plans</span></td><td><span class="ic">GET</span></td><td>فهرست طرح‌های قابل نمایش در محاسبه‌گر</td><td>بله</td></tr>
+        <tr><td><span class="ic">/quote</span></td><td><span class="ic">POST</span></td><td>محاسبهٔ اقساط برای یک طرح</td><td>بله</td></tr>
+      </tbody>
+    </table>
+    <p>آدرس کامل هر مسیر برابر است با <span class="ic">https://loans.noeel.ir/api/v1/open/v1</span> + مسیر جدول بالا. مسیرهای خارج از این فهرست با <span class="ic">404 route_not_found</span> پاسخ می‌گیرند.</p>
+
+    <h3>۶٫۱ قالب پاسخ موفق</h3>
+    <div class="code"><div class="cl">JSON — ساختار استاندارد همهٔ پاسخ‌ها</div><pre>{
+  "data": {
+    <span class="s">...</span>
+  },
+  "meta": {
+    "request_id": "<span class="s">0193f0f4c1e24f6a9b3a2f7d8c1e5b40</span>",
+    "api_version": "v1"
+  }
+}</pre></div>
+
+    <h3>۶٫۲ قالب پاسخ خطا</h3>
+    <div class="code"><div class="cl">JSON — ساختار خطا</div><pre>{
+  "error": {
+    "code": "validation_failed",
+    "message": "مبلغ درخواستی خارج از بازهٔ مجاز طرح است."
+  },
+  "meta": {
+    "request_id": "<span class="s">0193f0f4c1e24f6a9b3a2f7d8c1e5b40</span>",
+    "api_version": "v1"
+  }
+}</pre></div>
+    <p>پاسخ خطا همیشه کد وضعیت HTTP ناموفق (<span class="ic">4xx</span> یا <span class="ic">5xx</span>) دارد؛ بنابراین می‌توانید هم به کد وضعیت و هم به وجود کلید <span class="ic">error</span> تکیه کنید. متن <span class="ic">message</span> فارسی، کوتاه و مناسب نمایش به کاربر نهایی است؛ <span class="ic">code</span> برای منطق برنامه و شعبه‌بندی خطا ساخته شده است.</p>
+
+    <div class="ok">
+      <b>قاعدهٔ خواندن پاسخ</b>
+      هرگز فرض نکنید پاسخ موفق است؛ ابتدا کد وضعیت را بررسی کنید، سپس بدنه را باز کنید. در غیر این صورت یک پاسخ ۴۲۲ ممکن است به‌اشتباه به‌عنوان مبلغ قسط نمایش داده شود.
+    </div>
+  </div>
+  <div class="pf"><span>راهنمای API محاسبه‌گر اقساط · نسخهٔ ۱٫۰</span><span class="mid">عمومی</span><span>صفحهٔ ۸ از ۲۱</span></div>
+</section>
+
+<!-- ============ P9 ============ -->
+<section class="page">
+  <div class="ph"><div class="b">بابانوئل <span>|</span> تأمین مالی</div><div>۶٫۱ اطلاعات سرویس — GET /meta</div></div>
+  <div class="pbody">
+    <h2><span class="chip">۶٫۱</span>اطلاعات سرویس — <span class="ic" style="font-size:11pt">GET /meta</span></h2><div class="rule"></div>
+
+    <p>برای بررسی سلامت اتصال و مشاهدهٔ محدودیت‌های کلید در مرحلهٔ راه‌اندازی. این مسیر هیچ پارامتری ندارد و پاسخ آن سبک و ثابت است.</p>
+
+    <div class="code"><div class="cl">cURL</div><pre>curl -s https://loans.noeel.ir/api/v1/open/v1/meta \
+  -H "X-Api-Key: $NOEL_API_KEY"</pre></div>
+
+    <div class="code"><div class="cl">JSON — پاسخ ۲۰۰</div><pre>{
+  "data": {
+    "service": "loans",
+    "api_version": "v1",
+    "service_version": "2.18.7",
+    "plan_types": ["market", "leasing"],
+    "endpoints": {
+      "plans": "/api/v1/open/v1/plans",
+      "quote": "/api/v1/open/v1/quote",
+      "meta": "/api/v1/open/v1/meta"
+    },
+    "limits": {
+      "max_body_bytes": 4096,
+      "plans_page_size": 100,
+      "rate_limit_per_minute": 60
+    },
+    "server_time": "2026-12-07T10:20:30+00:00"
+  },
+  "meta": { "request_id": "<span class="s">...</span>", "api_version": "v1" }
+}</pre></div>
+
+    <h3>شرح فیلدها</h3>
+    <table>
+      <thead><tr><th style="width:46mm">فیلد</th><th>توضیح</th></tr></thead>
+      <tbody>
+        <tr><td><span class="ic">service</span></td><td>نام سرویس؛ همیشه <span class="ic">loans</span></td></tr>
+        <tr><td><span class="ic">api_version</span></td><td>نسخهٔ رابط؛ همیشه <span class="ic">v1</span></td></tr>
+        <tr><td><span class="ic">service_version</span></td><td>نسخهٔ منتشرشدهٔ سرویس؛ برای هم‌سنجی در گزارش خطا مفید است.</td></tr>
+        <tr><td><span class="ic">plan_types</span></td><td>نوع طرح‌های پشتیبانی‌شده: <span class="ic">market</span> (فروش اقساطی) و <span class="ic">leasing</span> (لیزینگ)</td></tr>
+        <tr><td><span class="ic">endpoints</span></td><td>مسیر نسبی سه رابط؛ مرجع صحیح به‌جای مسیرهای نوشته‌شده در کد شما</td></tr>
+        <tr><td><span class="ic">limits.max_body_bytes</span></td><td>سقف حجم بدنهٔ درخواست</td></tr>
+        <tr><td><span class="ic">limits.plans_page_size</span></td><td>تعداد طرح در هر صفحهٔ فهرست</td></tr>
+        <tr><td><span class="ic">limits.rate_limit_per_minute</span></td><td>سقف نرخ همین کلید؛ ممکن است با سقف پیش‌فرض متفاوت باشد.</td></tr>
+        <tr><td><span class="ic">server_time</span></td><td>زمان سرور به وقت UTC (ISO 8601)؛ برای تشخیص اختلاف ساعت مفید است.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <b>کاربرد در پایش</b>
+      فراخوانی دوره‌ای <span class="ic">/meta</span> (مثلاً هر ۵ دقیقه) ساده‌ترین سنجهٔ سلامت اتصال است: پاسخ ۲۰۰ یعنی شبکه، کلید، دامنه و سقف نرخ همه سالم‌اند. این فراخوانی از سهمیهٔ همان کلید کم می‌کند.
+    </div>
+  </div>
+  <div class="pf"><span>راهنمای API محاسبه‌گر اقساط · نسخهٔ ۱٫۰</span><span class="mid">عمومی</span><span>صفحهٔ ۹ از ۲۱</span></div>
+</section>
+
+<!-- ============ P10 ============ -->
+<section class="page">
+  <div class="ph"><div class="b">بابانوئل <span>|</span> تأمین مالی</div><div>۶٫۲ فهرست طرح‌ها — GET /plans</div></div>
+  <div class="pbody">
+    <h2><span class="chip">۶٫۲</span>فهرست طرح‌ها — <span class="ic" style="font-size:11pt">GET /plans</span></h2><div class="rule"></div>
+
+    <p>فهرست طرح‌هایی که مدیر بابانوئل آن‌ها را برای نمایش در محاسبه‌گر فعال کرده است. طرح غیرفعال، آرشیوشده یا خارج از حوزهٔ محاسبه‌گر در این پاسخ نمی‌آید؛ بنابراین هر مورد این فهرست قابل نمایش و قابل محاسبه است.</p>
+
+    <h3>پارامترها</h3>
+    <table>
+      <thead><tr><th style="width:32mm">پارامتر</th><th style="width:24mm">نوع</th><th style="width:22mm">پیش‌فرض</th><th>توضیح</th></tr></thead>
+      <tbody>
+        <tr><td><span class="ic">page</span></td><td>عدد صحیح</td><td><span class="ic">1</span></td><td>شمارهٔ صفحه از ۱ تا ۱۰۰؛ مقدار نامعتبر یا خارج از بازه: <span class="ic">422</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="code"><div class="cl">cURL</div><pre>curl -s "https://loans.noeel.ir/api/v1/open/v1/plans?page=1" \
+  -H "X-Api-Key: $NOEL_API_KEY"</pre></div>
+
+    <div class="code"><div class="cl">JSON — پاسخ ۲۰۰</div><pre>{
+  "data": {
+    "items": [
+      {
+        "id": "<span class="s">01j9z6c8m4v0s7r2q5t8x1b3np</span>",
+        "name": "طرح فروش اقساطی کالا",
+        "type": "market",
+        "min_amount": 50000000,
+        "max_amount": 2000000000,
+        "installments": [6, 12, 18, 24],
+        "min_interval": 1,
+        "max_interval": 1,
+        "conditions": "متن شرایط طرح؛ ممکن است خالی باشد.",
+        "documents": ["کارت ملی", "فیش حقوقی"]
+      }
+    ],
+    "page": 1,
+    "per_page": 100,
+    "total": 1
+  },
+  "meta": { "request_id": "<span class="s">...</span>", "api_version": "v1" }
+}</pre></div>
+  </div>
+  <div class="pf"><span>راهنمای API محاسبه‌گر اقساط · نسخهٔ ۱٫۰</span><span class="mid">عمومی</span><span>صفحهٔ ۱۰ از ۲۱</span></div>
+</section>
+
+<!-- ============ P10b ============ -->
+<section class="page">
+  <div class="ph"><div class="b">بابانوئل <span>|</span> تأمین مالی</div><div>۶٫۲ فهرست طرح‌ها — شرح فیلدها</div></div>
+  <div class="pbody">
+    <h2><span class="chip">۶٫۲</span>شرح فیلدهای طرح</h2><div class="rule"></div>
+    <p>هر مورد فهرست، تصویر کامل یک طرح در لحظهٔ فراخوان است: بازهٔ مبلغ، گزینه‌های تعداد قسط، فاصلهٔ مجاز اقساط، شرایط و مدارک. جدول زیر معنی هر فیلد و کاربرد آن در ساخت فرم را مشخص می‌کند.</p>
+
+    <h3>شرح فیلدها</h3>
+    <table>
+      <thead><tr><th style="width:44mm">فیلد</th><th>توضیح</th></tr></thead>
+      <tbody>
+        <tr><td><span class="ic">id</span></td><td>شناسهٔ طرح؛ ۲۶ نویسهٔ هگزادسیمال کوچک. همین مقدار در <span class="ic">/quote</span> فرستاده می‌شود.</td></tr>
+        <tr><td><span class="ic">name</span></td><td>نام نمایشی طرح برای کاربر</td></tr>
+        <tr><td><span class="ic">type</span></td><td><span class="ic">market</span> (فروش اقساطی) یا <span class="ic">leasing</span> (لیزینگ)</td></tr>
+        <tr><td><span class="ic">min_amount</span> / <span class="ic">max_amount</span></td><td>بازهٔ مجاز مبلغ درخواستی، به ریال</td></tr>
+        <tr><td><span class="ic">installments</span></td><td>گزینه‌های مجاز تعداد قسط (ماه) برای همین طرح</td></tr>
+        <tr><td><span class="ic">min_interval</span> / <span class="ic">max_interval</span></td><td>بازهٔ مجاز فاصلهٔ اقساط به ماه؛ برای <span class="ic">market</span> همیشه ۱</td></tr>
+        <tr><td><span class="ic">conditions</span></td><td>متن شرایط طرح (متن ساده، ممکن است رشتهٔ خالی باشد)</td></tr>
+        <tr><td><span class="ic">documents</span></td><td>فهرست عنوان مدارک لازم برای همان طرح</td></tr>
+      </tbody>
+    </table>
+
+    <div class="ok">
+      <b>ساخت فرم</b>
+      گزینه‌های تعداد قسط، کف و سقف مبلغ و بازهٔ فاصلهٔ اقساط را از همین پاسخ بسازید و به کاربر اجازه ندهید خارج از بازه وارد کند. سرور نیز همین محدودیت‌ها را دوباره بررسی می‌کند و در صورت تخلف پاسخ ۴۲۲ می‌دهد.
+    </div>
+
+    <h3>صفحه‌بندی و کش</h3>
+    <ul>
+      <li>تعداد صفحه‌ها از <span class="ic">total</span> و <span class="ic">per_page</span> محاسبه می‌شود؛ صفحهٔ آخر ممکن است کمتر از ۱۰۰ مورد داشته باشد.</li>
+      <li>پاسخ این مسیر را ۵ تا ۱۰ دقیقه و بر پایهٔ شناسهٔ نسخهٔ API کش کنید تا هم سرعت فرم بهتر شود و هم سهمیهٔ درخواست مصرف نشود.</li>
+      <li>اگر <span class="ic">total</span> صفر بود، محاسبه‌گر را با پیام «در حال حاضر طرحی برای نمایش وجود ندارد» غیرفعال کنید، نه با فرم خالی.</li>
+      <li>پس از دریافت ۴۲۲ مربوط به طرح، کش را باطل و فهرست را دوباره بگیرید؛ طرح حذف‌شده نباید در فرم بماند.</li>
+    </ul>
+  </div>
+  <div class="pf"><span>راهنمای API محاسبه‌گر اقساط · نسخهٔ ۱٫۰</span><span class="mid">عمومی</span><span>صفحهٔ ۱۱ از ۲۱</span></div>
+</section>
+
+<!-- ============ P11 ============ -->
+<section class="page">
+  <div class="ph"><div class="b">بابانوئل <span>|</span> تأمین مالی</div><div>۶٫۳ محاسبهٔ اقساط — POST /quote</div></div>
+  <div class="pbody">
+    <h2><span class="chip">۶٫۳</span>محاسبهٔ اقساط — <span class="ic" style="font-size:11pt">POST /quote</span></h2><div class="rule"></div>
+
+    <p>محاسبهٔ اقساط برای یک طرح و یک ورودی مشخص. محاسبه همگام (synchronous) و بدون ذخیره‌سازی است؛ پاسخ در همان فراخوانی برمی‌گردد.</p>
+
+    <div class="code"><div class="cl">cURL</div><pre>curl -s https://loans.noeel.ir/api/v1/open/v1/quote \
+  -H "X-Api-Key: $NOEL_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+        "plan_id": "01j9z6c8m4v0s7r2q5t8x1b3np",
+        "amount": 200000000,
+        "installment_count": 12,
+        "installment_interval": 1
+      }'</pre></div>
+
+    <h3>بدنهٔ درخواست</h3>
+    <table>
+      <thead><tr><th style="width:46mm">فیلد</th><th style="width:26mm">نوع</th><th style="width:18mm">الزامی</th><th>توضیح</th></tr></thead>
+      <tbody>
+        <tr><td><span class="ic">plan_id</span></td><td>رشته</td><td>بله</td><td>شناسهٔ طرح از <span class="ic">/plans</span>؛ دقیقاً ۲۶ نویسهٔ هگزادسیمال کوچک</td></tr>
+        <tr><td><span class="ic">amount</span></td><td>عدد یا رشته</td><td>بله</td><td>مبلغ درخواستی به ریال؛ ارقام فارسی و جداکنندهٔ هزارگان هم پذیرفته می‌شود</td></tr>
+        <tr><td><span class="ic">installment_count</span></td><td>عدد یا رشته</td><td>بله</td><td>تعداد قسط؛ باید یکی از مقادیر <span class="ic">installments</span> همان طرح باشد</td></tr>
+        <tr><td><span class="ic">installment_interval</span></td><td>عدد یا رشته</td><td>خیر</td><td>فاصلهٔ اقساط به ماه؛ پیش‌فرض <span class="ic">1</span></td></tr>
+      </tbody>
+    </table>
+
+    <h3>قواعد اعتبارسنجی</h3>
+    <ul>
+      <li>بدنه باید JSON معتبر و حداکثر ۴۰۹۶ بایت باشد؛ در غیر این صورت <span class="ic">413</span> یا <span class="ic">422</span>.</li>
+      <li>سرآیند <span class="ic">Content-Type: application/json</span> الزامی است؛ نبود آن: <span class="ic">415 unsupported_media_type</span>.</li>
+      <li><span class="ic">amount</span> باید داخل بازهٔ <span class="ic">min_amount</span> تا <span class="ic">max_amount</span> همان طرح باشد.</li>
+      <li><span class="ic">installment_count</span> باید در فهرست <span class="ic">installments</span> همان طرح باشد.</li>
+      <li>برای طرح <span class="ic">market</span> فاصلهٔ اقساط فقط ۱ است؛ برای <span class="ic">leasing</span> بین <span class="ic">min_interval</span> و <span class="ic">max_interval</span>.</li>
+      <li>فیلد اضافی در بدنه پذیرفته نمی‌شود؛ فقط همان چهار کلید بالا مجاز است. هر کلید ناشناخته یا کلید <span class="ic">plan_id</span> با قالب نامعتبر سبب <span class="ic">422</span> می‌شود.</li>
+      <li>طرحی که دیگر فعال یا قابل نمایش نیست: <span class="ic">422</span> با پیام «طرح در محاسبه‌گر عمومی در دسترس نیست.»</li>
+    </ul>
+
+    <div class="note">
+      <b>پذیرش قالب‌های ورودی</b>
+      <span class="ic">amount</span> می‌تواند عدد JSON یا رشته باشد؛ رشته با ارقام فارسی، جداکنندهٔ هزارگان و فاصله هم پذیرفته می‌شود. طول هر مقدار حداکثری ۶۴ نویسه است. ارسال مبلغ به تومان باعث خطای بازهٔ مجاز می‌شود؛ همیشه ریال بفرستید.
+    </div>
+  </div>
+  <div class="pf"><span>راهنمای API محاسبه‌گر اقساط · نسخهٔ ۱٫۰</span><span class="mid">عمومی</span><span>صفحهٔ ۱۲ از ۲۱</span></div>
+</section>
+
+<!-- ============ P12 ============ -->
+<section class="page">
+  <div class="ph"><div class="b">بابانوئل <span>|</span> تأمین مالی</div><div>۶٫۴ ساختار پاسخ محاسبه</div></div>
+  <div class="pbody">
+    <h2><span class="chip">۶٫۴</span>ساختار پاسخ محاسبه</h2><div class="rule"></div>
+
+    <div class="code"><div class="cl">JSON — پاسخ ۲۰۰ برای POST /quote</div><pre>{
+  "data": {
+    "plan": {
+      "id": "<span class="s">01j9z6c8m4v0s7r2q5t8x1b3np</span>", "name": "طرح فروش اقساطی کالا",
+      "type": "market", "min_amount": 50000000, "max_amount": 2000000000,
+      "installments": [6, 12, 18, 24], "min_interval": 1, "max_interval": 1,
+      "conditions": "", "documents": ["کارت ملی", "فیش حقوقی"]
+    },
+    "result": {
+      "loanAmount": 200000000,
+      "numberOfInstallments": 12,
+      "prepayment": 40000000,
+      "installmentAmount": 25300000,
+      "totalPayment": 303600000
+    }
+  },
+  "meta": { "request_id": "<span class="s">...</span>", "api_version": "v1" }
+}</pre></div>
+
+    <p>بخش <span class="ic">plan</span> همان تصویر طرح در لحظهٔ محاسبه است (هم‌ساختار با یک مورد <span class="ic">/plans</span>) تا بتوانید شرایط و مدارک همان نسخه را در کنار نتیجه نمایش دهید.</p>
+
+    <h3>فیلدهای نتیجه</h3>
+    <table>
+      <thead><tr><th style="width:52mm">فیلد</th><th style="width:24mm">واحد</th><th>توضیح</th></tr></thead>
+      <tbody>
+        <tr><td><span class="ic">loanAmount</span></td><td>ریال</td><td>مبلغ تسهیلات؛ برابر با مبلغ درخواستی پذیرفته‌شده</td></tr>
+        <tr><td><span class="ic">numberOfInstallments</span></td><td>ماه</td><td>تعداد قسط تأییدشده</td></tr>
+        <tr><td><span class="ic">prepayment</span></td><td>ریال</td><td>پیش‌پرداخت یا سهم نقدی خریدار</td></tr>
+        <tr><td><span class="ic">installmentAmount</span></td><td>ریال</td><td>مبلغ هر قسط</td></tr>
+        <tr><td><span class="ic">totalPayment</span></td><td>ریال</td><td>جمع اقساط، بدون پیش‌پرداخت</td></tr>
+      </tbody>
+    </table>
+
+    <h3>نکات تفسیر نتیجه</h3>
+    <ul>
+      <li>همهٔ مبالغ عدد صحیح ریال‌اند؛ برای نمایش، جداکنندهٔ هزارگان اضافه و در صورت نیاز به تومان تقسیم بر ۱۰ تبدیل شود.</li>
+      <li><span class="ic">totalPayment</span> پیش‌پرداخت را شامل نمی‌شود؛ مبلغ کل تعهد مشتری برابر <span class="ic">prepayment + totalPayment</span> است.</li>
+      <li>در طرح‌های <span class="ic">leasing</span> پیش‌پرداخت همان سهم نقدی خریدار است و مبلغ اقساط بر پایهٔ باقی‌ماندهٔ مبلغ محاسبه می‌شود.</li>
+      <li>اعداد نمونهٔ این سند جنبهٔ آموزشی دارند؛ مقدار واقعی همیشه بر پایهٔ تنظیمات نسخهٔ فعال طرح محاسبه می‌شود.</li>
+      <li>برای یک ورودی یکسان، تا زمانی که تنظیمات طرح تغییر نکرده باشد، نتیجه ثابت است؛ تغییری که نرخ یا پیش‌پرداخت را عوض کند، در فراخوانی بعدی بازتاب می‌یابد.</li>
+    </ul>
+
+    <div class="warn">
+      <b>متن اجباری زیر محاسبه‌گر</b>
+      نتیجهٔ محاسبه سند مالی یا تعهدآور نیست. عبارت زیر باید زیر محاسبه‌گر نمایش داده شود: «این محاسبه تقریبی است و مبلغ نهایی در قرارداد و بر اساس تنظیمات جاری طرح مشخص می‌شود.»
+    </div>
+  </div>
+  <div class="pf"><span>راهنمای API محاسبه‌گر اقساط · نسخهٔ ۱٫۰</span><span class="mid">عمومی</span><span>صفحهٔ ۱۳ از ۲۱</span></div>
+</section>
+
+<!-- ============ P13 ============ -->
+<section class="page">
+  <div class="ph"><div class="b">بابانوئل <span>|</span> تأمین مالی</div><div>۷. کدهای خطا و رفتار بازیابی</div></div>
+  <div class="pbody">
+    <h2><span class="chip">۷</span>کدهای خطا و رفتار بازیابی</h2><div class="rule"></div>
+
+    <table>
+      <thead><tr><th style="width:16mm">کد</th><th style="width:44mm"><span class="ic">error.code</span></th><th>معنی</th><th style="width:20mm">تلاش دوباره</th></tr></thead>
+      <tbody>
+        <tr><td>401</td><td><span class="ic">api_key_required</span></td><td>سرآیند <span class="ic">X-Api-Key</span> ارسال نشده است.</td><td>خیر</td></tr>
+        <tr><td>401</td><td><span class="ic">api_key_invalid</span></td><td>کلید نادرست یا باطل است؛ کلید تازه لازم است.</td><td>خیر</td></tr>
+        <tr><td>403</td><td><span class="ic">origin_not_allowed</span></td><td>دامنهٔ فراخوان در فهرست مجاز این کلید نیست.</td><td>خیر</td></tr>
+        <tr><td>404</td><td><span class="ic">route_not_found</span></td><td>مسیر اشتباه است؛ مسیرها را از <span class="ic">/meta</span> بردارید.</td><td>خیر</td></tr>
+        <tr><td>405</td><td><span class="ic">method_not_allowed</span></td><td>روش درخواست اشتباه است؛ سرآیند <span class="ic">Allow</span> روش‌های مجاز را می‌دهد.</td><td>خیر</td></tr>
+        <tr><td>413</td><td><span class="ic">request_too_large</span></td><td>بدنهٔ درخواست بیش از ۴۰۹۶ بایت است.</td><td>خیر</td></tr>
+        <tr><td>415</td><td><span class="ic">unsupported_media_type</span></td><td><span class="ic">Content-Type: application/json</span> ارسال نشده است.</td><td>خیر</td></tr>
+        <tr><td>422</td><td><span class="ic">validation_failed</span></td><td>طرح یا ورودی معتبر نیست؛ متن <span class="ic">message</span> برای نمایش به کاربر مناسب است.</td><td>خیر</td></tr>
+        <tr><td>429</td><td><span class="ic">rate_limit_exceeded</span></td><td>سقف نرخ کلید؛ پس از <span class="ic">Retry-After</span> دوباره تلاش کنید.</td><td>پس از انتظار</td></tr>
+        <tr><td>500</td><td><span class="ic">internal_error</span></td><td>خطای موقت سرویس؛ با <span class="ic">request_id</span> به پشتیبانی اطلاع دهید.</td><td>حداکثر یک بار</td></tr>
+        <tr><td>503</td><td><span class="ic">partner_api_disabled</span></td><td>دسترسی API برای سامانه‌های بیرونی خاموش است.</td><td>خیر</td></tr>
+      </tbody>
+    </table>
+
+    <h3>۷٫۱ پیام مناسب برای کاربر نهایی</h3>
+    <table>
+      <thead><tr><th style="width:26mm">کد</th><th>پیام پیشنهادی در رابط کاربری</th></tr></thead>
+      <tbody>
+        <tr><td>401 / 403</td><td>«ارتباط محاسبه‌گر برقرار نیست. لطفاً با پشتیبانی تماس بگیرید.» (خطای پیکربندی، نه کاربر)</td></tr>
+        <tr><td>422</td><td>نمایش مستقیم <span class="ic">error.message</span>؛ برای کاربر قابل فهم است.</td></tr>
+        <tr><td>429</td><td>«تعداد درخواست‌ها زیاد است؛ چند لحظه بعد دوباره تلاش کنید.»</td></tr>
+        <tr><td>5xx</td><td>«محاسبه در حال حاضر ممکن نیست؛ بعداً دوباره تلاش کنید.» همراه با ثبت <span class="ic">request_id</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <b>ثبت خطا</b>
+      در گزارش خطای سمت خود این چهار مقدار را ذخیره کنید: کد وضعیت، <span class="ic">error.code</span>، <span class="ic">meta.request_id</span> و زمان درخواست. با همین مجموعه، ردیابی درخواست در سمت بابانوئل در چند دقیقه انجام می‌شود. کلید API و بدنهٔ کامل درخواست را در گزارش‌ها ذخیره نکنید.
+    </div>
+  </div>
+  <div class="pf"><span>راهنمای API محاسبه‌گر اقساط · نسخهٔ ۱٫۰</span><span class="mid">عمومی</span><span>صفحهٔ ۱۴ از ۲۱</span></div>
+</section>
+
+<!-- ============ P14 ============ -->
+<section class="page">
+  <div class="ph"><div class="b">بابانوئل <span>|</span> تأمین مالی</div><div>۸. نمونه‌کدهای آماده</div></div>
+  <div class="pbody">
+    <h2><span class="chip">۸</span>نمونه‌کدهای آماده</h2><div class="rule"></div>
+
+    <p>نمونه‌های زیر فراخوان سرور به سرور را نشان می‌دهند؛ کلید از متغیر محیطی خوانده می‌شود و هرگز در کد نوشته نمی‌شود.</p>
+
+    <div class="code"><div class="cl">PHP — بدون وابستگی، با cURL</div><pre>$ch = curl_init('https://loans.noeel.ir/api/v1/open/v1/quote');
+curl_setopt_array($ch, [
+    CURLOPT_POST           => true,
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_CONNECTTIMEOUT => 3,
+    CURLOPT_TIMEOUT        => 10,
+    CURLOPT_HTTPHEADER     => [
+        'Content-Type: application/json',
+        'X-Api-Key: ' . getenv('NOEL_API_KEY'),
+    ],
+    CURLOPT_POSTFIELDS     => json_encode([
+        'plan_id'              => $planId,
+        'amount'               => 200000000,
+        'installment_count'    => 12,
+        'installment_interval' => 1,
+    ], JSON_UNESCAPED_UNICODE),
+]);
+
+$raw    = (string) curl_exec($ch);
+$status = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+curl_close($ch);
+
+$body = json_decode($raw, true);
+
+if ($status === 200) {
+    $installment = $body['data']['result']['installmentAmount'];
+    $prepayment  = $body['data']['result']['prepayment'];
+} else {
+    $message   = $body['error']['message'] ?? 'محاسبه در دسترس نیست.';
+    $requestId = $body['meta']['request_id'] ?? '';
+    error_log('quote failed: ' . $status . ' ' . ($body['error']['code'] ?? '') . ' ' . $requestId);
+}</pre></div>
+
+    <div class="code"><div class="cl">Node.js 18+ — fetch بومی</div><pre>const res = await fetch('https://loans.noeel.ir/api/v1/open/v1/quote', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'X-Api-Key': process.env.NOEL_API_KEY
+  },
+  body: JSON.stringify({
+    plan_id: planId,
+    amount: 200000000,
+    installment_count: 12,
+    installment_interval: 1
+  })
+});
+
+const payload = await res.json();
+if (!res.ok) {
+  throw new Error(`${res.status} ${payload.error?.code}: ${payload.error?.message}`);
+}
+
+const { installmentAmount, prepayment, totalPayment } = payload.data.result;</pre></div>
+  </div>
+  <div class="pf"><span>راهنمای API محاسبه‌گر اقساط · نسخهٔ ۱٫۰</span><span class="mid">عمومی</span><span>صفحهٔ ۱۵ از ۲۱</span></div>
+</section>
+
+<!-- ============ P15 ============ -->
+<section class="page">
+  <div class="ph"><div class="b">بابانوئل <span>|</span> تأمین مالی</div><div>۸. نمونه‌کدهای آماده (ادامه)</div></div>
+  <div class="pbody">
+    <h2><span class="chip">۸</span>نمونه‌کدهای آماده — ادامه</h2><div class="rule"></div>
+
+    <div class="code"><div class="cl">WordPress — با wp_remote_post (کلید در wp-config.php)</div><pre>// wp-config.php (خارج از مخزن قالب و افزونه‌ها)
+define('NOEL_API_KEY', 'nk_live_<span class="s">...</span>');
+
+// در قالب یا افزونه
+$response = wp_remote_post('https://loans.noeel.ir/api/v1/open/v1/quote', [
+    'timeout' => 10,
+    'headers' => [
+        'Content-Type' => 'application/json',
+        'X-Api-Key'    => NOEL_API_KEY,
+    ],
+    'body' => wp_json_encode([
+        'plan_id'              => $plan_id,
+        'amount'               => 200000000,
+        'installment_count'    => 12,
+        'installment_interval' => 1,
+    ]),
+]);
+
+if (is_wp_error($response)) {
+    return new WP_Error('noel_api', $response->get_error_message());
+}
+
+$status  = wp_remote_retrieve_response_code($response);
+$payload = json_decode(wp_remote_retrieve_body($response), true);
+
+if (200 !== $status) {
+    return new WP_Error(
+        'noel_api_' . $status,
+        $payload['error']['message'] ?? 'محاسبه در دسترس نیست.'
+    );
+}
+
+$installment = (int) $payload['data']['result']['installmentAmount'];</pre></div>
+
+    <div class="code"><div class="cl">Python 3 — requests</div><pre>import os
+import requests
+
+resp = requests.post(
+    'https://loans.noeel.ir/api/v1/open/v1/quote',
+    headers={'X-Api-Key': os.environ['NOEL_API_KEY']},
+    json={
+        'plan_id': '01j9z6c8m4v0s7r2q5t8x1b3np',
+        'amount': 200000000,
+        'installment_count': 12,
+        'installment_interval': 1,
+    },
+    timeout=(3, 10),
+)
+
+payload = resp.json()
+if resp.status_code != 200:
+    raise RuntimeError(payload['error']['message'])
+
+installment = payload['data']['result']['installmentAmount']</pre></div>
+
+    <div class="note">
+      <b>کش فهرست طرح‌ها در وردپرس</b>
+      برای <span class="ic">/plans</span> از Transient با عمر ۱۰ دقیقه استفاده کنید تا هم سرعت صفحه بهتر شود و هم سهمیهٔ درخواست مصرف نشود: <span class="ic">get_transient('noel_plans')</span> و در صورت نبود، فراخوانی و <span class="ic">set_transient</span>.
+    </div>
+  </div>
+  <div class="pf"><span>راهنمای API محاسبه‌گر اقساط · نسخهٔ ۱٫۰</span><span class="mid">عمومی</span><span>صفحهٔ ۱۶ از ۲۱</span></div>
+</section>
+
+<!-- ============ P16 ============ -->
+<section class="page">
+  <div class="ph"><div class="b">بابانوئل <span>|</span> تأمین مالی</div><div>۹. جریان پیاده‌سازی</div></div>
+  <div class="pbody">
+    <h2><span class="chip">۹</span>جریان پیاده‌سازی در سامانهٔ همکار</h2><div class="rule"></div>
+
+    <table>
+      <thead><tr><th style="width:14mm">گام</th><th style="width:52mm">اقدام</th><th>خروجی و معیار پذیرش</th></tr></thead>
+      <tbody>
+        <tr><td class="c">۱</td><td>دریافت کلید و ثبت دامنه</td><td>کلید در متغیر محیطی سرور قرار گرفته و دامنهٔ سایت در فهرست مجاز ثبت شده است.</td></tr>
+        <tr><td class="c">۲</td><td>فراخوانی <span class="ic">/meta</span></td><td>پاسخ ۲۰۰ با <span class="ic">service_version</span> و <span class="ic">rate_limit_per_minute</span>؛ اتصال شبکه و کلید تأیید می‌شود.</td></tr>
+        <tr><td class="c">۳</td><td>دریافت فهرست طرح‌ها</td><td>پاسخ ۲۰۰ و ساخت فرم بر پایهٔ <span class="ic">installments</span>، بازهٔ مبلغ و بازهٔ فاصلهٔ اقساط.</td></tr>
+        <tr><td class="c">۴</td><td>پیاده‌سازی محاسبه</td><td>ارسال <span class="ic">/quote</span> با تغییر ورودی و نمایش سه عدد: قسط، پیش‌پرداخت، جمع اقساط.</td></tr>
+        <tr><td class="c">۵</td><td>مدیریت خطا</td><td>شعبه‌بندی بر اساس کد وضعیت و <span class="ic">error.code</span>، نمایش پیام فارسی، ثبت <span class="ic">request_id</span>.</td></tr>
+        <tr><td class="c">۶</td><td>کنترل مصرف</td><td>کاهش فراخوان با debounce، کش فهرست، احترام به <span class="ic">Retry-After</span> در ۴۲۹.</td></tr>
+        <tr><td class="c">۷</td><td>آزمون پذیرش</td><td>اجرای چک‌لیست بند ۱۰ روی محیط آزمون و سپس محیط عملیاتی.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>۹٫۱ توالی فراخوان‌ها</h3>
+    <div class="flow">
+      <div class="n"><b>۱</b>کلید و دامنه</div><div class="a">←</div>
+      <div class="n"><b>۲</b><span class="ic">GET /meta</span></div><div class="a">←</div>
+      <div class="n"><b>۳</b><span class="ic">GET /plans</span></div><div class="a">←</div>
+      <div class="n hi"><b>۴</b><span class="ic">POST /quote</span></div><div class="a">←</div>
+      <div class="n"><b>۵</b>نمایش نتیجه</div>
+    </div>
+
+    <h3>۹٫۲ رفتار رابط کاربری پیشنهادی</h3>
+    <ul>
+      <li>تا زمانی که فهرست طرح‌ها نرسیده است، فرم را در حالت غیرفعال با نشانگر بارگذاری نشان دهید.</li>
+      <li>هنگام فراخوان محاسبه، دکمه را قفل و نشانگر بارگذاری نمایش دهید؛ پاسخ معمولاً کمتر از یک ثانیه می‌رسد.</li>
+      <li>هر پاسخ جدید، پاسخ قبلی را جایگزین کند؛ پاسخ‌های دیررس (out-of-order) را با شمارندهٔ درخواست نادیده بگیرید.</li>
+      <li>مبلغ قسط را با جداکنندهٔ هزارگان و واحد ریال نمایش دهید و جمع تعهد (<span class="ic">prepayment + totalPayment</span>) را جدا نشان دهید.</li>
+      <li>متن اجباری بند ۶٫۴ را همیشه زیر نتیجه نگه دارید، نه فقط در حالت خطا.</li>
+    </ul>
+
+    <div class="ok">
+      <b>آزمون سریع پیش از تحویل به کاربران</b>
+      یک فراخوان <span class="ic">/plans</span>، یک فراخوان <span class="ic">/quote</span> با ورودی معتبر و یک فراخوان با مبلغ خارج از بازه. اگر پاسخ‌ها به‌ترتیب ۲۰۰، ۲۰۰ و ۴۲۲ بودند و پیام فارسی خطا در رابط نمایش داده شد، یکپارچه‌سازی از نظر عملکردی کامل است.
+    </div>
+  </div>
+  <div class="pf"><span>راهنمای API محاسبه‌گر اقساط · نسخهٔ ۱٫۰</span><span class="mid">عمومی</span><span>صفحهٔ ۱۷ از ۲۱</span></div>
+</section>
+
+<!-- ============ P17 ============ -->
+<section class="page">
+  <div class="ph"><div class="b">بابانوئل <span>|</span> تأمین مالی</div><div>۱۰. چک‌لیست پیش از بهره‌برداری</div></div>
+  <div class="pbody">
+    <h2><span class="chip">۱۰</span>چک‌لیست پیش از بهره‌برداری</h2><div class="rule"></div>
+
+    <p>هر بند باید روی محیطی که به محیط عملیاتی شباهت دارد (شبکه، پروکسی و تنظیمات سرور یکسان) تأیید شود.</p>
+
+    <table>
+      <thead><tr><th style="width:12mm">#</th><th style="width:62mm">بند</th><th>معیار پذیرش</th></tr></thead>
+      <tbody>
+        <tr><td class="c">۱</td><td>کلید در محل امن</td><td>کلید در متغیر محیطی یا سامانهٔ راز است؛ در مخزن کد، باندل فرانت‌اند و لاگ‌ها وجود ندارد.</td></tr>
+        <tr><td class="c">۲</td><td>اتصال پایه</td><td><span class="ic">GET /meta</span> کد ۲۰۰ و <span class="ic">service = loans</span> برمی‌گرداند.</td></tr>
+        <tr><td class="c">۳</td><td>فهرست طرح‌ها</td><td><span class="ic">GET /plans</span> کد ۲۰۰ و حداقل یک طرح با <span class="ic">installments</span> غیرخالی.</td></tr>
+        <tr><td class="c">۴</td><td>محاسبهٔ معتبر</td><td><span class="ic">POST /quote</span> کد ۲۰۰ و هر سه مبلغ مثبت و منطقی.</td></tr>
+        <tr><td class="c">۵</td><td>اعتبارسنجی ورودی</td><td>مبلغ خارج از بازه و تعداد قسط نامجاز کد ۴۲۲ و پیام فارسی می‌دهد.</td></tr>
+        <tr><td class="c">۶</td><td>خطای احراز هویت</td><td>کلید غلط کد ۴۰۱ و پیام مناسب می‌دهد و هیچ مبلغی نمایش داده نمی‌شود.</td></tr>
+        <tr><td class="c">۷</td><td>خطای دامنه (الگوی مرورگری)</td><td>درخواست از دامنهٔ غیرمجاز کد ۴۰۳ می‌گیرد و preflight رد می‌شود.</td></tr>
+        <tr><td class="c">۸</td><td>سقف نرخ</td><td>عبور عمدی از سقف کد ۴۲۹ و <span class="ic">Retry-After</span> می‌دهد و رابط پیام انتظار نشان می‌دهد.</td></tr>
+        <tr><td class="c">۹</td><td>تایم‌اوت</td><td>تایم‌اوت اتصال و خواندن در کد تنظیم شده و خطای شبکه به پیام کاربر تبدیل می‌شود.</td></tr>
+        <tr><td class="c">۱۰</td><td>ثبت خطا</td><td>کد وضعیت، <span class="ic">error.code</span>، <span class="ic">request_id</span> و زمان در گزارش ثبت می‌شود؛ کلید ثبت نمی‌شود.</td></tr>
+        <tr><td class="c">۱۱</td><td>متن اجباری</td><td>عبارت هشدار زیر محاسبه‌گر در همهٔ حالت‌ها نمایش داده می‌شود.</td></tr>
+        <tr><td class="c">۱۲</td><td>رفتار مرورگر</td><td>در موبایل و دسکتاپ، نمایش اعداد و راست‌به‌چپ بودن متن‌ها بررسی شده است.</td></tr>
+        <tr><td class="c">۱۳</td><td>آمادهٔ عملیات</td><td>مسیر تماس با پشتیبانی و رویهٔ اعلام خرابی برای تیم عملیات مستند شده است.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="warn">
+      <b>پیش از انتشار عمومی</b>
+      تا زمانی که بندهای ۱ تا ۶ تأیید نشده‌اند، محاسبه‌گر را برای کاربران واقعی فعال نکنید. خطای احراز هویت یا دامنه در محیط عملیاتی به‌صورت خطای کاربری دیده می‌شود و بازخورد نادرست ایجاد می‌کند.
+    </div>
+  </div>
+  <div class="pf"><span>راهنمای API محاسبه‌گر اقساط · نسخهٔ ۱٫۰</span><span class="mid">عمومی</span><span>صفحهٔ ۱۸ از ۲۱</span></div>
+</section>
+
+<!-- ============ P18 ============ -->
+<section class="page">
+  <div class="ph"><div class="b">بابانوئل <span>|</span> تأمین مالی</div><div>۱۱. پایداری، پایش و پشتیبانی</div></div>
+  <div class="pbody">
+    <h2><span class="chip">۱۱</span>پایداری، پایش و پشتیبانی</h2><div class="rule"></div>
+
+    <h3>۱۱٫۱ سیاست تلاش دوباره</h3>
+    <table>
+      <thead><tr><th style="width:40mm">وضعیت</th><th style="width:44mm">اقدام</th><th>توضیح</th></tr></thead>
+      <tbody>
+        <tr><td>خطای شبکه یا تایم‌اوت</td><td>حداکثر یک بار، پس از ۱ تا ۲ ثانیه</td><td>فراخوان بدون اثر جانبی است؛ تکرار بی‌خطر است.</td></tr>
+        <tr><td><span class="ic">500</span></td><td>حداکثر یک بار، پس از ۲ ثانیه</td><td>در صورت تکرار، خطا را به کاربر نشان دهید و <span class="ic">request_id</span> را ثبت کنید.</td></tr>
+        <tr><td><span class="ic">429</span></td><td>پس از <span class="ic">Retry-After</span>، یک بار</td><td>تکرار فوری، پنجرهٔ بعد را هم مصرف می‌کند.</td></tr>
+        <tr><td><span class="ic">4xx</span> دیگر</td><td>بدون تکرار</td><td>خطای پیکربندی یا ورودی است و با تکرار رفع نمی‌شود.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>۱۱٫۲ سنجه‌های پیشنهادی پایش</h3>
+    <ul>
+      <li><strong>نرخ خطا:</strong> نسبت پاسخ‌های غیر ۲۰۰ به کل فراخوان‌ها؛ آستانهٔ هشدار ۵٪ در پنجرهٔ ۱۵ دقیقه.</li>
+      <li><strong>زمان پاسخ:</strong> صدک ۹۵ زمان فراخوان <span class="ic">/quote</span>؛ آستانهٔ هشدار ۲ ثانیه.</li>
+      <li><strong>مصرف سهمیه:</strong> نزدیک شدن <span class="ic">X-RateLimit-Remaining</span> به صفر به‌طور مکرر.</li>
+      <li><strong>شکست پیوستهٔ احراز:</strong> هر ۴۰۱ یا ۴۰۳ نشانهٔ کلید یا دامنهٔ نادرست است و باید فوراً بررسی شود.</li>
+    </ul>
+
+    <h3>۱۱٫۳ پشتیبانی و ارتباط</h3>
+    <p>در هر گزارش، این چهار قلم را ذکر کنید: مسیر فراخوانی، زمان دقیق (با منطقهٔ زمانی)، کد وضعیت و <span class="ic">meta.request_id</span>. اگر خطا در سمت شما رخ داده است، کد وضعیت و متن کامل بدنهٔ پاسخ را هم بفرستید. تغییر تنظیمات طرح، صدور و ابطال کلید و بازبینی سقف نرخ فقط از طریق تیم فنی بابانوئل انجام می‌شود.</p>
+
+    <h2 style="margin-top:6mm"><span class="chip">۱۲</span>الزامات امنیتی</h2><div class="rule"></div>
+
+    <ul>
+      <li>کلید API شناسهٔ سامانه شماست؛ آن را مانند گذرواژهٔ سرور محافظت کنید.</li>
+      <li>کلید را در کد سمت مرورگرِ عمومی، مخزن کد، بستهٔ نصب، نقشهٔ منبع (source map) و گزارش خطا قرار ندهید.</li>
+      <li>در لاگ‌ها مقدار سرآیند <span class="ic">X-Api-Key</span> را ماسک کنید و بدنهٔ کامل درخواست را ذخیره نکنید.</li>
+      <li>دامنه‌های مجاز را دقیق اعلام کنید؛ دامنهٔ آزمایشی و پیش‌نمایش را در فهرست عملیاتی نگه ندارید.</li>
+      <li>در صورت مشاهدهٔ مصرف غیرمنتظره، کلید را باطل و کلید تازه درخواست کنید؛ ابطال فوری است و نیازی به توقف سرویس ندارد.</li>
+      <li>ترافیک را فقط روی HTTPS بفرستید؛ گواهی سرور خود را معتبر نگه دارید و بازبینی گواهی را غیرفعال نکنید.</li>
+    </ul>
+  </div>
+  <div class="pf"><span>راهنمای API محاسبه‌گر اقساط · نسخهٔ ۱٫۰</span><span class="mid">عمومی</span><span>صفحهٔ ۱۹ از ۲۱</span></div>
+</section>
+
+<!-- ============ P19 ============ -->
+<section class="page">
+  <div class="ph"><div class="b">بابانوئل <span>|</span> تأمین مالی</div><div>۱۳. نسخه‌بندی و ۱۴. عیب‌یابی</div></div>
+  <div class="pbody">
+    <h2><span class="chip">۱۳</span>نسخه‌بندی و سیاست تغییر</h2><div class="rule"></div>
+
+    <table>
+      <thead><tr><th style="width:40mm">نوع تغییر</th><th style="width:26mm">اثر بر مصرف‌کننده</th><th>رویه</th></tr></thead>
+      <tbody>
+        <tr><td>افزودن فیلد به پاسخ</td><td>بدون اثر</td><td>ممکن است در هر زمان منتشر شود؛ فیلدهای ناشناخته را نادیده بگیرید.</td></tr>
+        <tr><td>افزودن پارامتر اختیاری</td><td>بدون اثر</td><td>در همان نسخهٔ <span class="ic">v1</span> منتشر می‌شود.</td></tr>
+        <tr><td>تغییر معنی فیلد یا حذف فیلد</td><td>ناسازگار</td><td>فقط در نسخهٔ جدید (<span class="ic">v2</span>) با مسیر مستقل و اطلاع قبلی.</td></tr>
+        <tr><td>تغییر قاعدهٔ اعتبارسنجی</td><td>احتمال خطای ۴۲۲</td><td>با اطلاع قبلی و بازهٔ هم‌زیستی دو نسخهٔ طرح، از مسیر تنظیمات طرح.</td></tr>
+        <tr><td>تغییر سقف نرخ یا دامنه</td><td>نیازمند هماهنگی</td><td>با اعلام و توافق قبلی؛ بدون تغییر کد سامانهٔ همکار اعمال می‌شود.</td></tr>
+      </tbody>
+    </table>
+    <p>نسخهٔ رابط در مسیر (<span class="ic">/api/v1/</span>) و در سرآیند <span class="ic">X-Noel-Api-Version</span> قابل تشخیص است. هنگام انتشار <span class="ic">v2</span>، نسخهٔ <span class="ic">v1</span> برای بازهٔ مهاجرت توافق‌شده فعال می‌ماند.</p>
+
+    <h2 style="margin-top:5mm"><span class="chip">۱۴</span>عیب‌یابی</h2><div class="rule"></div>
+
+    <table>
+      <thead><tr><th style="width:52mm">نشانه</th><th style="width:44mm">علت احتمالی</th><th>اقدام</th></tr></thead>
+      <tbody>
+        <tr><td>۴۰۱ <span class="ic">api_key_required</span></td><td>سرآیند ارسال نشده یا نام آن غلط است</td><td>نام سرآیند را <span class="ic">X-Api-Key</span> بررسی کنید؛ در وردپرس سرآیندها به‌صورت آرایه ارسال شوند.</td></tr>
+        <tr><td>۴۰۱ <span class="ic">api_key_invalid</span></td><td>کلید باطل، جابه‌جا یا همراه فاصله</td><td>کلید را بدون فاصله و نقل‌قول اضافه بفرستید؛ در صورت تردید، کلید تازه درخواست کنید.</td></tr>
+        <tr><td>۴۰۳ <span class="ic">origin_not_allowed</span></td><td>دامنهٔ فراخوان ثبت نشده یا با <span class="ic">www</span> متفاوت است</td><td>دامنهٔ دقیق (با یا بدون <span class="ic">www</span>) را اعلام کنید تا ثبت شود.</td></tr>
+        <tr><td>۴۱۵</td><td><span class="ic">Content-Type</span> تنظیم نشده</td><td>سرآیند <span class="ic">application/json</span> را اضافه کنید؛ در فرم‌های HTML از <span class="ic">fetch</span> استفاده کنید.</td></tr>
+        <tr><td>۴۲۲ «طرح در دسترس نیست»</td><td>طرح غیرفعال، آرشیو یا حذف شده</td><td>فهرست را دوباره از <span class="ic">/plans</span> بگیرید و طرح را از فرم بردارید.</td></tr>
+        <tr><td>۴۲۲ «مبلغ خارج از بازه»</td><td>ارسال به تومان یا خارج از بازهٔ طرح</td><td>مبلغ را به ریال و داخل <span class="ic">min_amount</span> تا <span class="ic">max_amount</span> بفرستید.</td></tr>
+        <tr><td>۴۲۹ پشت‌سرهم</td><td>فراخوان با هر نویسه یا حلقهٔ تکرار</td><td>debounce، کش فهرست و احترام به <span class="ic">Retry-After</span> را اعمال کنید.</td></tr>
+        <tr><td>۵۰۳ <span class="ic">partner_api_disabled</span></td><td>دسترسی این رابط در سمت بابانوئل خاموش است</td><td>با پشتیبانی تماس بگیرید؛ فعال‌سازی از سمت ما انجام می‌شود.</td></tr>
+        <tr><td>پاسخ CORS در مرورگر نیست</td><td>دامنهٔ ثبت‌نشده یا هدر سفارشی اضافه</td><td>فقط سرآیندهای مجاز را بفرستید و دامنه را اعلام کنید.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pf"><span>راهنمای API محاسبه‌گر اقساط · نسخهٔ ۱٫۰</span><span class="mid">عمومی</span><span>صفحهٔ ۲۰ از ۲۱</span></div>
+</section>
+
+<!-- ============ P20 ============ -->
+<section class="page">
+  <div class="ph"><div class="b">بابانوئل <span>|</span> تأمین مالی</div><div>۱۵. فعال‌سازی · ۱۶. تغییرات و واژه‌نامه</div></div>
+  <div class="pbody">
+    <h2><span class="chip">۱۵</span>فعال‌سازی و تحویل</h2><div class="rule"></div>
+
+    <p>سه گام تا فعال شدن دسترسی سامانهٔ همکار:</p>
+    <table>
+      <thead><tr><th style="width:14mm">گام</th><th style="width:70mm">کار</th><th>مسئول</th></tr></thead>
+      <tbody>
+        <tr><td class="c">۱</td><td>اعلام دامنهٔ دقیق سایت (با یا بدون <span class="ic">www</span>) و الگوی فراخوان (سرور به سرور یا مرورگر)</td><td>تیم فنی همکار</td></tr>
+        <tr><td class="c">۲</td><td>صدور کلید با دامنه‌های اعلام‌شده و سقف نرخ توافق‌شده</td><td>تیم فنی بابانوئل</td></tr>
+        <tr><td class="c">۳</td><td>تحویل امن کلید و تأیید <span class="ic">GET /meta</span> با کد ۲۰۰</td><td>هر دو طرف</td></tr>
+      </tbody>
+    </table>
+    <p>پس از گام ۳، دسترسی فعال است و آزمون‌های چک‌لیست بند ۱۰ قابل اجراست. هر تغییر بعدی در دامنه یا سقف نرخ، با همان رویه و بدون تغییر کد انجام می‌شود.</p>
+
+    <h2 style="margin-top:5mm"><span class="chip">۱۶</span>تاریخچهٔ تغییرات</h2><div class="rule"></div>
+    <table>
+      <thead><tr><th style="width:32mm">تاریخ</th><th style="width:20mm">نسخه</th><th>تغییر</th></tr></thead>
+      <tbody>
+        <tr><td>۱۶ آذر ۱۴۰۵<br><span class="ic">2026-12-07</span></td><td>v1</td><td>انتشار اولیهٔ رابط محاسبه‌گر برای سامانه‌های بیرونی: سه مسیر <span class="ic">/meta</span>، <span class="ic">/plans</span> و <span class="ic">/quote</span>، احراز هویت با کلید، CORS و سقف نرخ.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>واژه‌نامه</h3>
+    <table>
+      <thead><tr><th style="width:44mm">اصطلاح</th><th>معنی در این سند</th></tr></thead>
+      <tbody>
+        <tr><td>طرح</td><td>قالب محاسبه با تنظیمات مشخص (نرخ، پیش‌پرداخت، تعداد و فاصلهٔ اقساط) که در پنل بابانوئل تعریف و منتشر می‌شود.</td></tr>
+        <tr><td><span class="ic">market</span></td><td>طرح فروش اقساطی کالا؛ فاصلهٔ اقساط همیشه یک ماه است.</td></tr>
+        <tr><td><span class="ic">leasing</span></td><td>طرح لیزینگ؛ فاصلهٔ اقساط در بازهٔ مجاز طرح انتخاب می‌شود و پیش‌پرداخت همان سهم نقدی خریدار است.</td></tr>
+        <tr><td>پیش‌پرداخت</td><td>مبلغی که خریدار پیش از شروع اقساط می‌پردازد.</td></tr>
+        <tr><td><span class="ic">totalPayment</span></td><td>جمع مبلغ اقساط، بدون احتساب پیش‌پرداخت.</td></tr>
+        <tr><td>مبدأ (<span class="ic">Origin</span>)</td><td>طرح و دامنهٔ کامل صفحهٔ فراخوان‌کننده، مانند <span class="ic">https://example.com</span>، بدون مسیر.</td></tr>
+        <tr><td><span class="ic">request_id</span></td><td>شناسهٔ یکتای هر فراخوان که سرویس تولید می‌کند و مبنای ردیابی در پشتیبانی است.</td></tr>
+        <tr><td>سقف نرخ</td><td>حداکثر تعداد درخواست مجاز یک کلید در هر دقیقه.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <b>پایان سند</b>
+      این سند بخشی از مستندات رسمی یکپارچه‌سازی است. در صورت تعارض میان این متن و رفتار مشاهده‌شدهٔ سرویس، پاسخ زندهٔ <span class="ic">/meta</span> و اعلام رسمی تیم فنی بابانوئل ملاک است.
+    </div>
+  </div>
+  <div class="pf"><span>راهنمای API محاسبه‌گر اقساط · نسخهٔ ۱٫۰</span><span class="mid">عمومی</span><span>صفحهٔ ۲۱ از ۲۱</span></div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+# Webalizer V2.23-08 Incremental Data - 10/28/2026 18:00:22
+2026 10 28 18 0 22
+141 126 6 10 2 5 947843 85 24 0
+2 3 40 1 28
+14 13 164963 2 5 3
+0 0 0 0 0 0
+0 0 0 0 0 0
+6 6 159665 2 1 1
+0 0 0 0 0 0
+11 11 31812 1 11 5
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+7 7 30788 1 7 3
+6 6 1536 1 6 3
+53 45 388057 3 13 6
+0 0 0 0 0 0
+0 0 0 0 0 0
+1 1 256 1 1 1
+0 0 0 0 0 0
+43 37 170766 2 41 2
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+2 2 512 2
+3 3 768 3
+11 10 164179 2
+3 3 768 3
+1 1 256 1
+16 15 194455 7
+12 11 36371 7
+40 34 140766 38
+4 4 30256 4
+12 11 165505 2
+5 4 5579 0
+10 9 163970 1
+9 8 6672 4
+13 11 37786 11
+0
+0
+0
+126
+2
+0
+0
+0
+0
+0
+0
+0
+0
+7
+0
+0
+0
+0
+0
+0
+0
+5
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+1
+0
+0
+# -urls- 
+/api/v1/files/59d9017e758e2ecb47a47bbd2a
+0 3 0 7614 0 0
+/health
+0 44 0 11280 23 20
+/api/v1/stats
+0 9 0 2115 0 0
+/ui-asset.php
+0 16 0 632336 0 0
+/api/v1/documents
+0 9 0 148289 0 2
+/api/v1/categories
+0 9 0 84938 0 0
+/api/v1/files/5ccd2622a79bbf53720c22e672/audit
+0 2 0 2970 0 0
+/api/v1/files/5ccd2622a79bbf53720c22e672
+0 2 0 4966 0 0
+/api/v1/files/59d9017e758e2ecb47a47bbd2a/audit
+0 3 0 11302 0 0
+/update.php
+0 29 0 40499 0 0
+# End Of Table - urls
+# -sites- (monthly)
+95.162.178.106
+0 9 8 163667 0 0
+-
+37.255.238.41
+0 4 0 642 1 1793210114
+-
+37.202.144.247
+0 5 5 159409 0 0
+-
+164.215.170.47
+0 24 20 180413 0 0
+-
+185.223.160.59
+0 83 81 274146 23 1793210422
+/api/v1/documents
+37.148.75.136
+0 16 12 169566 0 0
+-
+# End Of Table - sites (monthly)
+# -sites- (daily)
+37.255.238.41
+0 4 0 642 1 1793210114
+-
+185.223.160.59
+0 39 37 170124 1 1793210422
+/api/v1/documents
+# End Of Table - sites (daily)
+# -referrers- 
+- (Direct Request)
+0 138
+https://panel.noeel.ir/
+0 3
+# End Of Table - referrers
+# -agents- 
+BabanoellPanel/2.5.0
+0 82
+Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:158.0) Gecko/20100101 Firefox/158.0
+0 4
+BabanoellFinanceInstaller/1.0.0
+0 1
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36
+0 40
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36
+0 14
+# End Of Table - agents
+# -search strings- 
+# End Of Table - search strings
+# -usernames- 
+# End Of Table - usernames

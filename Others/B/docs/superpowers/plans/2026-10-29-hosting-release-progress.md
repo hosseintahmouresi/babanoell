@@ -1,0 +1,13 @@
+# SDD ledger — plan: docs/superpowers/plans/2026-10-29-hosting-release.md
+
+- Authorization: user requested continuation, comprehensive work and updater-compatible delivery.
+- Baseline: merchant-to-grant stage passed 45 scripts, 654 syntax checks and 12 real MariaDB checks. Existing two delivered archives must remain immutable.
+- Pre-flight Task 1 → Task 2: consumers must accept service-specific updater API and Integrations string-hash manifests. Rule: actual validators are authoritative; common metadata does not replace their validation.
+- Pre-flight Task 2 → Task 3: local loopback success is not remote staging acceptance. Rule: record actual environment and pending host checks explicitly.
+- Task 1: complete. Repeatable seven-service builder, immutable output, service-specific validators and manifest formats, 29 release checks including per-service tampering rejection. Documents composer.json omission reproduced RED and fixed.
+- Task 2: complete. All candidate migrations executed through actual ReleaseTransaction after ZIP copy: 68 migrations across six separate DB/users. Repeated migrations no-op; all seven update/apply, file hash, preserved state and controlled recovery checks pass. Actual loopback HTTP stack passes 103 checks, including two merchant accounts across Loans/Documents/Partners and blocked grant via actual owner APIs.
+- Ruling: the initial health endpoints reported stale literal versions (8 RED failures). Read version metadata from config; bump Loans2.16.1, Partners1.9.1, Documents1.20.1, Finance1.8.1. UI behavior and business policies unchanged.
+- Ruling: independent reviewer identified pre-applied source migrations and orphan descendants on timeout. Execute migrations after candidate deployment; Windows ProcessRunner kills the exact owned tree and parent owns child TEMP paths. Timeout regression reproduced RED then passed GREEN. Reviewer follow-up accepted both fixes with no further concrete findings.
+- Task 3: complete. Full isolated run 48 scripts / zero failures; 661 PHP syntax checks / zero failures. Full run rehearsal97 checks; subsequent extension for two merchants103 / zero failures. One explicit installed-storage static skip; live temporary storage protection separately passes.
+- Delivery candidate: build/releases/hosting-20261029-rc3. rc1 rejected for stale health versions; rc2 superseded by composer declaration inclusion. Prior user-delivered stage-two archives preserved.
+- Remote state: no distinct staging address/access supplied; no host or provider operation attempted. Local release acceptance is conditional on host requirements and real-provider/existing-case staging acceptance, documented in the Persian runbook/result.

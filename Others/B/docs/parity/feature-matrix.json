@@ -1,0 +1,2600 @@
+{
+    "schema_version": 1,
+    "baseline_version": "8.4.6.90.7",
+    "baseline_source_sha256": "1a06fa3cfdb7045611919340f50d573b42db2fcd075a73ce6a96a26d3524403d",
+    "status_legend": {
+        "verified_local": "رفتار مشخص در تست محلی اجرا شده؛ تأیید production نیست",
+        "implemented_unverified": "شاهد پیاده‌سازی وجود دارد؛ پذیرش سرتاسری انجام نشده",
+        "partial": "بخشی از مسیر یا رابط یا اتصال نهایی نیازمند تکمیل/اثبات است",
+        "gap": "معادل کامل در بررسی کد پیدا نشده و باید ساخته یا درباره آن تصمیم گرفته شود",
+        "platform_replacement": "سازوکار وابسته به وردپرس با سازوکار مستقل جایگزین شده است"
+    },
+    "features": [
+        {
+            "id": "AUTH-001",
+            "area": "هویت و دسترسی",
+            "capability": "ورود، خروج و تمدید نشست",
+            "roles": [
+                "همه نقش‌ها"
+            ],
+            "status": "platform_replacement",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/my-loan-request-plugin.php"
+            ],
+            "current_evidence": [
+                "domains/identity.noeel.ir/public_html/src/App/Routes.php",
+                "domains/panel.noeel.ir/public_html/src/Auth/PanelSession.php"
+            ],
+            "acceptance": "ورود معتبر نشست ایجاد کند؛ رمز غلط رد شود و خروج دسترسی نشست قبلی را باطل کند.",
+            "reference_ids": []
+        },
+        {
+            "id": "AUTH-002",
+            "area": "هویت و دسترسی",
+            "capability": "تفکیک نقش پذیرنده، متقاضی، بانک، عملیات و مالی",
+            "roles": [
+                "مدیر"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/my-loan-request-plugin.php"
+            ],
+            "current_evidence": [
+                "domains/identity.noeel.ir/public_html/src/Administration/UserDirectory.php",
+                "domains/panel.noeel.ir/public_html/src/Users/UsersModule.php"
+            ],
+            "acceptance": "هر نقش فقط منو و عملیات مجاز خود را داشته باشد و فراخوانی مستقیم API نیز مجوز را کنترل کند.",
+            "reference_ids": []
+        },
+        {
+            "id": "AUTH-003",
+            "area": "هویت و دسترسی",
+            "capability": "دسترسی مالک، کارشناس ارجاع‌شده و مدیر به پرونده",
+            "roles": [
+                "همه نقش‌ها"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/functions.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Security/RequestAccessPolicy.php"
+            ],
+            "acceptance": "دو کاربر با پرونده مجزا نتوانند جزئیات، مدارک یا پیام یکدیگر را دریافت کنند؛ deny صریح رعایت شود.",
+            "reference_ids": []
+        },
+        {
+            "id": "AUTH-004",
+            "area": "هویت و دسترسی",
+            "capability": "اتصال پذیرنده به صفحه فروشنده و جست‌وجوی فروشندگان",
+            "roles": [
+                "مدیر",
+                "پذیرنده"
+            ],
+            "status": "partial",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/my-loan-request-plugin.php"
+            ],
+            "current_evidence": [
+                "domains/partners.noeel.ir/public_html/src/Service/PartnerService.php",
+                "domains/panel.noeel.ir/public_html/src/Partners/PartnersModule.php"
+            ],
+            "acceptance": "جست‌وجو و اتصال پروفایل پذیرنده به مرجع فروشنده، با نگاشت داده قدیمی و نمایش مقصد، آزمایش شود.",
+            "reference_ids": [
+                "ajax:mlr_search_acceptor_seller_posts"
+            ]
+        },
+        {
+            "id": "AUTH-005",
+            "area": "هویت و دسترسی",
+            "capability": "جایگزینی ورود و تنظیمات مخصوص وردپرس با هویت مستقل",
+            "roles": [
+                "همه نقش‌ها"
+            ],
+            "status": "platform_replacement",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/my-loan-request-plugin.php"
+            ],
+            "current_evidence": [
+                "domains/identity.noeel.ir/public_html/src/Sso/UserPortal.php",
+                "domains/panel.noeel.ir/public_html/src/Sso/UserBroker.php"
+            ],
+            "acceptance": "ورود یکپارچه، انقضای مجوز و خروج بدون نیاز به نقش یا کوکی وردپرس کار کند.",
+            "reference_ids": []
+        },
+        {
+            "id": "PLAN-001",
+            "area": "طرح‌ها",
+            "capability": "ایجاد و ویرایش طرح بازاری و لیزینگی",
+            "roles": [
+                "مدیر"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/admin-pages/installment-plans.php",
+                "plugin/my-loan-request-plugin/my-loan-request-plugin.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Service/PlanService.php",
+                "domains/loans.noeel.ir/public_html/src/Domain/PlanSettingsValidator.php",
+                "domains/panel.noeel.ir/public_html/src/Loans/LoansModule.php"
+            ],
+            "acceptance": "طرح معتبر ذخیره شود و تنظیمات نامعتبر قبل از انتشار با خطای مشخص رد شوند.",
+            "reference_ids": [
+                "admin_page:mlr-installment-plans"
+            ]
+        },
+        {
+            "id": "PLAN-002",
+            "area": "طرح‌ها",
+            "capability": "فعال، غیرفعال و بایگانی‌کردن طرح",
+            "roles": [
+                "مدیر"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/admin-pages/installment-plans.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Service/PlanService.php",
+                "domains/loans.noeel.ir/public_html/src/Domain/PlanSettingsValidator.php"
+            ],
+            "acceptance": "طرح غیرفعال در ثبت جدید قابل انتخاب نباشد؛ پرونده قدیمی به نسخه قبلی دسترسی داشته باشد.",
+            "reference_ids": [
+                "admin_action:mlr_delete_installment_plan"
+            ]
+        },
+        {
+            "id": "PLAN-003",
+            "area": "طرح‌ها",
+            "capability": "تکثیر طرح و بازبینی پیش از انتشار",
+            "roles": [
+                "مدیر"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/admin-pages/installment-plans.php"
+            ],
+            "current_evidence": [
+                "domains/panel.noeel.ir/public_html/src/Loans/LoansModule.php",
+                "domains/loans.noeel.ir/public_html/src/Repository/PdoLoanRepository.php"
+            ],
+            "acceptance": "کپی شناسه تازه و وضعیت پیش‌نویس داشته باشد و تمام تنظیمات مالی و مدارک حفظ شوند.",
+            "reference_ids": [
+                "admin_action:mlr_duplicate_installment_plan"
+            ]
+        },
+        {
+            "id": "PLAN-004",
+            "area": "طرح‌ها",
+            "capability": "ترتیب نمایش طرح‌ها",
+            "roles": [
+                "مدیر"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P2",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/admin-pages/installment-plans.php"
+            ],
+            "current_evidence": [
+                "domains/panel.noeel.ir/public_html/src/Loans/LoansModule.php"
+            ],
+            "acceptance": "ترتیب ثبت‌شده در انتخاب طرح پذیرنده، متقاضی و محاسبه‌گر یکسان دیده شود.",
+            "reference_ids": []
+        },
+        {
+            "id": "PLAN-005",
+            "area": "طرح‌ها",
+            "capability": "حداقل و حداکثر مبلغ",
+            "roles": [
+                "مدیر",
+                "پذیرنده",
+                "متقاضی"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/admin-pages/installment-plans.php",
+                "plugin/my-loan-request-plugin/includes/functions.php",
+                "plugin/my-loan-request-plugin/includes/hardening.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Service/PlanService.php",
+                "domains/loans.noeel.ir/public_html/src/Domain/PlanSettingsValidator.php"
+            ],
+            "acceptance": "مبلغ برابر حداقل/حداکثر پذیرفته و مبلغ خارج از بازه هم در پیش‌نمایش و هم ثبت پرونده رد شود.",
+            "reference_ids": [
+                "config_key:min_amount",
+                "plan_setting:min_amount",
+                "config_key:max_amount",
+                "plan_setting:max_amount"
+            ]
+        },
+        {
+            "id": "PLAN-006",
+            "area": "طرح‌ها",
+            "capability": "نرخ ماهانه ثابت و پیش‌پرداخت طرح بازاری",
+            "roles": [
+                "مدیر"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/loan-calculations.php",
+                "plugin/my-loan-request-plugin/includes/admin-pages/installment-plans.php",
+                "plugin/my-loan-request-plugin/includes/functions.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Calculation/MarketLoanCalculator.php"
+            ],
+            "acceptance": "اقساط، پیش‌پرداخت، سود و جمع پرداخت با خروجی مرجع در نرخ صفر و نرخ اعشاری برابر باشد.",
+            "reference_ids": [
+                "config_key:fixed_monthly_rate",
+                "plan_setting:fixed_monthly_rate",
+                "config_key:prepayment_percent",
+                "plan_setting:prepayment_percent"
+            ]
+        },
+        {
+            "id": "PLAN-007",
+            "area": "طرح‌ها",
+            "capability": "نرخ اسمی، مؤثر و سهم اعتبار لیزینگ",
+            "roles": [
+                "مدیر"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/loan-calculations.php",
+                "plugin/my-loan-request-plugin/includes/admin-pages/installment-plans.php",
+                "plugin/my-loan-request-plugin/includes/loan-contract-signing.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Calculation/LeasingLoanCalculator.php"
+            ],
+            "acceptance": "مبلغ اعتبار، اقساط و خالص واریز برای ترکیب نرخ‌ها و سهم اعتبار با مرجع تطبیق کند.",
+            "reference_ids": [
+                "config_key:interest_rate",
+                "plan_setting:interest_rate",
+                "config_key:effective_interest_rate",
+                "plan_setting:effective_interest_rate",
+                "config_key:credit_share_percent",
+                "plan_setting:credit_share_percent"
+            ]
+        },
+        {
+            "id": "PLAN-008",
+            "area": "طرح‌ها",
+            "capability": "هزینه تأمین‌کننده، واسط، نوئل و بیمه",
+            "roles": [
+                "مدیر"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/loan-calculations.php",
+                "plugin/my-loan-request-plugin/includes/admin-pages/installment-plans.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Calculation/MarketLoanCalculator.php",
+                "domains/loans.noeel.ir/public_html/src/Calculation/LeasingLoanCalculator.php"
+            ],
+            "acceptance": "هر درصد مستقل و ترکیب آن‌ها روی خروجی نهایی طبق محاسبه مرجع اثر کند و دوبار کسر نشود.",
+            "reference_ids": [
+                "config_key:supplier_costs_percent",
+                "plan_setting:supplier_costs_percent",
+                "config_key:intermediary_deductions_percent",
+                "plan_setting:intermediary_deductions_percent",
+                "config_key:babanovel_deductions_percent",
+                "plan_setting:babanovel_deductions_percent",
+                "config_key:insurance_percent",
+                "plan_setting:insurance_percent"
+            ]
+        },
+        {
+            "id": "PLAN-009",
+            "area": "طرح‌ها",
+            "capability": "کمیسیون پذیرنده و جایگزینی مجاز آن",
+            "roles": [
+                "مدیر",
+                "پذیرنده"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/loan-calculations.php",
+                "plugin/my-loan-request-plugin/includes/admin-pages/installment-plans.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Service/CalculationService.php"
+            ],
+            "acceptance": "کمیسیون پیش‌فرض و override مجاز مقایسه شوند؛ کاربر فاقد مجوز نتواند override تحمیل کند.",
+            "reference_ids": [
+                "config_key:acceptor_commission_percent",
+                "plan_setting:acceptor_commission_percent"
+            ]
+        },
+        {
+            "id": "PLAN-010",
+            "area": "طرح‌ها",
+            "capability": "کسورات تکمیلی، مبلغ ثابت و مالیات",
+            "roles": [
+                "مدیر"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/loan-calculations.php",
+                "plugin/my-loan-request-plugin/includes/admin-pages/installment-plans.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Service/PlanService.php",
+                "domains/loans.noeel.ir/public_html/src/Domain/PlanSettingsValidator.php"
+            ],
+            "acceptance": "کسورات درصدی و ثابت و VAT در بازاری و لیزینگی، با ریال و گردکردن یکسان با مرجع محاسبه شوند.",
+            "reference_ids": [
+                "config_key:additional_deductions_percent",
+                "plan_setting:additional_deductions_percent",
+                "config_key:acceptor_deductions_amount",
+                "plan_setting:acceptor_deductions_amount",
+                "config_key:other_deductions_amount",
+                "plan_setting:other_deductions_amount",
+                "config_key:vat_percent",
+                "plan_setting:vat_percent"
+            ]
+        },
+        {
+            "id": "PLAN-011",
+            "area": "طرح‌ها",
+            "capability": "درصد و مبلغ چک تضمین",
+            "roles": [
+                "مدیر",
+                "عملیات"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/loan-calculations.php",
+                "plugin/my-loan-request-plugin/includes/admin-pages/installment-plans.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Service/PlanService.php",
+                "domains/loans.noeel.ir/public_html/src/Domain/PlanSettingsValidator.php"
+            ],
+            "acceptance": "اصل و جمع مبلغ چک ضمانت برای هر نوع طرح و تعداد قسط با داده مرجع برابر باشد.",
+            "reference_ids": [
+                "config_key:guarantee_check_percent",
+                "plan_setting:guarantee_check_percent"
+            ]
+        },
+        {
+            "id": "PLAN-012",
+            "area": "طرح‌ها",
+            "capability": "تعداد اقساط و فاصله سررسید",
+            "roles": [
+                "مدیر",
+                "پذیرنده",
+                "متقاضی"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/admin-pages/installment-plans.php",
+                "plugin/my-loan-request-plugin/includes/functions.php",
+                "plugin/my-loan-request-plugin/includes/hardening.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Domain/PlanSettingsValidator.php",
+                "domains/loans.noeel.ir/public_html/src/Domain/ScheduleGenerator.php"
+            ],
+            "acceptance": "فقط اقساط فعال انتخاب شوند؛ فاصله نامجاز رد شود و جمع جدول اقساط با کل پرداخت برابر بماند.",
+            "reference_ids": [
+                "config_key:active_installments",
+                "plan_setting:active_installments",
+                "config_key:min_interval",
+                "plan_setting:min_interval",
+                "config_key:max_interval",
+                "plan_setting:max_interval"
+            ]
+        },
+        {
+            "id": "PLAN-013",
+            "area": "طرح‌ها",
+            "capability": "محل نمایش طرح و انتخاب‌گر محاسبه‌گر",
+            "roles": [
+                "مدیر"
+            ],
+            "status": "partial",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/admin-pages/installment-plans.php",
+                "plugin/my-loan-request-plugin/includes/shortcodes/loan-calculator.php",
+                "plugin/my-loan-request-plugin/my-loan-request-plugin.php",
+                "plugin/my-loan-request-plugin/includes/functions.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Domain/PlanRules.php",
+                "domains/panel.noeel.ir/public_html/src/Loans/LoansModule.php"
+            ],
+            "acceptance": "نمایش جداگانه در فرم پذیرنده، متقاضی و محاسبه‌گر و حالت انتخاب‌گر تنظیم‌شده مرجع تطبیق شود.",
+            "reference_ids": [
+                "option:mlr_calculator_plan_selector_mode",
+                "config_key:visibility_contexts",
+                "plan_setting:visibility_contexts",
+                "config_key:applicant_visible",
+                "plan_setting:applicant_visible"
+            ]
+        },
+        {
+            "id": "PLAN-014",
+            "area": "طرح‌ها",
+            "capability": "فعال‌بودن طرح برای پذیرندگان مشخص",
+            "roles": [
+                "مدیر"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/admin-pages/installment-plans.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Domain/PlanRules.php",
+                "domains/partners.noeel.ir/public_html/src/Service/PartnerService.php",
+                "domains/panel.noeel.ir/public_html/src/Partners/PartnersModule.php"
+            ],
+            "acceptance": "پذیرنده خارج از allowlist نتواند با ارسال مستقیم شناسه طرح، پرونده بسازد.",
+            "reference_ids": []
+        },
+        {
+            "id": "PLAN-015",
+            "area": "طرح‌ها",
+            "capability": "الزام اعتبارسنجی و مسدودکردن مراحل حساس",
+            "roles": [
+                "مدیر",
+                "بانک"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/admin-pages/installment-plans.php",
+                "plugin/my-loan-request-plugin/includes/ajax/submit-loan-request.php",
+                "plugin/my-loan-request-plugin/includes/functions.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Domain/CreditValidationPolicy.php",
+                "domains/loans.noeel.ir/public_html/tests/case-readiness.php",
+                "tests/integration/merchant-to-grant.php"
+            ],
+            "acceptance": "برای طرح الزامی، نتیجه pending یا failed نتواند تأیید بانکی یا اعطا را عبور دهد.",
+            "reference_ids": [
+                "config_key:requires_bank_validation",
+                "plan_setting:requires_bank_validation"
+            ]
+        },
+        {
+            "id": "PLAN-016",
+            "area": "طرح‌ها",
+            "capability": "مدارک لازم وابسته به شغل",
+            "roles": [
+                "مدیر",
+                "متقاضی",
+                "پذیرنده"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/occupation-documents.php",
+                "plugin/my-loan-request-plugin/includes/admin-pages/installment-plans.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Domain/PlanRules.php"
+            ],
+            "acceptance": "با تغییر شغل، مدارک لازم درست نمایش داده شود و snapshot پرونده قدیمی با تغییر طرح عوض نشود.",
+            "reference_ids": [
+                "config_key:occupation_documents_enabled",
+                "plan_setting:occupation_documents_enabled",
+                "config_key:required_documents_by_occupation",
+                "plan_setting:required_documents_by_occupation"
+            ]
+        },
+        {
+            "id": "PLAN-017",
+            "area": "طرح‌ها",
+            "capability": "فعال‌بودن تصاویر چک و توضیح هر مدرک",
+            "roles": [
+                "مدیر"
+            ],
+            "status": "partial",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/admin-pages/installment-plans.php",
+                "plugin/my-loan-request-plugin/includes/loan-contract-signing.php",
+                "plugin/my-loan-request-plugin/includes/functions.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Domain/PlanRules.php",
+                "domains/panel.noeel.ir/public_html/src/Documents/DocumentsModule.php"
+            ],
+            "acceptance": "تصاویر چک، متن راهنمای هر مدرک و الزام آن در UI و کنترل سرور با طرح مرجع یکسان باشد.",
+            "reference_ids": [
+                "config_key:completed_check_files_enabled",
+                "plan_setting:completed_check_files_enabled",
+                "config_key:required_document_descriptions",
+                "plan_setting:required_document_descriptions"
+            ]
+        },
+        {
+            "id": "PLAN-018",
+            "area": "طرح‌ها",
+            "capability": "شرایط طرح و فایل‌های قابل دانلود",
+            "roles": [
+                "مدیر",
+                "پذیرنده",
+                "متقاضی"
+            ],
+            "status": "partial",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/admin-pages/installment-plans.php",
+                "plugin/my-loan-request-plugin/includes/functions.php",
+                "plugin/my-loan-request-plugin/includes/ajax/applicant-get-request-details.php",
+                "plugin/my-loan-request-plugin/includes/ajax/get-frontend-request-details.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Service/PlanService.php",
+                "domains/loans.noeel.ir/public_html/src/Domain/PlanSettingsValidator.php"
+            ],
+            "acceptance": "شرایط و فایل راهنما با دسترسی صحیح در صفحه انتخاب و جزئیات طرح قابل مشاهده/دریافت باشند.",
+            "reference_ids": [
+                "config_key:plan_conditions",
+                "plan_setting:plan_conditions",
+                "config_key:plan_downloadable_files",
+                "plan_setting:plan_downloadable_files"
+            ]
+        },
+        {
+            "id": "PLAN-019",
+            "area": "طرح‌ها",
+            "capability": "نسخه ثابت طرح و نتیجه محاسبه در پرونده",
+            "roles": [
+                "مدیر",
+                "عملیات"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/admin-pages/installment-plans.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Service/RequestService.php",
+                "domains/loans.noeel.ir/public_html/src/Repository/PdoLoanRepository.php"
+            ],
+            "acceptance": "پس از تغییر نرخ یا متن طرح، مبلغ و تعهد و مدارک پرونده قبلی بدون تغییر بماند.",
+            "reference_ids": []
+        },
+        {
+            "id": "CALC-001",
+            "area": "محاسبه‌گر",
+            "capability": "محاسبه اقساط برای پذیرنده، متقاضی و مدیر",
+            "roles": [
+                "مدیر",
+                "پذیرنده",
+                "متقاضی"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/shortcodes/loan-calculator.php",
+                "plugin/my-loan-request-plugin/includes/ajax/admin-calculate-loan.php",
+                "plugin/my-loan-request-plugin/includes/ajax/frontend-calculate-loan.php",
+                "plugin/my-loan-request-plugin/includes/ajax/applicant-frontend-calculate-loan.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Service/CalculationService.php",
+                "domains/panel.noeel.ir/public_html/src/Loans/LoansModule.php"
+            ],
+            "acceptance": "یک ورودی یکسان در سه پنل خروجی یکسان بدهد و مقدار مبلغ از مرورگر قابل جعل نباشد.",
+            "reference_ids": [
+                "shortcode:mlr_loan_calculator",
+                "ajax:mlr_admin_calculate_loan",
+                "ajax:mlr_frontend_calculate_loan",
+                "ajax:mlr_applicant_frontend_calculate_loan"
+            ]
+        },
+        {
+            "id": "CALC-002",
+            "area": "محاسبه‌گر",
+            "capability": "برابری محاسبات و قواعد گردکردن با افزونه",
+            "roles": [
+                "مدیر",
+                "مالی"
+            ],
+            "status": "partial",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/loan-calculations.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/tests/fixtures/golden-calculations.json",
+                "domains/loans.noeel.ir/public_html/tests/run.php"
+            ],
+            "acceptance": "داده مرجع شامل نرخ صفر، اقساط مرزی، کسورات ترکیبی و مبالغ بزرگ، تمام کلیدهای خروجی را پوشش دهد.",
+            "reference_ids": []
+        },
+        {
+            "id": "CASE-001",
+            "area": "پرونده",
+            "capability": "ثبت درخواست توسط پذیرنده",
+            "roles": [
+                "پذیرنده"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/shortcodes/loan-request-form.php",
+                "plugin/my-loan-request-plugin/includes/ajax/submit-loan-request.php"
+            ],
+            "current_evidence": [
+                "domains/panel.noeel.ir/public_html/src/Acceptor/AcceptorModule.php",
+                "domains/loans.noeel.ir/public_html/src/Service/RequestService.php",
+                "domains/panel.noeel.ir/public_html/src/Support/FormOperation.php",
+                "domains/panel.noeel.ir/public_html/tests/case-journey.php",
+                "tests/integration/merchant-to-grant.php"
+            ],
+            "acceptance": "پذیرنده طرح مجاز را انتخاب، اطلاعات معتبر را ثبت و شناسه پرونده قابل پیگیری دریافت کند.",
+            "reference_ids": [
+                "shortcode:mlr_loan_request_form",
+                "ajax:mlr_submit_loan_request"
+            ]
+        },
+        {
+            "id": "CASE-002",
+            "area": "پرونده",
+            "capability": "ثبت مستقیم توسط متقاضی",
+            "roles": [
+                "متقاضی"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/shortcodes/applicant-loan-request-form.php",
+                "plugin/my-loan-request-plugin/includes/ajax/applicant-submit-loan-request.php"
+            ],
+            "current_evidence": [
+                "domains/panel.noeel.ir/public_html/src/Applicant/ApplicantModule.php",
+                "domains/loans.noeel.ir/public_html/src/Service/RequestService.php"
+            ],
+            "acceptance": "مالک متقاضی از نشست تعیین شود و ارسال applicant_user_id دیگر از مرورگر مالک پرونده را تغییر ندهد.",
+            "reference_ids": [
+                "shortcode:mlr_applicant_loan_request_form",
+                "ajax:mlr_applicant_submit_loan_request"
+            ]
+        },
+        {
+            "id": "CASE-003",
+            "area": "پرونده",
+            "capability": "فیلدهای هویتی، نشانی و شغل",
+            "roles": [
+                "متقاضی",
+                "پذیرنده",
+                "عملیات"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/ajax/submit-loan-request.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Domain/InputValidator.php",
+                "domains/panel.noeel.ir/public_html/src/Loans/LoansModule.php",
+                "domains/panel.noeel.ir/public_html/src/Loans/OccupationField.php",
+                "domains/panel.noeel.ir/public_html/tests/ui-shell.php"
+            ],
+            "acceptance": "تمام فیلدهای اجباری، کد ملی، موبایل، تاریخ تولد و ارقام فارسی در ثبت و اصلاح بررسی شوند.",
+            "reference_ids": []
+        },
+        {
+            "id": "CASE-004",
+            "area": "پرونده",
+            "capability": "سفارش چندقلمی و کنترل جمع سفارش",
+            "roles": [
+                "متقاضی",
+                "پذیرنده"
+            ],
+            "status": "partial",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/shortcodes/loan-request-form.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Domain/InputValidator.php",
+                "domains/panel.noeel.ir/public_html/src/Applicant/ApplicantModule.php"
+            ],
+            "acceptance": "چند قلم با تعداد و قیمت مستقل ثبت شوند؛ جمع اقلام با مبلغ سفارش و مبلغ درخواست ناسازگار نباشد.",
+            "reference_ids": []
+        },
+        {
+            "id": "CASE-005",
+            "area": "پرونده",
+            "capability": "پیش‌نویس، ویرایش و ارسال مجدد نقص",
+            "roles": [
+                "متقاضی",
+                "پذیرنده"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/shortcodes/edit-requests.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Service/RequestService.php",
+                "domains/panel.noeel.ir/public_html/src/Loans/LoansModule.php",
+                "tests/integration/merchant-to-grant.php"
+            ],
+            "acceptance": "پیش‌نویس ناقص قابل ذخیره باشد؛ ارسال نهایی کامل کنترل شود و پرونده اعطاشده از مسیر ویرایش عمومی تغییر نکند.",
+            "reference_ids": [
+                "shortcode:mlr_edit_requests"
+            ]
+        },
+        {
+            "id": "CASE-006",
+            "area": "پرونده",
+            "capability": "فهرست، جست‌وجو و فیلتر وضعیت پرونده",
+            "roles": [
+                "همه نقش‌ها"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/shortcodes/user-loan-requests.php",
+                "plugin/my-loan-request-plugin/includes/shortcodes/needs-review-requests.php",
+                "plugin/my-loan-request-plugin/includes/shortcodes/processing-requests.php",
+                "plugin/my-loan-request-plugin/includes/shortcodes/granted-user-requests.php",
+                "plugin/my-loan-request-plugin/includes/ajax/filter-user-requests.php",
+                "plugin/my-loan-request-plugin/includes/ajax/applicant-filter-requests.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Repository/PdoLoanRepository.php",
+                "domains/panel.noeel.ir/public_html/src/Loans/LoansModule.php"
+            ],
+            "acceptance": "فیلترها و صفحه‌بندی با scope کاربر اعمال شوند و شمارش کل از مجموعه مجاز باشد.",
+            "reference_ids": [
+                "shortcode:mlr_user_loan_requests",
+                "shortcode:mlr_needs_review_requests",
+                "shortcode:mlr_processing_requests",
+                "shortcode:mlr_granted_user_requests",
+                "ajax:mlr_get_user_requests",
+                "ajax:mlr_applicant_get_requests"
+            ]
+        },
+        {
+            "id": "CASE-007",
+            "area": "پرونده",
+            "capability": "جزئیات پرونده و اقدامات متناسب با نقش",
+            "roles": [
+                "همه نقش‌ها"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/ajax/get-request-details.php",
+                "plugin/my-loan-request-plugin/includes/ajax/get-frontend-request-details.php",
+                "plugin/my-loan-request-plugin/includes/ajax/applicant-get-request-details.php",
+                "plugin/my-loan-request-plugin/includes/ajax/get-user-actions.php",
+                "plugin/my-loan-request-plugin/includes/ajax/get-front-actions.php"
+            ],
+            "current_evidence": [
+                "domains/panel.noeel.ir/public_html/src/Loans/LoansModule.php",
+                "domains/loans.noeel.ir/public_html/public/index.php",
+                "domains/panel.noeel.ir/public_html/src/Loans/CaseJourney.php",
+                "domains/panel.noeel.ir/public_html/tests/case-journey.php"
+            ],
+            "acceptance": "جزئیات، مدارک و دکمه اقدام برای مالک و بانک و مدیر درست باشد؛ اقدام پنهان با API نیز محدود شود.",
+            "reference_ids": [
+                "ajax:mlr_get_request_details",
+                "ajax:mlr_get_frontend_request_details",
+                "ajax:mlr_applicant_get_request_details",
+                "ajax:mlr_get_user_actions",
+                "ajax:mlr_get_front_actions"
+            ]
+        },
+        {
+            "id": "CASE-008",
+            "area": "پرونده",
+            "capability": "ضامن و هویت مستقل هر ضامن",
+            "roles": [
+                "متقاضی",
+                "پذیرنده",
+                "عملیات"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/ajax/save-guarantor-info.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Domain/InputValidator.php",
+                "domains/loans.noeel.ir/public_html/src/Repository/PdoLoanRepository.php"
+            ],
+            "acceptance": "دو ضامن با شناسه ثابت و مدارک جدا ثبت شوند؛ شناسه ضامن پرونده دیگر قابل استفاده نباشد.",
+            "reference_ids": [
+                "ajax:mlr_save_guarantor_info"
+            ]
+        },
+        {
+            "id": "CASE-009",
+            "area": "پرونده",
+            "capability": "شناسه یکتا و جلوگیری از ثبت تکراری",
+            "roles": [
+                "همه نقش‌ها"
+            ],
+            "status": "partial",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/request-id-sequence.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Service/RequestService.php",
+                "domains/panel.noeel.ir/public_html/src/Support/FormOperation.php",
+                "tests/integration/merchant-to-grant.php"
+            ],
+            "acceptance": "ارسال تکراری یک عملیات، پرونده تازه نسازد؛ نیاز تجاری شماره گام‌دار افزونه جدا از شناسه داخلی تعیین تکلیف شود.",
+            "reference_ids": [
+                "admin_page:mlr-request-id-sequence",
+                "option:mlr_loan_request_id_last_allocated",
+                "option:mlr_loan_request_id_step"
+            ]
+        },
+        {
+            "id": "CASE-010",
+            "area": "پرونده",
+            "capability": "اصلاح مدیریتی اطلاعات و سابقه تغییر",
+            "roles": [
+                "مدیر"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/admin-pages/record-corrections.php",
+                "plugin/my-loan-request-plugin/my-loan-request-plugin.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Repository/PdoLoanRepository.php",
+                "domains/panel.noeel.ir/public_html/src/Loans/LoansModule.php"
+            ],
+            "acceptance": "اصلاح با دلیل و نسخه رکورد انجام شود؛ مبلغ، امضا و سیکل تسویه با این ابزار تغییر نکنند.",
+            "reference_ids": [
+                "admin_page:mlr-record-corrections",
+                "admin_action:mlr_rc_save"
+            ]
+        },
+        {
+            "id": "CASE-011",
+            "area": "پرونده",
+            "capability": "ویرایش اضطراری محدود و جایگزینی ابزار مخفی قدیمی",
+            "roles": [
+                "مدیر"
+            ],
+            "status": "partial",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/secret-editor/mlr-secret-editor.php",
+                "plugin/my-loan-request-plugin/includes/ajax/secret-editor-actions.php"
+            ],
+            "current_evidence": [
+                "domains/panel.noeel.ir/public_html/src/Loans/LoansModule.php"
+            ],
+            "acceptance": "نیازهای مجاز ابزار قدیمی به اصلاحات دارای مجوز و audit نگاشت شوند؛ حذف پرونده مالی بدون سیاست پذیرفته نشود.",
+            "reference_ids": [
+                "ajax:mlr_secret_editor_delete",
+                "ajax:mlr_secret_editor_form",
+                "ajax:mlr_secret_editor_get",
+                "ajax:mlr_secret_editor_list",
+                "ajax:mlr_secret_editor_save"
+            ]
+        },
+        {
+            "id": "MARKET-001",
+            "area": "بازار پذیرندگان",
+            "capability": "انتخاب مستقیم پذیرنده و جست‌وجوی آن",
+            "roles": [
+                "متقاضی",
+                "مدیر"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/ajax/applicant-search-acceptors.php",
+                "plugin/my-loan-request-plugin/includes/ajax/admin-search-acceptors.php"
+            ],
+            "current_evidence": [
+                "domains/partners.noeel.ir/public_html/src/Service/PartnerService.php",
+                "domains/panel.noeel.ir/public_html/src/Partners/PartnersModule.php",
+                "domains/panel.noeel.ir/public_html/src/Applicant/ApplicantModule.php"
+            ],
+            "acceptance": "پذیرنده معتبر و فعال انتخاب و محدودیت طرح و عضویت کنترل شود.",
+            "reference_ids": [
+                "ajax:mlr_admin_search_acceptors",
+                "ajax:mlr_applicant_search_acceptors"
+            ]
+        },
+        {
+            "id": "MARKET-002",
+            "area": "بازار پذیرندگان",
+            "capability": "نمایش درخواست باز و claim اتمیک",
+            "roles": [
+                "پذیرنده"
+            ],
+            "status": "partial",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/shortcodes/acceptor-open-applicant-requests.php",
+                "plugin/my-loan-request-plugin/includes/ajax/acceptor-claim-applicant-request.php",
+                "plugin/my-loan-request-plugin/includes/ajax/update-acceptor-marketplace-request.php",
+                "plugin/my-loan-request-plugin/includes/ajax/applicant-search-acceptors.php",
+                "plugin/my-loan-request-plugin/my-loan-request-plugin.php",
+                "plugin/my-loan-request-plugin/includes/functions.php"
+            ],
+            "current_evidence": [
+                "domains/partners.noeel.ir/public_html/src/Service/PartnerService.php",
+                "domains/panel.noeel.ir/public_html/src/Partners/PartnersModule.php",
+                "domains/loans.noeel.ir/public_html/src/Repository/PdoLoanRepository.php"
+            ],
+            "acceptance": "دو پذیرنده همزمان یک پرونده را claim کنند؛ فقط یکی موفق شود و داده خصوصی پیش از claim نمایش داده نشود.",
+            "reference_ids": [
+                "shortcode:mlr_acceptor_open_applicant_requests",
+                "ajax:mlr_acceptor_claim_applicant_request",
+                "ajax:mlr_update_acceptor_marketplace_request",
+                "config_key:allow_applicant_selected_acceptor",
+                "config_key:allow_open_marketplace",
+                "config_key:applicant_help_text",
+                "config_key:acceptor_shortcode_help_text"
+            ]
+        },
+        {
+            "id": "MARKET-003",
+            "area": "بازار پذیرندگان",
+            "capability": "ساخت و مصرف لینک دعوت پذیرنده",
+            "roles": [
+                "پذیرنده",
+                "متقاضی"
+            ],
+            "status": "partial",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/shortcodes/acceptor-invitation-link.php",
+                "plugin/my-loan-request-plugin/includes/functions.php",
+                "plugin/my-loan-request-plugin/my-loan-request-plugin.php"
+            ],
+            "current_evidence": [
+                "domains/partners.noeel.ir/public_html/src/Repository/PdoPartnerRepository.php",
+                "domains/partners.noeel.ir/public_html/public/index.php"
+            ],
+            "acceptance": "پذیرنده لینک بسازد؛ متقاضی با لینک معتبر وارد شود و انقضا و مالکیت و مصرف لینک کنترل شوند.",
+            "reference_ids": [
+                "shortcode:mlr_acceptor_invitation_link",
+                "config_key:enable_acceptor_invitation_links"
+            ]
+        },
+        {
+            "id": "MARKET-004",
+            "area": "بازار پذیرندگان",
+            "capability": "تنظیم دسته، شهر و محدوده کشور",
+            "roles": [
+                "مدیر"
+            ],
+            "status": "gap",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/my-loan-request-plugin.php",
+                "plugin/my-loan-request-plugin/includes/functions.php"
+            ],
+            "current_evidence": [
+                "domains/partners.noeel.ir/public_html/src/Service/PartnerService.php",
+                "domains/panel.noeel.ir/public_html/src/Partners/PartnersModule.php"
+            ],
+            "acceptance": "فیلتر دسته فعالیت و شهر و سیاست سراسر کشور، روی پیشنهاد و مشاهده پرونده‌ها طبق تنظیم مدیر اثر کند.",
+            "reference_ids": [
+                "admin_page:mlr-acceptor-marketplace-settings",
+                "option:mlr_acceptor_marketplace_settings",
+                "config_key:acceptor_category_taxonomy",
+                "config_key:acceptor_cpt_slug",
+                "config_key:acceptor_location_taxonomy",
+                "config_key:allow_all_country",
+                "config_key:require_activity_category",
+                "config_key:require_category",
+                "config_key:require_city_when_selected_scope",
+                "config_key:require_location"
+            ]
+        },
+        {
+            "id": "MARKET-005",
+            "area": "بازار پذیرندگان",
+            "capability": "قفل دعوت، نمایش کارت claim شده و مهلت آن",
+            "roles": [
+                "مدیر",
+                "پذیرنده"
+            ],
+            "status": "partial",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/my-loan-request-plugin.php",
+                "plugin/my-loan-request-plugin/includes/functions.php",
+                "plugin/my-loan-request-plugin/includes/shortcodes/acceptor-open-applicant-requests.php"
+            ],
+            "current_evidence": [
+                "domains/partners.noeel.ir/public_html/src/Repository/PdoPartnerRepository.php"
+            ],
+            "acceptance": "انقضای قفل، override مجاز و مهلت نمایش پرونده claim شده با ساعت سرور و بدون تصاحب مجدد آزمایش شوند.",
+            "reference_ids": [
+                "config_key:allow_override_existing_invitation_lock",
+                "config_key:claimed_cards_visible_days",
+                "config_key:invitation_lock_days",
+                "config_key:show_claimed_cards_to_other_acceptors"
+            ]
+        },
+        {
+            "id": "FLOW-001",
+            "area": "گردش پرونده",
+            "capability": "بررسی، نقص، رد و تأیید کارشناسی",
+            "roles": [
+                "عملیات",
+                "بانک"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/admin-pages/loan-requests.php",
+                "plugin/my-loan-request-plugin/my-loan-request-plugin.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Service/WorkflowService.php",
+                "domains/loans.noeel.ir/public_html/src/Domain/StatusMachine.php"
+            ],
+            "acceptance": "انتقال نامجاز رد، علت رد/نقص اجباری و تمام انتقال‌ها دارای رویداد و تاریخچه باشند.",
+            "reference_ids": [
+                "admin_page:mlr-loan-requests",
+                "admin_page:mlr-loan-requests-review",
+                "admin_page:mlr-loan-requests-missing-docs",
+                "admin_page:mlr-loan-requests-rejected",
+                "admin_page:mlr-loan-requests-expert-approved"
+            ]
+        },
+        {
+            "id": "FLOW-002",
+            "area": "گردش پرونده",
+            "capability": "ارجاع به کارشناس بانک و عملیات",
+            "roles": [
+                "عملیات",
+                "مدیر"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/ajax/bank-expert-actions.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Service/CaseWorkflowService.php",
+                "domains/panel.noeel.ir/public_html/src/Loans/LoansModule.php"
+            ],
+            "acceptance": "ارجاع فقط به کاربر مناسب انجام شود و دسترسی کارشناس قدیمی پس از تغییر ارجاع مطابق سیاست به‌روز شود.",
+            "reference_ids": []
+        },
+        {
+            "id": "FLOW-003",
+            "area": "گردش پرونده",
+            "capability": "کاربرد کارتابل عملیات و مالی",
+            "roles": [
+                "عملیات",
+                "مالی"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/admin-pages/amaliat-operations.php",
+                "plugin/my-loan-request-plugin/my-loan-request-plugin.php"
+            ],
+            "current_evidence": [
+                "domains/panel.noeel.ir/public_html/src/Loans/LoansModule.php",
+                "domains/finance.noeel.ir/public_html/src/Service/FinanceService.php",
+                "domains/panel.noeel.ir/public_html/src/Finance/FinanceModule.php"
+            ],
+            "acceptance": "هر کارتابل فقط پرونده و اقدام مرتبط نقش را با فیلتر و زمان پاسخ قابل قبول نشان دهد.",
+            "reference_ids": [
+                "admin_page:mlr-amaliat-operations",
+                "admin_page:mlr-mali-requests"
+            ]
+        },
+        {
+            "id": "FLOW-004",
+            "area": "گردش پرونده",
+            "capability": "دریافت اصل مدارک و ثبت زمان",
+            "roles": [
+                "عملیات"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/ajax/update-document-receipt-status.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Service/CaseWorkflowService.php"
+            ],
+            "acceptance": "ثبت و بازگرداندن وضعیت دریافت مدارک، تاریخ و علت و actor را حفظ کند.",
+            "reference_ids": [
+                "ajax:mlr_update_document_receipt_status"
+            ]
+        },
+        {
+            "id": "FLOW-005",
+            "area": "گردش پرونده",
+            "capability": "تکمیل و تأیید مدارک قبل از اعطا",
+            "roles": [
+                "عملیات",
+                "بانک"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/shortcodes/complete-request.php",
+                "plugin/my-loan-request-plugin/includes/shortcodes/verified-docs-dashboard.php",
+                "plugin/my-loan-request-plugin/my-loan-request-plugin.php",
+                "plugin/my-loan-request-plugin/includes/ajax/submit-completed-docs.php",
+                "plugin/my-loan-request-plugin/includes/ajax/applicant-submit-completed-docs.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Service/WorkflowService.php",
+                "domains/loans.noeel.ir/public_html/src/Domain/StatusMachine.php",
+                "domains/documents.noeel.ir/public_html/src/Domain/DocumentCompletion.php",
+                "domains/loans.noeel.ir/public_html/src/Service/CaseReadinessService.php",
+                "domains/loans.noeel.ir/public_html/tests/case-readiness.php"
+            ],
+            "acceptance": "مدرک الزامیِ ردشده یا جایگزین تأییدنشده، اعطا را مسدود کند؛ تکمیل موفق انتقال مجاز را باز کند.",
+            "reference_ids": [
+                "shortcode:mlr_complete_request",
+                "shortcode:mlr_verified_docs_dashboard",
+                "admin_page:mlr-loan-requests-docs-complete",
+                "admin_page:mlr-loan-requests-docs-approved",
+                "ajax:mlr_submit_completed_docs",
+                "ajax:mlr_applicant_submit_completed_docs"
+            ]
+        },
+        {
+            "id": "FLOW-006",
+            "area": "گردش پرونده",
+            "capability": "ثبت اعطا و شماره وام و قرارداد",
+            "roles": [
+                "بانک",
+                "عملیات"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/admin-pages/granted-requests.php",
+                "plugin/my-loan-request-plugin/my-loan-request-plugin.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Service/CaseWorkflowService.php",
+                "domains/loans.noeel.ir/public_html/src/Domain/CaseReadiness.php",
+                "tests/integration/merchant-to-grant.php"
+            ],
+            "acceptance": "اعطا با مبلغ و تاریخ معتبر ثبت و سابقه آن حفظ شود؛ ثبت دوباره اثر تکراری مالی نداشته باشد.",
+            "reference_ids": [
+                "admin_page:mlr-granted-requests"
+            ]
+        },
+        {
+            "id": "FLOW-007",
+            "area": "گردش پرونده",
+            "capability": "وظایف انسانی، صف و SLA",
+            "roles": [
+                "عملیات",
+                "مدیر"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/admin-pages/amaliat-operations.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Workflow/TaskService.php"
+            ],
+            "acceptance": "وظیفه برای مرحله مناسب ایجاد، قابل claim/ارجاع باشد و اجرای دوره‌ای SLA تأخیر را ثبت کند.",
+            "reference_ids": []
+        },
+        {
+            "id": "BANK-001",
+            "area": "بانک و اعتبار",
+            "capability": "کارتابل ارجاعی بانک و کارتابل همه پرونده‌ها",
+            "roles": [
+                "بانک"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/shortcodes/bank-expert-dashboard.php",
+                "plugin/my-loan-request-plugin/includes/shortcodes/bank-all-requests-dashboard.php",
+                "plugin/my-loan-request-plugin/includes/ajax/bank-expert-actions.php"
+            ],
+            "current_evidence": [
+                "domains/panel.noeel.ir/public_html/src/Bank/BankModule.php",
+                "domains/loans.noeel.ir/public_html/src/Service/BankCreditService.php"
+            ],
+            "acceptance": "بانک فقط پرونده‌های مجاز خود را ببیند و تب‌ها و شمارش‌ها با وضعیت واقعی تطبیق کنند.",
+            "reference_ids": [
+                "shortcode:mlr_bank_all_requests_dashboard",
+                "shortcode:mlr_bank_expert_dashboard",
+                "ajax:mlr_get_bank_all_requests",
+                "ajax:mlr_get_bank_expert_requests"
+            ]
+        },
+        {
+            "id": "BANK-002",
+            "area": "بانک و اعتبار",
+            "capability": "کارتابل تکمیل، تأیید مدارک و اعطاشده",
+            "roles": [
+                "بانک"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/shortcodes/bank-documents-completion-dashboard.php",
+                "plugin/my-loan-request-plugin/includes/shortcodes/granted-expert-dashboard.php",
+                "plugin/my-loan-request-plugin/includes/ajax/bank-expert-actions.php"
+            ],
+            "current_evidence": [
+                "domains/panel.noeel.ir/public_html/src/Bank/BankModule.php"
+            ],
+            "acceptance": "فیلتر هر مرحله، همان مجموعه افزونه را با کنترل رکوردی نشان دهد.",
+            "reference_ids": [
+                "shortcode:mlr_bank_documents_completion_dashboard",
+                "shortcode:mlr_granted_expert_dashboard",
+                "ajax:mlr_get_bank_completion_requests",
+                "ajax:mlr_get_granted_expert_requests",
+                "ajax:mlr_get_verified_docs_requests"
+            ]
+        },
+        {
+            "id": "BANK-003",
+            "area": "بانک و اعتبار",
+            "capability": "نظر بانک و یادداشت کارشناسی",
+            "roles": [
+                "بانک",
+                "عملیات"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/ajax/bank-expert-actions.php",
+                "plugin/my-loan-request-plugin/includes/ajax/save-expert-notes.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Service/CaseWorkflowService.php",
+                "domains/panel.noeel.ir/public_html/src/Bank/BankModule.php"
+            ],
+            "acceptance": "نتیجه بررسی، دلیل و یادداشت با actor ثبت و اطلاعات داخلی به متقاضی ارسال نشود.",
+            "reference_ids": [
+                "ajax:mlr_save_expert_notes",
+                "ajax:mlr_submit_bank_expert_review"
+            ]
+        },
+        {
+            "id": "BANK-004",
+            "area": "بانک و اعتبار",
+            "capability": "تطبیق شاهکار",
+            "roles": [
+                "بانک",
+                "عملیات"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/my-loan-request-plugin.php",
+                "plugin/my-loan-request-plugin/includes/greenpay/greenpay-service.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Service/ProviderVerificationService.php",
+                "domains/integrations.noeel.ir/public_html/src/Provider/Shahkar.php"
+            ],
+            "acceptance": "شماره و کد ملی معتبر با پاسخ واقعی تطبیق داده شوند؛ خطا یا عدم تطبیق به verified تبدیل نشود.",
+            "reference_ids": [
+                "ajax:mlr_verify_shahkar",
+                "option:mlr_shahkar_client_id",
+                "option:mlr_shahkar_client_secret",
+                "option:mlr_shahkar_owner_nid"
+            ]
+        },
+        {
+            "id": "BANK-005",
+            "area": "بانک و اعتبار",
+            "capability": "درخواست اعتبار و تأیید OTP",
+            "roles": [
+                "متقاضی",
+                "بانک"
+            ],
+            "status": "partial",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/functions.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Service/ProviderVerificationService.php",
+                "domains/integrations.noeel.ir/public_html/src/Provider/Credit.php"
+            ],
+            "acceptance": "OTP صحیح و غلط و منقضی آزمایش شوند؛ تأیید OTP به‌تنهایی تأیید اعتبار محسوب نشود.",
+            "reference_ids": [
+                "ajax:mlr_credit_request_otp",
+                "ajax:mlr_credit_verify_otp"
+            ]
+        },
+        {
+            "id": "BANK-006",
+            "area": "بانک و اعتبار",
+            "capability": "پیگیری نتیجه، دریافت و اتصال گزارش اعتبار",
+            "roles": [
+                "بانک",
+                "عملیات"
+            ],
+            "status": "partial",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/functions.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Service/ProviderVerificationService.php",
+                "domains/integrations.noeel.ir/public_html/src/Provider/Credit.php"
+            ],
+            "acceptance": "نتیجه نهایی ارائه‌دهنده در پرونده ثبت، گزارش در مدارک خصوصی ذخیره و حالت pending تعیین تکلیف شود.",
+            "reference_ids": [
+                "ajax:mlr_credit_check_status"
+            ]
+        },
+        {
+            "id": "BANK-007",
+            "area": "بانک و اعتبار",
+            "capability": "خروجی پرونده‌های کارشناس بانک",
+            "roles": [
+                "بانک"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/ajax/bank-expert-actions.php"
+            ],
+            "current_evidence": [
+                "domains/panel.noeel.ir/public_html/src/Bank/BankModule.php",
+                "domains/panel.noeel.ir/public_html/src/Bank/SpreadsheetSafeCell.php"
+            ],
+            "acceptance": "خروجی فقط پرونده مجاز با همان فیلترها باشد و سلول خطرناک به فرمول اجرایی تبدیل نشود.",
+            "reference_ids": [
+                "ajax:mlr_export_bank_expert_requests"
+            ]
+        },
+        {
+            "id": "DOC-001",
+            "area": "مدارک",
+            "capability": "بارگذاری، پیش‌نمایش و دانلود خصوصی",
+            "roles": [
+                "همه نقش‌ها"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/document-upload-service.php",
+                "plugin/my-loan-request-plugin/includes/ajax/upload-single-file.php",
+                "plugin/my-loan-request-plugin/includes/ajax/get-plan-documents.php",
+                "plugin/my-loan-request-plugin/includes/ajax/applicant-get-plan-documents.php"
+            ],
+            "current_evidence": [
+                "domains/documents.noeel.ir/public_html/src/Service/DocumentService.php",
+                "domains/panel.noeel.ir/public_html/src/Documents/DocumentsModule.php"
+            ],
+            "acceptance": "فایل مجاز ذخیره و فقط با دسترسی معتبر دریافت شود؛ مسیر فیزیکی و لینک مستقیم عمومی افشا نشود.",
+            "reference_ids": [
+                "ajax:mlr_upload_single_file",
+                "ajax:mlr_get_plan_documents",
+                "ajax:mlr_applicant_get_plan_documents"
+            ]
+        },
+        {
+            "id": "DOC-002",
+            "area": "مدارک",
+            "capability": "جایگزینی و حفظ نسخه قبلی فایل",
+            "roles": [
+                "متقاضی",
+                "پذیرنده",
+                "عملیات"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/ajax/upload-additional-docs.php",
+                "plugin/my-loan-request-plugin/includes/ajax/applicant-upload-additional-docs.php"
+            ],
+            "current_evidence": [
+                "domains/documents.noeel.ir/public_html/src/Service/DocumentService.php",
+                "domains/panel.noeel.ir/public_html/src/Documents/DocumentsModule.php"
+            ],
+            "acceptance": "جایگزینی، نسخه قبلی و audit را حفظ کند و تأیید قبلی به نسخه جدید منتقل نشود.",
+            "reference_ids": [
+                "ajax:mlr_upload_additional_docs",
+                "ajax:mlr_applicant_upload_additional_docs"
+            ]
+        },
+        {
+            "id": "DOC-003",
+            "area": "مدارک",
+            "capability": "آپلود قطعه‌ای و بازیابی قطع بارگذاری",
+            "roles": [
+                "همه نقش‌ها"
+            ],
+            "status": "partial",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/ajax/upload-chunk.php"
+            ],
+            "current_evidence": [
+                "domains/documents.noeel.ir/public_html/src/Domain/UploadValidator.php",
+                "domains/panel.noeel.ir/public_html/src/Documents/DocumentsModule.php"
+            ],
+            "acceptance": "فایل بزرگ با قطعه‌های نامرتب/تکراری و قطع ارتباط، بدون ساخت فایل ناقص و بدون عبور از سقف حجم مدیریت شود.",
+            "reference_ids": [
+                "ajax:mlr_upload_chunk"
+            ]
+        },
+        {
+            "id": "DOC-004",
+            "area": "مدارک",
+            "capability": "تأیید و رد مدرک با علت",
+            "roles": [
+                "عملیات",
+                "بانک"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/ajax/submit-completed-docs.php"
+            ],
+            "current_evidence": [
+                "domains/documents.noeel.ir/public_html/src/Domain/DocumentReview.php",
+                "domains/documents.noeel.ir/public_html/src/Service/DocumentService.php",
+                "domains/panel.noeel.ir/public_html/src/Documents/DocumentsModule.php"
+            ],
+            "acceptance": "رد بدون علت پذیرفته نشود و آخرین نسخه فعال مبنای کامل‌بودن پرونده باشد.",
+            "reference_ids": []
+        },
+        {
+            "id": "DOC-005",
+            "area": "مدارک",
+            "capability": "مدارک ضامن و رسیدهای مالی جدا از پرونده",
+            "roles": [
+                "عملیات",
+                "مالی"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/ajax/save-transfer-receipts.php"
+            ],
+            "current_evidence": [
+                "domains/documents.noeel.ir/public_html/src/Service/EntityAccessService.php",
+                "domains/finance.noeel.ir/public_html/src/Service/FinanceService.php",
+                "domains/panel.noeel.ir/public_html/src/Finance/FinanceModule.php"
+            ],
+            "acceptance": "مدرک ضامن به همان ضامن و رسید به پرونده/سیکل درست متصل و دسترسی موضوع اصلی کنترل شود.",
+            "reference_ids": []
+        },
+        {
+            "id": "DOC-006",
+            "area": "مدارک",
+            "capability": "پیوست مدارک تکمیلی و در انتظار",
+            "roles": [
+                "متقاضی",
+                "پذیرنده",
+                "عملیات"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/ajax/save-pending-docs-attachments.php"
+            ],
+            "current_evidence": [
+                "domains/documents.noeel.ir/public_html/src/Service/DocumentService.php",
+                "domains/panel.noeel.ir/public_html/src/Documents/DocumentsModule.php"
+            ],
+            "acceptance": "پیوست جدید با نوع، uploader و زمان حفظ شود و جایگزین ناخواسته مدرک دیگر نشود.",
+            "reference_ids": [
+                "ajax:mlr_save_pending_docs_attachments"
+            ]
+        },
+        {
+            "id": "COOP-001",
+            "area": "همکاری و پذیرنده",
+            "capability": "فرم همکاری حقیقی",
+            "roles": [
+                "متقاضی",
+                "پذیرنده"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/shortcodes/cooperation-request-form.php",
+                "plugin/my-loan-request-plugin/includes/ajax/submit-cooperation-request.php"
+            ],
+            "current_evidence": [
+                "domains/partners.noeel.ir/public_html/src/Service/PartnerService.php",
+                "domains/panel.noeel.ir/public_html/src/Partners/PartnersModule.php"
+            ],
+            "acceptance": "تمام فیلدهای حقیقی مرجع، مدارک و خطاهای اجباری در مسیر ثبت همکاری قابل استفاده باشند.",
+            "reference_ids": [
+                "shortcode:mlr_individual_request_form",
+                "ajax:mlr_submit_cooperation_request"
+            ]
+        },
+        {
+            "id": "COOP-002",
+            "area": "همکاری و پذیرنده",
+            "capability": "فرم همکاری حقوقی",
+            "roles": [
+                "متقاضی",
+                "پذیرنده"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/shortcodes/cooperation-request-form.php"
+            ],
+            "current_evidence": [
+                "domains/partners.noeel.ir/public_html/src/Service/PartnerService.php",
+                "domains/panel.noeel.ir/public_html/src/Partners/PartnersModule.php"
+            ],
+            "acceptance": "شناسه ملی، نماینده، اطلاعات شرکت و مدارک حقوقی مستقل از فرم حقیقی کنترل شوند.",
+            "reference_ids": [
+                "shortcode:mlr_legal_request_form"
+            ]
+        },
+        {
+            "id": "COOP-003",
+            "area": "همکاری و پذیرنده",
+            "capability": "بررسی، رد، تأیید و اصلاح اطلاعات همکاری",
+            "roles": [
+                "مدیر",
+                "عملیات"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/admin-pages/cooperation-requests.php",
+                "plugin/my-loan-request-plugin/includes/ajax/get-cooperation-request-details.php",
+                "plugin/my-loan-request-plugin/includes/ajax/update-cooperation-status.php",
+                "plugin/my-loan-request-plugin/my-loan-request-plugin.php"
+            ],
+            "current_evidence": [
+                "domains/partners.noeel.ir/public_html/src/Service/PartnerService.php",
+                "domains/panel.noeel.ir/public_html/src/Partners/PartnersModule.php"
+            ],
+            "acceptance": "تغییر وضعیت و اصلاح با دلیل ثبت شود و هشدار اثر بر قرارداد امضاشده حفظ شود.",
+            "reference_ids": [
+                "ajax:mlr_get_cooperation_request_details",
+                "ajax:mlr_update_cooperation_status",
+                "admin_page:mlr-cooperation-main"
+            ]
+        },
+        {
+            "id": "COOP-004",
+            "area": "همکاری و پذیرنده",
+            "capability": "ویرایش گزینه‌های زمینه فعالیت و نحوه آشنایی",
+            "roles": [
+                "مدیر"
+            ],
+            "status": "verified_local",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/admin-pages/form-editor.php",
+                "plugin/my-loan-request-plugin/my-loan-request-plugin.php",
+                "plugin/my-loan-request-plugin/includes/admin-pages/cooperation-requests.php",
+                "plugin/my-loan-request-plugin/includes/shortcodes/cooperation-request-form.php"
+            ],
+            "current_evidence": [
+                "domains/partners.noeel.ir/public_html/src/Domain/CooperationFormDefinition.php",
+                "domains/partners.noeel.ir/public_html/src/Repository/CooperationFormRepository.php",
+                "domains/panel.noeel.ir/public_html/src/Partners/PartnersModule.php",
+                "domains/panel.noeel.ir/public_html/src/Partners/CooperationFormView.php"
+            ],
+            "acceptance": "مدیر بدون تغییر کد، گزینه اضافه/حذف کند و مقدار پرونده قدیمی حفظ شود. آزمون HTTP چندسرویسی tests/integration/cooperation-form-scenario.php انتشار، تضاد نسخه و نگهداری مقدار تاریخی را اجرا می‌کند؛ verified_local تأیید همه گردش‌های production نیست.",
+            "reference_ids": [
+                "admin_page:mlr-form-editor",
+                "option:mlr_cooperation_form_options"
+            ]
+        },
+        {
+            "id": "COOP-005",
+            "area": "همکاری و پذیرنده",
+            "capability": "نمایش و اجبار فیلدهای همکاری",
+            "roles": [
+                "مدیر"
+            ],
+            "status": "verified_local",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/admin-pages/form-editor.php",
+                "plugin/my-loan-request-plugin/includes/ajax/submit-cooperation-request.php",
+                "plugin/my-loan-request-plugin/includes/shortcodes/cooperation-request-form.php",
+                "plugin/my-loan-request-plugin/my-loan-request-plugin.php"
+            ],
+            "current_evidence": [
+                "domains/partners.noeel.ir/public_html/src/Domain/CooperationFormDefinition.php",
+                "domains/documents.noeel.ir/public_html/src/Domain/CooperationDocumentPolicy.php",
+                "domains/panel.noeel.ir/public_html/src/Partners/CooperationFormView.php",
+                "domains/partners.noeel.ir/public_html/tests/cooperation-form.php",
+                "domains/documents.noeel.ir/public_html/tests/cooperation-policy.php",
+                "domains/panel.noeel.ir/public_html/tests/cooperation-form-view.php"
+            ],
+            "acceptance": "visible/required فیلد در رابط و اعتبارسنجی سرور همزمان اجرا شود؛ پنهان‌کردن، داده قدیمی را حذف نکند. آزمون tests/cooperation-form-contract.php و سناریوی HTTP، ۳۰ فیلد، داده تاریخی و مدارک واقعی بررسی‌شده را پوشش می‌دهند؛ داده مشتری واقعی تغییر نمی‌کند.",
+            "reference_ids": [
+                "option:mlr_cooperation_form_config"
+            ]
+        },
+        {
+            "id": "COOP-006",
+            "area": "همکاری و پذیرنده",
+            "capability": "پروفایل، عضویت و طرح‌های مجاز پذیرنده",
+            "roles": [
+                "مدیر",
+                "پذیرنده"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/my-loan-request-plugin.php"
+            ],
+            "current_evidence": [
+                "domains/partners.noeel.ir/public_html/src/Service/PartnerService.php",
+                "domains/panel.noeel.ir/public_html/src/Partners/PartnersModule.php"
+            ],
+            "acceptance": "کاربر به پذیرنده معتبر عضو شود و تغییر تعلیق یا مجوز طرح در عملیات جدید اعمال شود.",
+            "reference_ids": []
+        },
+        {
+            "id": "CONTRACT-001",
+            "area": "قرارداد",
+            "capability": "قرارداد همکاری و مشاهده امن آن",
+            "roles": [
+                "پذیرنده",
+                "عملیات"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/shortcodes/cooperation-contract-viewer.php",
+                "plugin/my-loan-request-plugin/my-loan-request-plugin.php",
+                "plugin/my-loan-request-plugin/includes/admin-pages/cooperation-contract-settings.php",
+                "plugin/my-loan-request-plugin/includes/ajax/cooperation-otp-actions.php"
+            ],
+            "current_evidence": [
+                "domains/partners.noeel.ir/public_html/src/Contract/ContractService.php",
+                "domains/panel.noeel.ir/public_html/src/Contracts/ContractsModule.php"
+            ],
+            "acceptance": "متن، مشخصات و نسخه قرارداد همکاری درست باشد و لینک غیرمجاز دسترسی ایجاد نکند.",
+            "reference_ids": [
+                "shortcode:mlr_cooperation_contract_viewer",
+                "admin_page:mlr-cooperation-contract-settings",
+                "option:mlr_cooperation_contract_settings",
+                "ajax:mlr_send_cooperation_otp",
+                "ajax:mlr_verify_cooperation_otp",
+                "config_key:contract_text",
+                "config_key:header_image_url",
+                "config_key:footer_image_url"
+            ]
+        },
+        {
+            "id": "CONTRACT-002",
+            "area": "قرارداد",
+            "capability": "قرارداد درخواست و دریافت تسهیلات برای هر طرح",
+            "roles": [
+                "متقاضی",
+                "عملیات"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/loan-contract-signing.php",
+                "plugin/my-loan-request-plugin/includes/admin-pages/installment-plans.php"
+            ],
+            "current_evidence": [
+                "domains/partners.noeel.ir/public_html/src/Contract/ContractService.php",
+                "domains/panel.noeel.ir/public_html/src/Contracts/ContractsModule.php",
+                "domains/loans.noeel.ir/public_html/src/Domain/PlanRules.php",
+                "domains/loans.noeel.ir/public_html/src/Domain/ContractContext.php",
+                "domains/loans.noeel.ir/public_html/tests/case-readiness.php"
+            ],
+            "acceptance": "هر نوع قرارداد از قالب و قواعد منجمد همان طرح/پرونده ساخته شود و داده پرونده دیگر وارد متن نشود.",
+            "reference_ids": [
+                "config_key:contract_signing_mode",
+                "plan_setting:contract_signing_mode",
+                "config_key:plan_contract_template_key",
+                "plan_setting:plan_contract_template_key"
+            ]
+        },
+        {
+            "id": "CONTRACT-003",
+            "area": "قرارداد",
+            "capability": "امضای دیجیتال با OTP عمومی و داخل پنل",
+            "roles": [
+                "متقاضی",
+                "پذیرنده"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/ajax/loan-contract-otp-actions.php"
+            ],
+            "current_evidence": [
+                "domains/partners.noeel.ir/public_html/src/Contract/ContractService.php",
+                "domains/panel.noeel.ir/public_html/src/Contracts/ContractsModule.php"
+            ],
+            "acceptance": "امضا فقط با OTP مربوط به همان نسخه/مخاطب انجام شود و کد منقضی یا استفاده‌شده رد شود.",
+            "reference_ids": [
+                "ajax:mlr_send_loan_contract_otp",
+                "ajax:mlr_verify_loan_contract_otp",
+                "ajax:mlr_send_public_loan_contract_otp",
+                "ajax:mlr_verify_public_loan_contract_otp"
+            ]
+        },
+        {
+            "id": "CONTRACT-004",
+            "area": "قرارداد",
+            "capability": "امضای فیزیکی و حفظ شواهد آن",
+            "roles": [
+                "عملیات"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/loan-contract-signing.php"
+            ],
+            "current_evidence": [
+                "domains/partners.noeel.ir/public_html/src/Contract/ContractService.php",
+                "domains/panel.noeel.ir/public_html/src/Contracts/ContractsModule.php"
+            ],
+            "acceptance": "ثبت امضای فیزیکی به مدرک معتبر و نسخه مشخص متصل باشد؛ ساخت متن قرارداد معادل امضا تلقی نشود.",
+            "reference_ids": []
+        },
+        {
+            "id": "CONTRACT-005",
+            "area": "قرارداد",
+            "capability": "بازصدور و تاریخچه نسخه امضاشده",
+            "roles": [
+                "مدیر"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/loan-contract-reissue.php"
+            ],
+            "current_evidence": [
+                "domains/partners.noeel.ir/public_html/src/Contract/ContractRevisionService.php",
+                "domains/panel.noeel.ir/public_html/src/Contracts/ContractsModule.php",
+                "domains/loans.noeel.ir/public_html/tests/case-readiness.php"
+            ],
+            "acceptance": "بازصدور با دلیل، نسخه تازه بسازد و متن، هش و شواهد امضای نسخه قبلی دست‌نخورده بماند.",
+            "reference_ids": [
+                "admin_page:mlr-loan-contract-reissue"
+            ]
+        },
+        {
+            "id": "CONTRACT-006",
+            "area": "قرارداد",
+            "capability": "تبدیل همان پرونده از دیجیتال به فیزیکی",
+            "roles": [
+                "مدیر"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/loan-contract-reissue.php"
+            ],
+            "current_evidence": [
+                "domains/partners.noeel.ir/public_html/src/Contract/ContractRevisionService.php"
+            ],
+            "acceptance": "نسخه دیجیتال قبلی حفظ، نسخه فیزیکی در انتظار امضا ایجاد و ارسال OTP/SMS ناخواسته انجام نشود.",
+            "reference_ids": []
+        },
+        {
+            "id": "CONTRACT-007",
+            "area": "قرارداد",
+            "capability": "ویرایش متن قالب، سربرگ، پابرگ و فایل‌های طرح",
+            "roles": [
+                "مدیر"
+            ],
+            "status": "partial",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/admin-pages/installment-plans.php",
+                "plugin/my-loan-request-plugin/includes/loan-contract-reissue.php",
+                "plugin/my-loan-request-plugin/includes/loan-contract-signing.php"
+            ],
+            "current_evidence": [
+                "domains/partners.noeel.ir/public_html/src/Contract/ContractService.php",
+                "domains/panel.noeel.ir/public_html/src/Contracts/ContractsModule.php"
+            ],
+            "acceptance": "قالب و متغیرهای مجاز با پیش‌نمایش قابل مدیریت باشند و تغییر قالب، قرارداد امضاشده را تغییر ندهد.",
+            "reference_ids": [
+                "config_key:plan_contract_text",
+                "plan_setting:plan_contract_text",
+                "config_key:plan_footer_url",
+                "plan_setting:plan_footer_url",
+                "config_key:plan_letterhead_url",
+                "plan_setting:plan_letterhead_url"
+            ]
+        },
+        {
+            "id": "CONTRACT-008",
+            "area": "قرارداد",
+            "capability": "قواعد اولین سررسید و مبلغ توسعه بازاریابی",
+            "roles": [
+                "مدیر",
+                "مالی"
+            ],
+            "status": "partial",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/loan-contract-signing.php",
+                "plugin/my-loan-request-plugin/includes/admin-pages/installment-plans.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Domain/PlanRules.php",
+                "domains/partners.noeel.ir/public_html/src/Contract/ContractService.php"
+            ],
+            "acceptance": "متن و مبلغ و اولین سررسید هر قالب با فیلد و قاعده متناظر افزونه تطبیق داده شود.",
+            "reference_ids": [
+                "config_key:contract_first_due_rule",
+                "plan_setting:contract_first_due_rule",
+                "config_key:contract_marketing_development_amount",
+                "plan_setting:contract_marketing_development_amount"
+            ]
+        },
+        {
+            "id": "CONTRACT-009",
+            "area": "قرارداد",
+            "capability": "چاپ، دانلود HTML و PDF نهایی",
+            "roles": [
+                "همه نقش‌های مجاز"
+            ],
+            "status": "partial",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/loan-contract-reissue.php"
+            ],
+            "current_evidence": [
+                "domains/documents.noeel.ir/public_html/src/Pdf/ContractPdfRenderer.php",
+                "domains/panel.noeel.ir/public_html/src/Contracts/ContractsModule.php"
+            ],
+            "acceptance": "PDF واقعی فارسی و چندصفحه‌ای از نسخه امضاشده ساخته و هش آن به همان قرارداد وصل شود؛ نبود mPDF خطای روشن بدهد.",
+            "reference_ids": [
+                "admin_action:mlr_lc_physical_download"
+            ]
+        },
+        {
+            "id": "FIN-001",
+            "area": "مالی و تسویه",
+            "capability": "ثبت تاریخ تسویه پذیرنده",
+            "roles": [
+                "مالی",
+                "مدیر"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/admin-pages/settlement-date-editor.php",
+                "plugin/my-loan-request-plugin/my-loan-request-plugin.php",
+                "plugin/my-loan-request-plugin/includes/ajax/update-settlement-date.php"
+            ],
+            "current_evidence": [
+                "domains/finance.noeel.ir/public_html/src/Service/FinanceService.php",
+                "domains/panel.noeel.ir/public_html/src/Finance/FinanceModule.php"
+            ],
+            "acceptance": "ثبت و تغییر تاریخ، وضعیت و تاریخچه را درست به‌روز کند و عضو سیکل بسته قابل تغییر مستقیم نباشد.",
+            "reference_ids": [
+                "admin_page:mlr-settlement-date-editor",
+                "admin_page:mlr-unsettled-requests",
+                "ajax:mlr_update_settlement_date"
+            ]
+        },
+        {
+            "id": "FIN-002",
+            "area": "مالی و تسویه",
+            "capability": "بازنشانی تسویه با تأیید و رفع مغایرت",
+            "roles": [
+                "مدیر"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/admin-pages/record-corrections.php"
+            ],
+            "current_evidence": [
+                "domains/finance.noeel.ir/public_html/src/Service/FinanceService.php",
+                "domains/panel.noeel.ir/public_html/src/Finance/FinanceModule.php"
+            ],
+            "acceptance": "تاریخ حذف و وضعیت به انتظار تعیین تاریخ برگردد؛ شکست projection قابل مشاهده و retry باشد.",
+            "reference_ids": []
+        },
+        {
+            "id": "FIN-003",
+            "area": "مالی و تسویه",
+            "capability": "سیکل پذیرنده و اقلام و جمع‌ها",
+            "roles": [
+                "مالی"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/shortcodes/user-settlement-cycles.php",
+                "plugin/my-loan-request-plugin/includes/shortcodes/settlement-cycles.php",
+                "plugin/my-loan-request-plugin/includes/ajax/get-cycle-details.php",
+                "plugin/my-loan-request-plugin/includes/ajax/get-user-cycle-details.php",
+                "plugin/my-loan-request-plugin/includes/shortcodes/get-user-cycle-details.php"
+            ],
+            "current_evidence": [
+                "domains/finance.noeel.ir/public_html/src/Service/FinanceService.php",
+                "domains/panel.noeel.ir/public_html/src/Finance/FinanceModule.php"
+            ],
+            "acceptance": "پرونده فقط یک بار و برای پذیرنده درست عضو شود و جمع تسویه، سهم لیزینگ و پذیرنده دقیق برابر باشد.",
+            "reference_ids": [
+                "shortcode:mlr_settlement_cycles",
+                "shortcode:mlr_user_settlement_cycles",
+                "ajax:mlr_get_cycle_details",
+                "ajax:mlr_get_user_cycle_details"
+            ]
+        },
+        {
+            "id": "FIN-004",
+            "area": "مالی و تسویه",
+            "capability": "بستن، بازگشایی و تغییر کنترل‌شده سیکل",
+            "roles": [
+                "مالی",
+                "مدیر"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/admin-pages/settled-requests.php",
+                "plugin/my-loan-request-plugin/my-loan-request-plugin.php"
+            ],
+            "current_evidence": [
+                "domains/finance.noeel.ir/public_html/src/Repository/PdoFinanceRepository.php"
+            ],
+            "acceptance": "سیکل بسته ثابت باشد؛ بازگشایی مجوز و دلیل داشته و پرداخت در جریان مانع تغییر ناسازگار شود.",
+            "reference_ids": [
+                "admin_page:mlr-settled-requests"
+            ]
+        },
+        {
+            "id": "FIN-005",
+            "area": "مالی و تسویه",
+            "capability": "رسید واریز و بررسی آن",
+            "roles": [
+                "مالی"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/ajax/save-transfer-receipts.php"
+            ],
+            "current_evidence": [
+                "domains/finance.noeel.ir/public_html/src/Service/FinanceService.php",
+                "domains/panel.noeel.ir/public_html/src/Finance/FinanceModule.php",
+                "domains/documents.noeel.ir/public_html/src/Service/DocumentService.php",
+                "domains/panel.noeel.ir/public_html/src/Documents/DocumentsModule.php"
+            ],
+            "acceptance": "رسید با مبلغ، مرجع و مدرک خصوصی ثبت و تأیید/رد آن توسط نقش مجاز audit شود.",
+            "reference_ids": [
+                "ajax:mlr_save_transfer_receipts"
+            ]
+        },
+        {
+            "id": "FIN-006",
+            "area": "مالی و تسویه",
+            "capability": "تسویه بانک با نوئل مستقل از پذیرنده",
+            "roles": [
+                "بانک",
+                "مالی"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/admin-pages/bank-settlements.php",
+                "plugin/my-loan-request-plugin/my-loan-request-plugin.php",
+                "plugin/my-loan-request-plugin/includes/ajax/bank-expert-actions.php"
+            ],
+            "current_evidence": [
+                "domains/finance.noeel.ir/public_html/src/Service/BankCycleService.php"
+            ],
+            "acceptance": "اعلام تسویه بانک روی وضعیت پذیرنده اثر نگذارد و پرونده غیرمجاز یا تکراری رد شود.",
+            "reference_ids": [
+                "admin_page:mlr-bank-settlements",
+                "ajax:mlr_update_bank_settlement"
+            ]
+        },
+        {
+            "id": "FIN-007",
+            "area": "مالی و تسویه",
+            "capability": "سیکل بانکی با حداکثر ۱۰۰ پرونده",
+            "roles": [
+                "بانک",
+                "مالی",
+                "مدیر"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/bank-settlement-cycles.php"
+            ],
+            "current_evidence": [
+                "domains/finance.noeel.ir/public_html/src/Service/BankCycleService.php",
+                "domains/panel.noeel.ir/public_html/src/Finance/BankCyclesModule.php"
+            ],
+            "acceptance": "۱۰۰ شناسه یکتا پذیرفته و batch تکراری/نامعتبر رد شود؛ شکست projection به موفقیت کاذب تبدیل نشود.",
+            "reference_ids": [
+                "admin_page:mlr-bank-settlement-cycles",
+                "ajax:mlr_create_bank_settlement_cycle"
+            ]
+        },
+        {
+            "id": "FIN-008",
+            "area": "مالی و تسویه",
+            "capability": "پرداخت تأمین‌کننده و سابقه آن",
+            "roles": [
+                "مالی"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/admin-pages/mali-requests.php"
+            ],
+            "current_evidence": [
+                "domains/finance.noeel.ir/public_html/src/Service/FinanceService.php",
+                "domains/panel.noeel.ir/public_html/src/Finance/FinanceModule.php"
+            ],
+            "acceptance": "ثبت وضعیت پرداخت با actor و تاریخچه انجام و مجوز صرف مشاهده از ویرایش جدا باشد.",
+            "reference_ids": []
+        },
+        {
+            "id": "FIN-009",
+            "area": "مالی و تسویه",
+            "capability": "رفع مغایرت و انتقال shadow به مرجع مالی",
+            "roles": [
+                "مالی",
+                "مدیر"
+            ],
+            "status": "partial",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/admin-pages/unsettled-requests.php"
+            ],
+            "current_evidence": [
+                "domains/finance.noeel.ir/public_html/src/Service/FinanceService.php",
+                "domains/panel.noeel.ir/public_html/src/Finance/FinanceModule.php"
+            ],
+            "acceptance": "عدد و وضعیت هر پرونده و سیکل میان مراجع تطبیق شود؛ اجرای import تکراری پرداخت یا عضو تکراری نسازد.",
+            "reference_ids": []
+        },
+        {
+            "id": "FIN-010",
+            "area": "مالی و تسویه",
+            "capability": "مشاهده سیکل‌های خود پذیرنده",
+            "roles": [
+                "پذیرنده"
+            ],
+            "status": "partial",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/shortcodes/user-settlement-cycles.php"
+            ],
+            "current_evidence": [
+                "domains/panel.noeel.ir/public_html/src/Finance/FinanceModule.php"
+            ],
+            "acceptance": "پذیرنده فقط سیکل‌ها و رسیدهای مجاز خود را با جزئیات و جمع صحیح ببیند.",
+            "reference_ids": []
+        },
+        {
+            "id": "PAY-001",
+            "area": "GreenPay",
+            "capability": "تنظیم محیط، نشانی‌ها و کلیدهای ارائه‌دهنده",
+            "roles": [
+                "مدیر"
+            ],
+            "status": "partial",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/greenpay/greenpay-service.php",
+                "plugin/my-loan-request-plugin/my-loan-request-plugin.php",
+                "plugin/my-loan-request-plugin/includes/greenpay/class-mlr-greenpay-api.php",
+                "plugin/my-loan-request-plugin/includes/admin-pages/greenpay-transactions.php",
+                "plugin/my-loan-request-plugin/includes/admin-pages/sms-settings.php",
+                "plugin/my-loan-request-plugin/includes/ajax/acceptor-claim-applicant-request.php",
+                "plugin/my-loan-request-plugin/includes/ajax/applicant-search-acceptors.php",
+                "plugin/my-loan-request-plugin/includes/shortcodes/acceptor-open-applicant-requests.php",
+                "plugin/my-loan-request-plugin/includes/sms-functions.php"
+            ],
+            "current_evidence": [
+                "domains/integrations.noeel.ir/public_html/config/local.env.example.php",
+                "domains/finance.noeel.ir/public_html/config/local.env.example.php"
+            ],
+            "acceptance": "کلیدها در تنظیم خصوصی مالک خود نگهداری و در HTML، لاگ یا بسته انتشار نمایش داده نشوند.",
+            "reference_ids": [
+                "admin_page:mlr-api-settings",
+                "option:mlr_greenpay_settings",
+                "config_key:api_key",
+                "config_key:auth_base_url",
+                "config_key:environment",
+                "config_key:enabled",
+                "config_key:merchant_id",
+                "config_key:password",
+                "config_key:purchase_base_url",
+                "config_key:request_timeout",
+                "config_key:terminal_number",
+                "config_key:username"
+            ]
+        },
+        {
+            "id": "PAY-002",
+            "area": "GreenPay",
+            "capability": "تست اتصال و وضعیت آمادگی",
+            "roles": [
+                "مالی",
+                "مدیر"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/greenpay/class-mlr-greenpay-api.php"
+            ],
+            "current_evidence": [
+                "domains/integrations.noeel.ir/public_html/src/Provider/Greenpay.php",
+                "domains/panel.noeel.ir/public_html/src/Finance/FinanceModule.php"
+            ],
+            "acceptance": "پاسخ واقعی آمادگی دریافت و خطای احراز یا ارائه‌دهنده با وضعیت موفق اشتباه نشود.",
+            "reference_ids": []
+        },
+        {
+            "id": "PAY-003",
+            "area": "GreenPay",
+            "capability": "آغاز OTP، ورود و ارسال مجدد بدون از دست رفتن عملیات",
+            "roles": [
+                "مالی"
+            ],
+            "status": "partial",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/admin-pages/greenpay-transactions.php"
+            ],
+            "current_evidence": [
+                "domains/finance.noeel.ir/public_html/src/Service/GreenpayTransferService.php",
+                "domains/integrations.noeel.ir/public_html/src/Provider/Greenpay.php",
+                "domains/panel.noeel.ir/public_html/src/Finance/FinanceModule.php"
+            ],
+            "acceptance": "OTP به همان intent و مبلغ متصل باشد؛ تکرار کلیک و refresh، انتقال تازه ایجاد نکند.",
+            "reference_ids": [
+                "admin_page:mlr-greenpay-transactions",
+                "ajax:mlr_greenpay_start_otp_flow",
+                "ajax:mlr_greenpay_confirm_otp_ajax",
+                "ajax:mlr_greenpay_resend_otp_ajax"
+            ]
+        },
+        {
+            "id": "PAY-004",
+            "area": "GreenPay",
+            "capability": "انتقال، مرجع یکتا و جلوگیری از برداشت تکراری",
+            "roles": [
+                "مالی"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/greenpay/greenpay-service.php",
+                "plugin/my-loan-request-plugin/includes/admin-pages/greenpay-transactions.php"
+            ],
+            "current_evidence": [
+                "domains/finance.noeel.ir/public_html/src/Service/GreenpayTransferService.php",
+                "domains/integrations.noeel.ir/public_html/src/Provider/Greenpay.php"
+            ],
+            "acceptance": "برای یک سیکل فقط یک تلاش مجاز پایدار ثبت شود و intent و مرجع با مبلغ درخواست انتقال تطبیق کنند.",
+            "reference_ids": [
+                "admin_action:mlr_greenpay_admin_action"
+            ]
+        },
+        {
+            "id": "PAY-005",
+            "area": "GreenPay",
+            "capability": "نتیجه نامشخص و تطبیق دستی با شواهد",
+            "roles": [
+                "مالی",
+                "مدیر"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/greenpay/greenpay-service.php",
+                "plugin/my-loan-request-plugin/includes/admin-pages/greenpay-transactions.php"
+            ],
+            "current_evidence": [
+                "domains/finance.noeel.ir/public_html/src/Service/GreenpayTransferService.php",
+                "domains/integrations.noeel.ir/public_html/src/Provider/Greenpay.php"
+            ],
+            "acceptance": "timeout به پرداخت‌نشده تبدیل نشود؛ بازبین مستقل با مرجع ارائه‌دهنده نتیجه را تعیین کند.",
+            "reference_ids": [
+                "ajax:mlr_greenpay_retry_failed_ajax"
+            ]
+        },
+        {
+            "id": "PAY-006",
+            "area": "GreenPay",
+            "capability": "صف برداشت خودکار بر اساس وضعیت پرونده",
+            "roles": [
+                "مالی",
+                "مدیر"
+            ],
+            "status": "gap",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/greenpay/greenpay-service.php"
+            ],
+            "current_evidence": [
+                "domains/finance.noeel.ir/public_html/src/Service/GreenpayTransferService.php",
+                "domains/integrations.noeel.ir/public_html/src/Provider/Greenpay.php"
+            ],
+            "acceptance": "زمان و شرط برداشت خودکار افزونه با سیاست تأیید و مدل پرداخت جدید صریحاً تطبیق داده شود؛ خودکارسازی بدون این تصمیم فعال نشود.",
+            "reference_ids": [
+                "config_key:auto_debit_on_docs_approved"
+            ]
+        },
+        {
+            "id": "PAY-007",
+            "area": "GreenPay",
+            "capability": "mapping کیف پول، ریال و زمان ارسال",
+            "roles": [
+                "مالی",
+                "مدیر"
+            ],
+            "status": "partial",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/greenpay/greenpay-service.php"
+            ],
+            "current_evidence": [
+                "domains/finance.noeel.ir/public_html/src/Service/GreenpayTransferService.php",
+                "domains/integrations.noeel.ir/public_html/src/Provider/Greenpay.php"
+            ],
+            "acceptance": "شماره کیف معتبر برای همان متقاضی، مبلغ دقیق ریال و SendTime تازه تهران با قرارداد رسمی ارائه‌دهنده آزمایش شوند.",
+            "reference_ids": [
+                "config_key:from_pocket_number",
+                "config_key:to_pocket_number",
+                "config_key:otp_time_buffer",
+                "config_key:provider_time_shift_seconds"
+            ]
+        },
+        {
+            "id": "MSG-001",
+            "area": "ارتباطات",
+            "capability": "پیام پرونده بین شرکت‌کنندگان",
+            "roles": [
+                "متقاضی",
+                "پذیرنده",
+                "عملیات"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/ajax/add-request-message.php",
+                "plugin/my-loan-request-plugin/includes/ajax/get-request-messages.php",
+                "plugin/my-loan-request-plugin/includes/ajax/applicant-add-request-message.php",
+                "plugin/my-loan-request-plugin/includes/ajax/applicant-get-request-messages.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Service/CaseWorkflowService.php",
+                "domains/panel.noeel.ir/public_html/src/Applicant/ApplicantModule.php"
+            ],
+            "acceptance": "پیام و پیوست به همان پرونده متصل و برای شرکت‌کننده مجاز دیده شوند.",
+            "reference_ids": [
+                "ajax:mlr_add_request_message",
+                "ajax:mlr_get_request_messages",
+                "ajax:mlr_applicant_add_request_message",
+                "ajax:mlr_applicant_get_request_messages"
+            ]
+        },
+        {
+            "id": "MSG-002",
+            "area": "ارتباطات",
+            "capability": "یادداشت داخلی، پیوست و تاریخچه ویرایش",
+            "roles": [
+                "عملیات",
+                "بانک",
+                "مدیر"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/ajax/add-comment.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Service/CaseWorkflowService.php",
+                "domains/panel.noeel.ir/public_html/src/Loans/LoansModule.php"
+            ],
+            "acceptance": "ویرایش همزمان از گم‌شدن یادداشت جلوگیری کند و متن داخلی برای متقاضی و پذیرنده افشا نشود.",
+            "reference_ids": [
+                "ajax:mlr_add_comment"
+            ]
+        },
+        {
+            "id": "MSG-003",
+            "area": "ارتباطات",
+            "capability": "مرکز اعلان و خوانده‌شدن",
+            "roles": [
+                "مدیر",
+                "عملیات"
+            ],
+            "status": "partial",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/ajax/admin-notifications.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/src/Repository/PdoLoanRepository.php",
+                "domains/panel.noeel.ir/public_html/src/Acceptor/AcceptorModule.php"
+            ],
+            "acceptance": "اعلان واقعی رویداد، وضعیت خوانده‌شدن، شمارنده و دسترسی شخصی داشته باشد؛ کارت وضعیت جای آن حساب نشود.",
+            "reference_ids": [
+                "ajax:mlr_get_admin_notifications",
+                "ajax:mlr_mark_notifications_read"
+            ]
+        },
+        {
+            "id": "MSG-004",
+            "area": "ارتباطات",
+            "capability": "پیامک تغییر وضعیت و گیرنده‌های قابل تنظیم",
+            "roles": [
+                "مدیر"
+            ],
+            "status": "partial",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/sms-functions.php",
+                "plugin/my-loan-request-plugin/my-loan-request-plugin.php",
+                "plugin/my-loan-request-plugin/includes/admin-pages/sms-settings.php",
+                "plugin/my-loan-request-plugin/includes/ajax/cooperation-otp-actions.php",
+                "plugin/my-loan-request-plugin/includes/loan-contract-signing.php"
+            ],
+            "current_evidence": [
+                "domains/integrations.noeel.ir/public_html/src/Provider/Sms.php"
+            ],
+            "acceptance": "برای هر رویداد، الگو و گیرنده پذیرنده/متقاضی تنظیم و ارسال موفق/ناموفق و retry بدون تکرار ثبت شود.",
+            "reference_ids": [
+                "admin_page:mlr-sms-settings",
+                "option:mlr_sms_settings",
+                "config_key:bodyId",
+                "plan_setting:bodyId",
+                "config_key:send_to_acceptor",
+                "config_key:send_to_applicant",
+                "config_key:var_0",
+                "config_key:var_1",
+                "config_key:var_2"
+            ]
+        },
+        {
+            "id": "MSG-005",
+            "area": "ارتباطات",
+            "capability": "اعتبار پیامک و گزارش خطای ارسال",
+            "roles": [
+                "مدیر"
+            ],
+            "status": "partial",
+            "priority": "P2",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/ajax/get-sms-credit.php",
+                "plugin/my-loan-request-plugin/my-loan-request-plugin.php"
+            ],
+            "current_evidence": [
+                "domains/integrations.noeel.ir/public_html/src/Provider/Sms.php"
+            ],
+            "acceptance": "اعتبار واقعی ارائه‌دهنده و تاریخچه خطای بدون افشای رمز از پنل مدیریت قابل بررسی باشد.",
+            "reference_ids": [
+                "admin_page:mlr-log-viewer",
+                "ajax:mlr_get_sms_credit"
+            ]
+        },
+        {
+            "id": "REPORT-001",
+            "area": "داشبورد و خروجی",
+            "capability": "آمار دقیق پذیرنده و متقاضی بیش از ۱۰۰۰ پرونده",
+            "roles": [
+                "پذیرنده",
+                "متقاضی"
+            ],
+            "status": "verified_local",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/shortcodes/user-stats.php",
+                "plugin/my-loan-request-plugin/includes/shortcodes/applicant-dashboard.php"
+            ],
+            "current_evidence": [
+                "domains/loans.noeel.ir/public_html/tests/dashboard-summary.php",
+                "domains/panel.noeel.ir/public_html/tests/dashboard-summary.php"
+            ],
+            "acceptance": "داده ساختگی ۱۲۰۹ پرونده، scope و deny، مرز ماه شمسی، مبلغ دقیق و خطای سرویس در تست‌ها کنترل شوند.",
+            "reference_ids": [
+                "shortcode:mlr_user_stats",
+                "shortcode:mlr_applicant_dashboard"
+            ]
+        },
+        {
+            "id": "REPORT-002",
+            "area": "داشبورد و خروجی",
+            "capability": "گزارش مدیریتی و تاریخی",
+            "roles": [
+                "مدیر",
+                "مالی"
+            ],
+            "status": "implemented_unverified",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/my-loan-request-plugin.php"
+            ],
+            "current_evidence": [
+                "domains/panel.noeel.ir/public_html/src/Reports/ReportsModule.php",
+                "domains/panel.noeel.ir/public_html/src/Reports/HistoricalReportsModule.php"
+            ],
+            "acceptance": "آمار فقط از منابع مجاز و بازه مشخص بیاید؛ منبع ناقص با صفر پنهان نشود و خروجی ناقص مالی مسدود شود.",
+            "reference_ids": []
+        },
+        {
+            "id": "REPORT-003",
+            "area": "داشبورد و خروجی",
+            "capability": "برابری ستون‌ها و فیلترهای Excel",
+            "roles": [
+                "مدیر",
+                "بانک",
+                "مالی"
+            ],
+            "status": "partial",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/my-loan-request-plugin.php"
+            ],
+            "current_evidence": [
+                "domains/panel.noeel.ir/public_html/src/Reports/ReportsModule.php",
+                "domains/panel.noeel.ir/public_html/src/Bank/BankModule.php"
+            ],
+            "acceptance": "ستون‌ها و فیلتر و نوع سلول هر خروجی با افزونه تطبیق شود؛ نیاز XLSX از CSV قابل بازشدن در Excel جدا ثبت شود.",
+            "reference_ids": []
+        },
+        {
+            "id": "REPORT-004",
+            "area": "داشبورد و خروجی",
+            "capability": "خروجی کامل پرونده و PDF اعتبارسنجی",
+            "roles": [
+                "عملیات",
+                "بانک"
+            ],
+            "status": "partial",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/my-loan-request-plugin.php"
+            ],
+            "current_evidence": [
+                "domains/documents.noeel.ir/public_html/src/Pdf/ContractPdfRenderer.php"
+            ],
+            "acceptance": "خروجی پرونده، مدارک و گزارش اعتبارسنجی کامل و مجاز باشد؛ PDF قرارداد به‌تنهایی جای آن پذیرفته نشود.",
+            "reference_ids": []
+        },
+        {
+            "id": "REPORT-005",
+            "area": "داشبورد و خروجی",
+            "capability": "فاکتور، اصلاح و چاپ",
+            "roles": [
+                "پذیرنده",
+                "عملیات"
+            ],
+            "status": "gap",
+            "priority": "P1",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/includes/shortcodes/invoice.php",
+                "plugin/my-loan-request-plugin/includes/ajax/update-invoice.php"
+            ],
+            "current_evidence": [
+                "domains/documents.noeel.ir/public_html/src/Domain/DocumentCatalog.php"
+            ],
+            "acceptance": "ویرایش اقلام و جمع و چاپ فاکتور با نسخه و مجوز درست کار کند؛ صرف بارگذاری فایل invoice معادل این فرایند نیست.",
+            "reference_ids": [
+                "shortcode:mlr_invoice",
+                "ajax:mlr_update_invoice"
+            ]
+        },
+        {
+            "id": "REPORT-006",
+            "area": "داشبورد و خروجی",
+            "capability": "نصب و به‌روزرسانی مستقل و حفاظت تنظیمات",
+            "roles": [
+                "مدیر"
+            ],
+            "status": "platform_replacement",
+            "priority": "P0",
+            "legacy_evidence": [
+                "plugin/my-loan-request-plugin/my-loan-request-plugin.php"
+            ],
+            "current_evidence": [
+                "domains/panel.noeel.ir/public_html/src/Update/UpdateTool.php",
+                "domains/panel.noeel.ir/public_html/src/Update/PackageIntegrity.php"
+            ],
+            "acceptance": "بسته معتبر نصب و بسته دستکاری‌شده رد شود؛ تنظیمات نصب و فایل‌های خصوصی داخل بسته نباشند.",
+            "reference_ids": []
+        }
+    ],
+    "reference_exclusions": [
+        {
+            "reference_ids": [
+                "option:mlr_bank_cycles_schema",
+                "option:mlr_db_version",
+                "option:mlr_greenpay_db_version",
+                "option:mlr_greenpay_eligibility_migrated_1_1",
+                "option:mlr_hami_plus_contract_84653_done",
+                "option:mlr_hami_plus_contract_header_84655_done",
+                "option:mlr_hami_plus_contract_isolation_84676_done",
+                "option:mlr_hami_plus_legal_details_84659_done",
+                "option:mlr_hami_retirees_contract_84668_done",
+                "option:mlr_hami_retirees_contract_84674_done"
+            ],
+            "reason": "نشان نسخه schema و migration یک‌باره وردپرس؛ در سامانه مستقل با migrationهای نسخه‌دار و بدون بازاجرای اصلاح داده جایگزین می‌شود."
+        },
+        {
+            "reference_ids": [
+                "option:mlr_api_settings_persistent_backup"
+            ],
+            "reason": "snapshot پایداری تنظیمات وردپرس است؛ حفاظت و بازیابی تنظیم خصوصی سرویس جایگزین آن است و مقدار رمز کپی نمی‌شود."
+        },
+        {
+            "reference_ids": [
+                "option:mlr_secret_editor_pass_hash",
+                "option:mlr_secret_editor_session",
+                "option:mlr_secret_editor_user"
+            ],
+            "reason": "ورود دوم ابزار مخفی، به‌عنوان رمز و نشست مستقل مهاجرت نمی‌کند؛ نیاز تجاری اصلاحات در CASE-011 با Identity و audit تعیین تکلیف می‌شود."
+        },
+        {
+            "reference_ids": [
+                "option:woocommerce_bki_wallet_settings"
+            ],
+            "reason": "گزینه سرویس دیگر وردپرس فقط در fallback اتصال بررسی می‌شود؛ انتقال آن بدون قرارداد رسمی پرداخت در این بسته مجاز نیست."
+        },
+        {
+            "reference_ids": [
+                "plan_setting:_source",
+                "config_key:_source"
+            ],
+            "reason": "کلید منشأ بارگذاری تنظیمات است و گزینه کسب‌وکار طرح محسوب نمی‌شود."
+        },
+        {
+            "reference_ids": [
+                "plan_setting:bodyId"
+            ],
+            "reason": "bodyId در بافت پیامک قرارداد خوانده شده و تنظیم مالی طرح نیست؛ در MSG-004 پوشش دارد."
+        },
+        {
+            "reference_ids": [
+                "config_key:test_otp",
+                "config_key:test_profile_1023",
+                "config_key:test_skip_otp_request"
+            ],
+            "reason": "گزینه‌های bypass و OTP تستی، قابلیت قابل انتقال به production نیستند؛ فقط fixture محیط تست باید آن‌ها را جایگزین کند."
+        }
+    ]
+}

@@ -1,0 +1,223 @@
+# Webalizer V2.23-08 Incremental Data - 10/28/2026 18:02:14
+2026 10 28 18 2 14
+234 220 11 27 1 7 2156740 131 23 0
+2 9 43 1 28
+30 29 214565 2 21 3
+0 0 0 0 0 0
+0 0 0 0 0 0
+6 6 159456 2 1 1
+0 0 0 0 0 0
+41 40 217122 1 41 5
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+5 5 159202 1 0 0
+5 5 159205 1 0 0
+5 5 159208 1 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+17 16 212847 2 4 3
+22 20 172190 3 7 3
+50 43 369970 3 12 6
+0 0 0 0 0 0
+0 0 0 0 0 0
+1 1 252 1 1 1
+0 0 0 0 0 0
+52 50 332723 2 44 1
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+15 15 47499 15
+24 23 143097 17
+12 11 164455 3
+16 15 212596 3
+11 11 318664 1
+45 42 567022 23
+11 10 7141 6
+43 41 321813 35
+10 10 11161 10
+14 13 168236 2
+6 5 6853 0
+12 9 164120 1
+6 6 3366 6
+9 9 20717 9
+0
+0
+0
+220
+1
+0
+0
+0
+0
+0
+0
+0
+0
+9
+0
+0
+0
+0
+0
+0
+0
+2
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+2
+0
+0
+# -urls- 
+/api/v1/requests/6e671a9b6402b37dc337fa07e3
+0 3 0 28853 0 0
+/api/v1/requests/9b9243d8f4aa2bca09f4154605/guarantors
+0 1 0 153 0 0
+/health
+0 44 0 11074 23 16
+/api/v1/stats
+0 7 0 1575 0 1
+/api/v1/tasks
+0 4 0 1400 0 0
+/api/v1/requests
+0 4 0 54992 0 0
+/api/v1/bank/cases
+0 5 0 10679 0 1
+/api/v1/requests/6e671a9b6402b37dc337fa07e3/workflow
+0 3 0 34455 0 1
+/api/v1/requests/9b9243d8f4aa2bca09f4154605/messages
+0 1 0 684 0 1
+/api/v1/tasks/summary
+0 6 0 1572 0 0
+/api/v1/requests/6e671a9b6402b37dc337fa07e3/guarantors
+0 1 0 153 0 0
+/ui-asset.php
+0 43 0 1627696 0 0
+/api/v1/requests/9b9243d8f4aa2bca09f4154605
+0 13 0 123181 0 0
+/api/v1/requests/6e671a9b6402b37dc337fa07e3/schedule
+0 1 0 5610 0 0
+/api/v1/admin/reports/daily
+0 3 0 994 0 0
+/api/v1/plans/511c7a1202318f5f0695fcc042/versions
+0 3 0 62208 0 0
+/api/v1/bank/summary
+0 5 0 1405 0 0
+/api/v1/requests/6e671a9b6402b37dc337fa07e3/bank-credit
+0 2 0 2659 0 0
+/api/v1/calculations/preview
+0 2 0 2312 0 0
+/api/v1/plans/511c7a1202318f5f0695fcc042
+0 5 0 27991 0 0
+/api/v1/requests/6e671a9b6402b37dc337fa07e3/history
+0 1 0 2749 0 0
+/api/v1/requests/9b9243d8f4aa2bca09f4154605/history
+0 1 0 4291 0 0
+/api/v1/marketplace/requests
+0 1 0 370 0 1
+/api/v1/requests/9b9243d8f4aa2bca09f4154605/schedule
+0 1 0 5610 0 0
+/api/v1/plans
+0 11 0 71420 0 1
+/update.php
+0 47 0 63546 0 0
+/api/v1/meta/plans
+0 2 0 7308 0 0
+# End Of Table - urls
+# -sites- (monthly)
+95.162.178.106
+0 9 8 163583 0 0
+-
+37.255.238.41
+0 8 6 160576 0 0
+-
+91.251.177.67
+0 5 5 159208 0 0
+-
+93.110.10.112
+0 10 10 318407 0 0
+-
+37.202.144.247
+0 5 5 159205 0 0
+-
+164.215.170.47
+0 27 23 184465 0 0
+-
+5.161.221.248
+0 7 6 26877 0 0
+-
+185.223.160.59
+0 131 130 465125 23 1793210534
+/api/v1/admin/reports/daily
+37.148.75.136
+0 11 8 163869 0 0
+-
+91.251.169.196
+0 8 7 143582 0 0
+-
+188.122.123.83
+0 13 12 211843 0 0
+-
+# End Of Table - sites (monthly)
+# -sites- (daily)
+37.255.238.41
+0 8 6 160576 0 0
+-
+185.223.160.59
+0 44 44 172147 1 1793210534
+/api/v1/admin/reports/daily
+# End Of Table - sites (daily)
+# -referrers- 
+- (Direct Request)
+0 234
+# End Of Table - referrers
+# -agents- 
+BabanoellPanel/2.6.0
+0 117
+BabanoellDocuments/1.20.0
+0 12
+BabanoellPartners/1.1.0
+0 1
+Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:158.0) Gecko/20100101 Firefox/158.0
+0 8
+BabanoellFinanceInstaller/1.0.0
+0 1
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36
+0 81
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36
+0 14
+# End Of Table - agents
+# -search strings- 
+# End Of Table - search strings
+# -usernames- 
+# End Of Table - usernames

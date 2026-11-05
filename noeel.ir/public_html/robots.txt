@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /*?q=
+Disallow: /*?province=
+Disallow: /*?category=
+
+Sitemap: https://noeel.ir/sitemap.xml
